@@ -6,9 +6,9 @@ using JetBrains.Annotations;
 
 namespace Compze.DependencyInjection;
 
-static class ServiceLocatorTransactionRunner
+public static class ServiceLocatorTransactionRunner
 {
-   internal static TResult ExecuteTransactionInIsolatedScope<TResult>(this IServiceLocator me, [InstantHandle]Func<TResult> function)
+   public static TResult ExecuteTransactionInIsolatedScope<TResult>(this IServiceLocator me, [InstantHandle]Func<TResult> function)
    {
       using (me.BeginScope())
       {
@@ -16,7 +16,7 @@ static class ServiceLocatorTransactionRunner
       }
    }
 
-   internal static void ExecuteTransactionInIsolatedScope(this IServiceLocator me, [InstantHandle]Action action)
+   public static void ExecuteTransactionInIsolatedScope(this IServiceLocator me, [InstantHandle]Action action)
    {
       using (me.BeginScope())
       {
@@ -48,7 +48,7 @@ static class ServiceLocatorTransactionRunner
       }
    }
 
-   internal static async Task ExecuteInIsolatedScopeAsync(this IServiceLocator me, [InstantHandle]Func<Task> action)
+   public static async Task ExecuteInIsolatedScopeAsync(this IServiceLocator me, [InstantHandle]Func<Task> action)
    {
       using (me.BeginScope())
       {
