@@ -1,5 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -8,28 +8,23 @@ using Compze.Utilities.SystemCE;
 using Compze.Utilities.SystemCE.ThreadingCE.TasksCE;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Compze.DependencyInjection.Microsoft;
+namespace Compze.Utilities.DependencyInjection.Microsoft;
 
-public sealed class MicrosoftDependencyInjectionContainer : IDependencyInjectionContainer, IServiceLocator, IServiceLocatorKernel
+public sealed class MicrosoftDependencyInjectionContainer : DependencyInjectionContainerBase, IServiceLocator, IServiceLocatorKernel
 {
    readonly IServiceCollection _services;
-   readonly List<ComponentRegistration> _registeredComponents = [];
    ServiceProvider? _serviceProvider;
    bool _isDisposed;
 
    readonly AsyncLocal<IServiceScope?> _scopeCache = new();
 
-   internal MicrosoftDependencyInjectionContainer(IRunMode runMode)
+   public MicrosoftDependencyInjectionContainer(IRunMode runMode) : base(runMode)
    {
-      RunMode = runMode;
       _services = new ServiceCollection();
    }
 
-   public IRunMode RunMode { get; }
-
-   public void Register(params ComponentRegistration[] registrations)
+   protected override void RegisterInContainer(ComponentRegistration[] registrations)
    {
-      _registeredComponents.AddRange(registrations);
 
       foreach(var componentRegistration in registrations)
       {
@@ -62,9 +57,7 @@ public sealed class MicrosoftDependencyInjectionContainer : IDependencyInjection
       }
    }
 
-   public IEnumerable<ComponentRegistration> RegisteredComponents() => _registeredComponents;
-
-   public IServiceLocator ServiceLocator
+   public override IServiceLocator ServiceLocator
    {
       get
       {
@@ -112,16 +105,23 @@ public sealed class MicrosoftDependencyInjectionContainer : IDependencyInjection
       });
    }
 
-   public void Dispose()
+   [SuppressMessage("Design", "CA1063:Implement IDisposable Correctly", Justification = "CA1063 reports 'Dispose should be public and sealed' but incorrectly flags the protected Dispose(bool) override instead of recognizing this sealed class already has a sealed public Dispose() inherited from the base class.")]
+   protected override void Dispose(bool disposing)
    {
-      Assert.State.Is(_scopeCache.Value == null, () => "Scopes must be disposed before the container");
-      if(_isDisposed) return;
-      _isDisposed = true;
-      _serviceProvider?.Dispose();
-      _serviceProvider = null;
+      if (disposing)
+      {
+         Assert.State.Is(_scopeCache.Value == null, () => "Scopes must be disposed before the container");
+         if(!_isDisposed)
+         {
+            _isDisposed = true;
+            _serviceProvider?.Dispose();
+            _serviceProvider = null;
+         }
+      }
+      base.Dispose(disposing);
    }
 
-   public async ValueTask DisposeAsync()
+   protected override async ValueTask DisposeAsyncCore()
    {
       Assert.State.Is(_scopeCache.Value == null, () => "Scopes must be disposed before the container");
       if(!_isDisposed)
@@ -133,6 +133,6 @@ public sealed class MicrosoftDependencyInjectionContainer : IDependencyInjection
          }
          _serviceProvider = null;
       }
-      await Task.CompletedTask.caf();
+      await base.DisposeAsyncCore().caf();
    }
 }
