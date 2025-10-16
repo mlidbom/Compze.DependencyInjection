@@ -6,7 +6,7 @@ using Compze.Tests.Infrastructure.XUnit.PluggableComponents;
 using Compze.Utilities.DependencyInjection;
 using FluentAssertions;
 
-namespace Compze.Tests.Integration.XUnit.DependencyInjection;
+namespace Compze.Tests.Integration.DependencyInjection;
 
 public class DuplicateRegistrationTests : XUnitTestBase
 {

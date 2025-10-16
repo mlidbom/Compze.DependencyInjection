@@ -5,7 +5,7 @@ using Compze.Utilities.DependencyInjection;
 using FluentAssertions;
 using static FluentAssertions.FluentActions;
 
-namespace Compze.Tests.Integration.XUnit.DependencyInjection;
+namespace Compze.Tests.Integration.DependencyInjection;
 
 public class LifestyleValidationTests : UniversalTestBase
 {
