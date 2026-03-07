@@ -9,7 +9,7 @@ public class When_resolving_an_untracked_transient
    public void each_resolve_returns_a_new_instance()
    {
       using var container = DependencyInjectionContainerFactory.CreateContainer();
-      container.Register(UntrackedTransient.For<IMyService>().CreatedBy(() => new MyService()));
+      container.Register(Transient.For<IMyService>().CreatedBy(() => new MyService()));
 
       var serviceLocator = container.ServiceLocator;
       var first = serviceLocator.Resolve<IMyService>();
@@ -25,7 +25,7 @@ public class When_resolving_an_untracked_transient
 
       {
          var container = DependencyInjectionContainerFactory.CreateContainer();
-         container.Register(UntrackedTransient.For<IDisposableService>().CreatedBy(() => new DisposableService()));
+         container.Register(Transient.For<IDisposableService>().CreatedBy(() => new DisposableService()));
 
          var serviceLocator = container.ServiceLocator;
          instance = (DisposableService)serviceLocator.Resolve<IDisposableService>();
@@ -42,7 +42,7 @@ public class When_resolving_an_untracked_transient
    public void disposable_instances_within_a_scope_are_not_disposed_when_scope_is_disposed()
    {
       using var container = DependencyInjectionContainerFactory.CreateContainer();
-      container.Register(UntrackedTransient.For<IDisposableService>().CreatedBy(() => new DisposableService()));
+      container.Register(Transient.For<IDisposableService>().CreatedBy(() => new DisposableService()));
 
       var serviceLocator = container.ServiceLocator;
 
@@ -63,7 +63,7 @@ public class When_resolving_an_untracked_transient
       using var container = DependencyInjectionContainerFactory.CreateContainer();
       container.Register(
          Singleton.For<ISingletonDependency>().CreatedBy(() => new SingletonDependency()),
-         UntrackedTransient.For<IServiceWithDependency>().CreatedBy((ISingletonDependency dep) => new ServiceWithDependency(dep))
+         Transient.For<IServiceWithDependency>().CreatedBy((ISingletonDependency dep) => new ServiceWithDependency(dep))
       );
 
       var serviceLocator = container.ServiceLocator;

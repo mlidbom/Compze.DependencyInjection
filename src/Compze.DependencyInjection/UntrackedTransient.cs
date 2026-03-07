@@ -14,5 +14,5 @@ public static class UntrackedTransient
    public static TransientRegistrationWithoutInstantiationSpec<TService1> For<TService1, TService2, TService3>() where TService1 : class => For<TService1>(EnumerableCE.OfTypes<TService2, TService3>());
    public static TransientRegistrationWithoutInstantiationSpec<TService1> For<TService1, TService2>() where TService1 : class => For<TService1>(EnumerableCE.OfTypes<TService2>());
    public static TransientRegistrationWithoutInstantiationSpec<TService> For<TService>() where TService : class => For<TService>([]);
-   static TransientRegistrationWithoutInstantiationSpec<TService> For<TService>(IEnumerable<Type> additionalServices) where TService : class => new(Lifestyle.UntrackedTransient, additionalServices);
+   static TransientRegistrationWithoutInstantiationSpec<TService> For<TService>(IEnumerable<Type> additionalServices) where TService : class => new(Lifestyle.Transient, additionalServices);
 }
