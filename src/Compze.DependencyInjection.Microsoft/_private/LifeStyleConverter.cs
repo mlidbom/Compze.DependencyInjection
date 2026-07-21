@@ -1,7 +1,7 @@
 using Compze.DependencyInjection.Abstractions;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Compze.DependencyInjection.Microsoft;
+namespace Compze.DependencyInjection.Microsoft._private;
 
 static class LifeStyleConverter
 {
