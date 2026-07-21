@@ -1,6 +1,6 @@
 using System.Collections.Concurrent;
 
-namespace Compze.DependencyInjection.DryIoc;
+namespace Compze.DependencyInjection.DryIoc.Private;
 
 sealed class DisposableTracker
 {
