@@ -1,7 +1,7 @@
 using System.Collections;
 using Compze.DependencyInjection.Abstractions;
 
-namespace Compze.DependencyInjection.Private;
+namespace Compze.DependencyInjection._private;
 
 ///<summary>
 /// The concrete <see cref="IComponentSet{TService}"/>: a thin, typed view over the <see cref="IServiceResolver"/> that<br/>

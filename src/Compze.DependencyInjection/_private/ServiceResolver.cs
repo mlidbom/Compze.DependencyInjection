@@ -1,6 +1,6 @@
 using Compze.DependencyInjection.Abstractions;
 
-namespace Compze.DependencyInjection.Private;
+namespace Compze.DependencyInjection._private;
 
 ///<summary>
 /// The concrete <see cref="IServiceResolver{TService}"/>: a thin, typed view over the <see cref="IServiceResolver"/><br/>
