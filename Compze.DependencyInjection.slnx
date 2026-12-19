@@ -1,8 +1,24 @@
 <Solution>
-  <Project Path="src/Compze.DependencyInjection/Compze.DependencyInjection.csproj" />
-  <Project Path="src/Compze.DependencyInjection.Autofac/Compze.DependencyInjection.Autofac.csproj" />
-  <Project Path="src/Compze.DependencyInjection.Microsoft/Compze.DependencyInjection.Microsoft.csproj" />
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Build.targets" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/Compze.DependencyInjection/">
+    <Project Path="src/Compze.DependencyInjection/Compze.DependencyInjection.csproj" />
+    <Project Path="src/Compze.DependencyInjection.Extensions.Hosting/Compze.DependencyInjection.Extensions.Hosting.csproj" />
+  </Folder>
+  <Folder Name="/Containers/">
+    <Project Path="src/Compze.DependencyInjection.Autofac/Compze.DependencyInjection.Autofac.csproj" />
+    <Project Path="src/Compze.DependencyInjection.Autofac.Extensions.Hosting/Compze.DependencyInjection.Autofac.Extensions.Hosting.csproj" />
+    <Project Path="src/Compze.DependencyInjection.Microsoft/Compze.DependencyInjection.Microsoft.csproj" />
+    <Project Path="src/Compze.DependencyInjection.Microsoft.Extensions.Hosting/Compze.DependencyInjection.Microsoft.Extensions.Hosting.csproj" />
+  </Folder>
   <Folder Name="/Specifications/">
     <Project Path="test/Compze.DependencyInjection.Specifications/Compze.DependencyInjection.Specifications.csproj" />
+    <Project Path="test/Compze.DependencyInjection.MsDiCompliance/Compze.DependencyInjection.MsDiCompliance.csproj" />
+  </Folder>
+  <Folder Name="/Code policies/">
+    <Project Path="test/Compze.DependencyInjection.Tests.CodePolicies/Compze.DependencyInjection.Tests.CodePolicies.csproj" />
   </Folder>
 </Solution>

@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
    <PropertyGroup>
+      <Version>0.69.0-alpha</Version>
       <Nullable>enable</Nullable>
       <!-- TODO:docs: Remove once all public API members have XML documentation comments -->
       <NoWarn>CS1591</NoWarn>
@@ -8,8 +9,8 @@
    <ItemGroup>
       <PackageReference Include="Autofac.Extensions.DependencyInjection" Version="10.0.0" />
    </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Compze.DependencyInjection.Autofac\Compze.DependencyInjection.Autofac.csproj" />
-    <ProjectReference Include="..\Compze.DependencyInjection.Extensions.Hosting\Compze.DependencyInjection.Extensions.Hosting.csproj" />
-  </ItemGroup>
+   <ItemGroup>
+      <ProjectReference Include="..\Compze.DependencyInjection.Autofac\Compze.DependencyInjection.Autofac.csproj" />
+      <ProjectReference Include="..\Compze.DependencyInjection.Extensions.Hosting\Compze.DependencyInjection.Extensions.Hosting.csproj" />
+   </ItemGroup>
 </Project>

@@ -15,18 +15,18 @@
       <PackageReference Include="xunit.v3.mtp-off" Version="4.0.3" />
    </ItemGroup>
    <ItemGroup>
-      <PackageReference Include="Compze.xUnitBDD" Version="$(CompzeXUnitVersion)" />
-      <PackageReference Include="Compze.xUnitMatrix" Version="$(CompzeXUnitVersion)" />
+      <PackageReference Include="Compze.xUnitBDD" Version="0.17.0-beta" />
+      <PackageReference Include="Compze.xUnitMatrix" Version="0.17.0-beta" />
    </ItemGroup>
    <ItemGroup>
-      <PackageReference Include="Compze.Must" Version="$(CompzeMustVersion)" />
+      <PackageReference Include="Compze.Must" Version="0.20.0" />
    </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\..\src\Compze.DependencyInjection.Autofac.Extensions.Hosting\Compze.DependencyInjection.Autofac.Extensions.Hosting.csproj" />
-    <ProjectReference Include="..\..\src\Compze.DependencyInjection.Autofac\Compze.DependencyInjection.Autofac.csproj" />
-    <ProjectReference Include="..\..\src\Compze.DependencyInjection.Extensions.Hosting\Compze.DependencyInjection.Extensions.Hosting.csproj" />
-    <ProjectReference Include="..\..\src\Compze.DependencyInjection.Microsoft.Extensions.Hosting\Compze.DependencyInjection.Microsoft.Extensions.Hosting.csproj" />
-    <ProjectReference Include="..\..\src\Compze.DependencyInjection.Microsoft\Compze.DependencyInjection.Microsoft.csproj" />
-    <ProjectReference Include="..\..\src\Compze.DependencyInjection\Compze.DependencyInjection.csproj" />
-  </ItemGroup>
+   <ItemGroup>
+      <ProjectReference Include="..\..\src\Compze.DependencyInjection.Autofac.Extensions.Hosting\Compze.DependencyInjection.Autofac.Extensions.Hosting.csproj" />
+      <ProjectReference Include="..\..\src\Compze.DependencyInjection.Autofac\Compze.DependencyInjection.Autofac.csproj" />
+      <ProjectReference Include="..\..\src\Compze.DependencyInjection.Extensions.Hosting\Compze.DependencyInjection.Extensions.Hosting.csproj" />
+      <ProjectReference Include="..\..\src\Compze.DependencyInjection.Microsoft.Extensions.Hosting\Compze.DependencyInjection.Microsoft.Extensions.Hosting.csproj" />
+      <ProjectReference Include="..\..\src\Compze.DependencyInjection.Microsoft\Compze.DependencyInjection.Microsoft.csproj" />
+      <ProjectReference Include="..\..\src\Compze.DependencyInjection\Compze.DependencyInjection.csproj" />
+   </ItemGroup>
 </Project>
