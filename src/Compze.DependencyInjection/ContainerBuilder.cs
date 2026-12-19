@@ -11,6 +11,7 @@ public abstract class ContainerBuilder : IContainerBuilder
 {
    readonly RegisteredComponents _registeredComponents = new();
    readonly IComponentRegistrar _registrar;
+   ComponentSetExclusivityGuard? _componentSetExclusivity;
    bool _built;
 
    internal bool IsClone { get; set; }
@@ -31,6 +32,7 @@ public abstract class ContainerBuilder : IContainerBuilder
       AddComponentSetRegistrations();
       AssertLifeStyleCombinationsAreValid();
       AssertNoSingularDependenciesOnComponentSetTypes();
+      _componentSetExclusivity = new ComponentSetExclusivityGuard(_registeredComponents);
       RegisterInContainer([.._registeredComponents]);
       return BuildInternal();
    }
@@ -63,6 +65,7 @@ public abstract class ContainerBuilder : IContainerBuilder
    }
 
    protected ContainerOptions Options { get; private set; } = ContainerOptions.Default;
+   internal ComponentSetExclusivityGuard ComponentSetExclusivity => _componentSetExclusivity._assert().NotNull();
 
    protected abstract DependencyInjectionContainer BuildInternal();
 

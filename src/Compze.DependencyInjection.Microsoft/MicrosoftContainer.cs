@@ -13,8 +13,8 @@ public sealed class MicrosoftContainer : DependencyInjectionContainer, IRootReso
 
    ///<summary>Creates the container, whose <see cref="ServiceProvider"/> <paramref name="buildTheServiceProviderServing"/> builds,<br/>
    /// given the container to serve as the container's own services.</summary>
-   internal MicrosoftContainer(IReadOnlyList<ComponentRegistration> registrations, Func<MicrosoftContainer, ServiceProvider> buildTheServiceProviderServing)
-      : base(registrations) =>
+   internal MicrosoftContainer(MicrosoftContainerBuilder builder, Func<MicrosoftContainer, ServiceProvider> buildTheServiceProviderServing)
+      : base(builder) =>
       _serviceProvider = buildTheServiceProviderServing(this);
 
    protected override MicrosoftContainerBuilder CreateCloneContainerBuilder() => (MicrosoftContainerBuilder)base.CreateCloneContainerBuilder();

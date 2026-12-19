@@ -14,18 +14,10 @@ public sealed class AutofacContainerBuilder : ContainerBuilder, IAutofacBuilderI
 
    protected override void RegisterInContainer(ComponentRegistration[] registrations)
    {
-      // Guards a component-factory-injected or scope-level IServiceResolver against resolving through the wrong one of
-      // Resolve/ResolveSet — see DependencyInjectionContainer.Resolve/ResolveSet for the equivalent root-level guard.
-      var componentSetServiceTypes = registrations.Where(it => it.IsComponentSetMember).SelectMany(it => it.ServiceTypes).ToHashSet();
-      var singularServiceTypes = registrations.Where(it => !it.IsComponentSetMember).SelectMany(it => it.ServiceTypes).ToHashSet();
-
-      _containerBuilder.Register(componentContext =>
-      {
-         var scope = componentContext.Resolve<ILifetimeScope>();
-         return new ScopeResolver(
-            serviceType => ComponentSetExclusivityGuard.Resolve(serviceType, componentSetServiceTypes, scope.Resolve),
-            serviceType => ComponentSetExclusivityGuard.ResolveSet(serviceType, singularServiceTypes, resolvedServiceType => ResolveAll(scope, resolvedServiceType)));
-      }).InstancePerLifetimeScope();
+      var guard = ComponentSetExclusivity;
+      var allowScopedResolutionFromRoot = Options.AllowScopedResolutionFromRoot;
+      _containerBuilder.Register(componentContext => new ScopeResolver(LifetimeStableResolver(componentContext)))
+                       .InstancePerLifetimeScope();
       _containerBuilder.Register(componentContext => (IScopeResolver)componentContext.Resolve<ScopeResolver>())
                        .As<IScopeResolver>()
                        .InstancePerLifetimeScope();
@@ -34,26 +26,27 @@ public sealed class AutofacContainerBuilder : ContainerBuilder, IAutofacBuilderI
       foreach(var registration in registrations)
       {
          var serviceTypes = registration.ServiceTypes.ToArray();
+         var factory = registration.InstantiationSpec;
 
          switch(registration.Lifestyle)
          {
             case Lifestyle.Singleton:
-               if(registration.InstantiationSpec.SingletonInstance is {} instance)
+               if(factory.SingletonInstance is {} instance)
                {
                   foreach(var serviceType in serviceTypes)
                      _containerBuilder.RegisterInstance(instance).As(serviceType).ExternallyOwned();
                } else
                {
-                  RegisterComponentThatCompzeDisposes(registration.InstantiationSpec, componentContext => registration.InstantiationSpec.RunFactoryMethod(LifetimeStableResolver(componentContext, componentSetServiceTypes, singularServiceTypes)))
+                  RegisterComponentThatCompzeDisposes(factory, CreateComponent)
                     .As(serviceTypes)
                     .SingleInstance();
                }
 
                break;
             case Lifestyle.Scoped:
-               RegisterComponentThatCompzeDisposes(registration.InstantiationSpec, componentContext =>
+               RegisterComponentThatCompzeDisposes(factory, componentContext =>
                   {
-                     if(!Options.AllowScopedResolutionFromRoot)
+                     if(!allowScopedResolutionFromRoot)
                      {
                         var currentScope = componentContext.Resolve<ILifetimeScope>();
                         if(currentScope.Tag is "root")
@@ -63,19 +56,28 @@ public sealed class AutofacContainerBuilder : ContainerBuilder, IAutofacBuilderI
                               + "ContainerOptions.AllowScopedResolutionFromRoot to opt into the broken-by-design behavior.");
                      }
 
-                     return registration.InstantiationSpec.RunFactoryMethod(componentContext.Resolve<ScopeResolver>());
+                     return factory.RunFactoryMethod(componentContext.Resolve<ScopeResolver>());
                   })
                  .As(serviceTypes)
                  .InstancePerLifetimeScope();
                break;
             case Lifestyle.TrackedTransient:
-               RegisterComponentThatCompzeDisposes(registration.InstantiationSpec, componentContext => registration.InstantiationSpec.RunFactoryMethod(LifetimeStableResolver(componentContext, componentSetServiceTypes, singularServiceTypes)))
+               RegisterComponentThatCompzeDisposes(factory, CreateComponent)
                  .As(serviceTypes)
                  .InstancePerDependency();
                break;
             default:
                throw new ArgumentOutOfRangeException(nameof(registrations), registration.Lifestyle, $"Unsupported lifestyle: {registration.Lifestyle}");
          }
+
+         object CreateComponent(IComponentContext componentContext) => factory.RunFactoryMethod(LifetimeStableResolver(componentContext));
+      }
+
+      ServiceResolver LifetimeStableResolver(IComponentContext componentContext)
+      {
+         // A component may use its resolver after this resolution ends and the Autofac.IComponentContext expires.
+         var scope = componentContext.Resolve<ILifetimeScope>();
+         return guard.CreateResolver(scope.Resolve, serviceType => ResolveAll(scope, serviceType));
       }
    }
 
@@ -94,17 +96,6 @@ public sealed class AutofacContainerBuilder : ContainerBuilder, IAutofacBuilderI
                         })
                        .ExternallyOwned();
 
-   // Wraps the Resolve of the owning ILifetimeScope, NOT of the IComponentContext. The context is only valid during the
-   // current resolve operation, but a component may hold onto its IServiceResolver and resolve through it later — e.g. an
-   // IServiceResolver<T> taken to break a circular dependency. The lifetime scope stays valid for the component's lifetime.
-   static ServiceResolver LifetimeStableResolver(IComponentContext componentContext, IReadOnlySet<Type> componentSetServiceTypes, IReadOnlySet<Type> singularServiceTypes)
-   {
-      var scope = componentContext.Resolve<ILifetimeScope>();
-      return new ServiceResolver(
-         serviceType => ComponentSetExclusivityGuard.Resolve(serviceType, componentSetServiceTypes, scope.Resolve),
-         serviceType => ComponentSetExclusivityGuard.ResolveSet(serviceType, singularServiceTypes, resolvedServiceType => ResolveAll(scope, resolvedServiceType)));
-   }
-
    static IEnumerable<object> ResolveAll(IComponentContext componentContext, Type serviceType) =>
       (IEnumerable<object>)componentContext.Resolve(typeof(IEnumerable<>).MakeGenericType(serviceType));
 
@@ -119,7 +110,7 @@ public sealed class AutofacContainerBuilder : ContainerBuilder, IAutofacBuilderI
       _containerBuilder.Register(_ => builtContainer).SingleInstance().ExternallyOwned();
       // ReSharper restore AccessToModifiedClosure
       var container = _containerBuilder.Build();
-      builtContainer = new AutofacContainer(container, RegisteredComponents());
+      builtContainer = new AutofacContainer(container, this);
       return builtContainer;
    }
    global::Autofac.ContainerBuilder IAutofacBuilderInternals.ContainerBuilder => _containerBuilder;

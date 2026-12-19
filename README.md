@@ -17,10 +17,9 @@ Each package's own README.md, in `src/<package>`, says how to use it, and its CH
 
 ## Releases
 
-Each package has its own version, in its project file, and each release of it its own tag, `<package>/v<version>`, such
-as `Compze.DependencyInjection/v0.69.0-alpha`. Each release of a package releases the packages that use its internals
-too, since they require the exact version they were built against. Their releases up to 0.69.0-alpha, in December 2026,
-were made from Compze.
+All six packages ship together at the version in [src/Directory.Build.props](src/Directory.Build.props).
+Use the same version for every DI package you reference. Each package has its own release notes and Git tag,
+such as `Compze.DependencyInjection/v0.69.2-alpha`. Releases through 0.69.0-alpha came from Compze.
 
 ## Building
 

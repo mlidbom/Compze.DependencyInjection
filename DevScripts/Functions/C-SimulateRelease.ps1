@@ -5,12 +5,11 @@ function C-SimulateRelease {
 
     .DESCRIPTION
     Does what the pack job of .github/workflows/publish.yml does: packs every package in Release, then runs
-    .github/scripts/check_the_release.py on them. That takes each package whose version no release has published, and
-    checks that each package is at the version its project file states, the exact versions where a package uses another's
-    internals, that a package whose internals another uses is released with it, and that each released package's changelog
-    has a section for its version. It shows the release notes the sections make.
+    .github/scripts/check_the_release.py on them. All six must match src/Directory.Build.props and have release notes.
+    Any remaining "## Unreleased" section, incorrect dependency on a package granting access to its internals or
+    partial set of release tags stops the release. If all six tags exist, there is nothing to release.
 
-    The packed packages are left in artifacts/packed, and the release in artifacts/release.
+    The packed packages are left in artifacts/packed. A new release goes in artifacts/release.
 
     .PARAMETER NoBuild
     Packs what the last Release build built, without building.
@@ -43,7 +42,13 @@ function C-SimulateRelease {
     }
 
     $python = Get-PythonCommand
+    $PSNativeCommandUseErrorActionPreference = $false
     & $python (Join-Path (Join-Path (Join-Path $script:RepositoryRoot '.github') 'scripts') 'check_the_release.py') $packedFolder $releaseFolder
+    if ($LASTEXITCODE -eq 3) {
+        # All six tags exist. Publishing stops before upload, and the simulation has nothing to show.
+        $global:LASTEXITCODE = 0
+        return
+    }
     if ($LASTEXITCODE -ne 0) {
         Write-CommandFailure -Command $PSCmdlet -Message 'The release would stop at the check above.'
         return

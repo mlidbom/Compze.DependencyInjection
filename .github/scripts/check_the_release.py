@@ -1,22 +1,14 @@
-"""Decides which packages a release publishes, checks them, and lays them out for publish.yml to publish.
+"""Check all six DI packages before publish.yml sends any of them to the shared feed.
 
 Usage:
   python3 check_the_release.py <folder of every package, packed> <release folder to create>
 
-A release publishes each package whose version no release has published yet: each whose release tag, <package>/v<version>,
-the repository on GitHub doesn't have. A package's version is the one its project file, src/<package>/<package>.csproj,
-states.
+All six packages must match src/Directory.Build.props and have release notes, with no Unreleased sections left.
+Dependencies on packages granting access to their internals must use exact versions. Directory.Build.targets
+relies on undocumented NuGet behavior for those brackets, so check the packed dependencies here.
 
-It refuses, creating nothing, when
-- no package has a version that no release has published;
-- a package was packed at a version other than the one its project file states;
-- a package that uses the internals of another package of this repository, one whose project grants it
-  InternalsVisibleTo, depends on it at anything but exactly the version it was built with, [version].
-  Directory.Build.targets brackets those versions through NuGet behavior that isn't documented, so this stops a release
-  whose packages would accept another version;
-- a package is released and a package that uses its internals isn't: the last release of that one requires an earlier
-  version, so a consumer of both couldn't take the new one;
-- a released package's CHANGELOG.md has no section for its version, "## <version>", which becomes its release notes.
+Each package keeps its own GitHub release and tag. If all six tags exist, exit 3 (nothing to release).
+Any other refusal, including a partial set of tags, is an error. Neither case creates a release folder.
 
 The release folder gets
 - packages/: the packages to publish, as the shared feed takes them;
@@ -41,7 +33,7 @@ def local_name(element: ElementTree.Element) -> str:
 
 
 class Package:
-    """A package of this repository, packed: what its .nupkg says, and what its project and changelog say of it."""
+    """A packed DI package and its release notes."""
 
     def __init__(self, file: pathlib.Path) -> None:
         self.file = file
@@ -54,20 +46,26 @@ class Package:
         self.version = next(it.text or "" for it in metadata if local_name(it) == "version")
         self.dependencies = {it.get("id", ""): it.get("version", "") for it in metadata.iter() if local_name(it) == "dependency"}
         self.tag = f"{self.id}/v{self.version}"
-        self.project_text = (REPOSITORY / "src" / self.id / f"{self.id}.csproj").read_text(encoding="utf-8")
 
-    def stated_version(self) -> str | None:
-        match = re.search(r"<Version>([^<]+)</Version>", self.project_text)
-        return match[1] if match else None
+    def check_internal_dependencies(self, packages: dict[str, "Package"]) -> None:
+        """Every DI package using this one's internals needs the exact version it was built against."""
+        project = ElementTree.parse(REPOSITORY / "src" / self.id / f"{self.id}.csproj")
+        grantees = {it.attrib["Include"] for it in project.iter("InternalsVisibleTo")}
+        for consumer in grantees & packages.keys():
+            dependency = packages[consumer].dependencies.get(self.id)
+            if dependency != f"[{self.version}]":
+                sys.exit(f"{consumer} uses the internals of {self.id} and must require exactly [{self.version}]. "
+                         f"Found {dependency or 'no dependency'}.")
 
-    def grantees(self) -> set[str]:
-        """The assemblies this package's project grants InternalsVisibleTo."""
-        return set(re.findall(r'<InternalsVisibleTo Include="([^"]+)"', self.project_text))
-
-    def release_notes(self) -> str | None:
-        changelog = (REPOSITORY / "src" / self.id / "CHANGELOG.md").read_text(encoding="utf-8")
-        section = re.search(rf"^## {re.escape(self.version)}[ \t]*\r?\n(?P<notes>.*?)(?=^## |\Z)", changelog, re.MULTILINE | re.DOTALL)
-        return section["notes"].strip() if section and section["notes"].strip() else None
+    def release_notes(self) -> str:
+        path = pathlib.Path("src") / self.id / "CHANGELOG.md"
+        changelog = (REPOSITORY / path).read_text(encoding="utf-8-sig")
+        if re.search(r"^##[ \t]+Unreleased[ \t]*$", changelog, re.MULTILINE | re.IGNORECASE):
+            sys.exit(f"{path} still has a '## Unreleased' section. Run C-Prepare-Release before releasing.")
+        sections = re.findall(rf"^##[ \t]+{re.escape(self.version)}[ \t]*\n(.*?)(?=^##[ \t]|\Z)", changelog, re.MULTILINE | re.DOTALL)
+        if len(sections) != 1 or not sections[0].strip():
+            sys.exit(f"{path} needs one '## {self.version}' section with release notes.")
+        return sections[0].strip()
 
 
 def released_tags() -> set[str]:
@@ -75,36 +73,56 @@ def released_tags() -> set[str]:
     return {line.split("\t")[1].removeprefix("refs/tags/").removesuffix("^{}") for line in listing.splitlines()}
 
 
-def problems_with_the_release(packages: dict[str, Package], released: list[Package]) -> list[str]:
-    problems: list[str] = []
-    if not released:
-        problems.append("No package has a version that no release has published, so there is nothing to release. C-Prepare-Release raises a package's version.")
-    for package in packages.values():
-        if package.stated_version() != package.version:
-            problems.append(f"{package.file.name} is version {package.version}, and src/{package.id}/{package.id}.csproj states {package.stated_version() or 'no version'}.")
-        for dependency in (packages[it] for it in package.dependencies if it in packages):
-            if package.id in dependency.grantees() and package.dependencies[dependency.id] != f"[{dependency.version}]":
-                problems.append(f"{package.id} uses the internals of {dependency.id}, and depends on it at {package.dependencies[dependency.id]}, not exactly [{dependency.version}].")
-    for package in released:
-        for user_of_its_internals in (packages[it] for it in package.grantees() if it in packages):
-            if user_of_its_internals not in released:
-                problems.append(f"{package.id} {package.version} is released, and {user_of_its_internals.id}, which uses its internals, isn't: its last release requires an earlier {package.id}. Raise its version too: C-Prepare-Release -Package {package.id} does.")
-        if package.release_notes() is None:
-            problems.append(f"src/{package.id}/CHANGELOG.md has no section for {package.version}: '## {package.version}', with what changed under it.")
-    return problems
+def shared_version() -> str:
+    versions = ElementTree.parse(REPOSITORY / "src" / "Directory.Build.props").findall("PropertyGroup/Version")
+    if len(versions) != 1 or not versions[0].text:
+        sys.exit("Expected one <Version> in src/Directory.Build.props.")
+    return versions[0].text
 
 
-def create_the_release(released: list[Package], release_folder: pathlib.Path) -> None:
+def checked_packages(packed_folder: pathlib.Path) -> list[Package]:
+    expected = {it.stem for it in (REPOSITORY / "src").glob("*/*.csproj")}
+    packages = [Package(file) for file in sorted(packed_folder.glob("*.nupkg"))]
+    packed = {it.id: it for it in packages}
+    if len(expected) != 6 or len(packages) != 6 or packed.keys() != expected:
+        sys.exit(f"Expected one package for each of the six DI csprojs: {', '.join(sorted(expected))}. "
+                 f"Found {len(packages)}: {', '.join(it.id for it in packages)}.")
+
+    version = shared_version()
+    mismatches = [f"{it.id} {it.version}" for it in packages if it.version != version]
+    if mismatches:
+        sys.exit(f"All six packages must match version {version} in src/Directory.Build.props. Different versions: {', '.join(mismatches)}.")
+
+    for package in packages:
+        if not package.symbols_file.is_file():
+            sys.exit(f"Missing symbol package {package.symbols_file.name}.")
+        package.check_internal_dependencies(packed)
+    return packages
+
+
+def check_release_tags(packages: list[Package]) -> None:
+    tags = released_tags()
+    existing = [it.tag for it in packages if it.tag in tags]
+    if len(existing) == len(packages):
+        print(f"All six DI packages at {packages[0].version} are already tagged. Nothing to release.")
+        sys.exit(3)
+    if existing:
+        missing = [it.tag for it in packages if it.tag not in tags]
+        sys.exit("Only some DI release tags exist. All six packages must be released together.\n"
+                 f"Existing tags: {', '.join(existing)}\nMissing tags: {', '.join(missing)}")
+
+
+def create_the_release(packages: list[Package], release_notes: dict[str, str], release_folder: pathlib.Path) -> None:
     packages_folder = release_folder / "packages"
     symbols_and_notes_folder = release_folder / "symbols-and-notes"
     (symbols_and_notes_folder / "notes").mkdir(parents=True)
     packages_folder.mkdir()
     github_releases = []
-    for package in released:
+    for package in packages:
         shutil.copy2(package.file, packages_folder)
         shutil.copy2(package.symbols_file, symbols_and_notes_folder)
         notes = f"notes/{package.id}.md"
-        (symbols_and_notes_folder / notes).write_text(f"{package.release_notes()}\n", encoding="utf-8")
+        (symbols_and_notes_folder / notes).write_text(f"{release_notes[package.id]}\n", encoding="utf-8")
         github_releases.append({
             "tag": package.tag,
             "title": f"{package.id} {package.version}",
@@ -116,15 +134,12 @@ def create_the_release(released: list[Package], release_folder: pathlib.Path) ->
 
 
 def check_and_create_the_release(packed_folder: pathlib.Path, release_folder: pathlib.Path) -> None:
-    packages = {it.id: it for it in (Package(file) for file in sorted(packed_folder.glob("*.nupkg")))}
-    tags = released_tags()
-    released = [it for it in packages.values() if it.tag not in tags]
-    problems = problems_with_the_release(packages, released)
-    if problems:
-        sys.exit("\n".join(problems))
-    create_the_release(released, release_folder)
-    for package in packages.values():
-        print(f"{package.id} {package.version}: {'released now' if package in released else 'released earlier, so left out'}")
+    packages = checked_packages(packed_folder)
+    notes = {it.id: it.release_notes() for it in packages}
+    check_release_tags(packages)
+    create_the_release(packages, notes, release_folder)
+    for package in packages:
+        print(f"{package.id} {package.version}: ready to publish")
 
 
 if __name__ == "__main__":

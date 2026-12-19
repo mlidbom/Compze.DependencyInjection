@@ -10,14 +10,18 @@ namespace Compze.DependencyInjection;
 public abstract class DependencyInjectionContainer : IDependencyInjectionContainer
 {
    readonly IReadOnlyList<ComponentRegistration> _registrations;
-   readonly IReadOnlySet<Type> _singularServiceTypes;
-   readonly IReadOnlySet<Type> _componentSetServiceTypes;
+   readonly ServiceResolver _resolver;
 
    protected DependencyInjectionContainer(IReadOnlyList<ComponentRegistration> registrations)
+      : this(registrations, new ComponentSetExclusivityGuard(registrations)) {}
+
+   internal DependencyInjectionContainer(ContainerBuilder builder)
+      : this(builder.RegisteredComponents(), builder.ComponentSetExclusivity) {}
+
+   DependencyInjectionContainer(IReadOnlyList<ComponentRegistration> registrations, ComponentSetExclusivityGuard componentSetExclusivity)
    {
       _registrations = registrations;
-      _singularServiceTypes = registrations.Where(it => !it.IsComponentSetMember).SelectMany(it => it.ServiceTypes).ToHashSet();
-      _componentSetServiceTypes = registrations.Where(it => it.IsComponentSetMember).SelectMany(it => it.ServiceTypes).ToHashSet();
+      _resolver = componentSetExclusivity.CreateResolver(ResolveCore, ResolveSetCore);
    }
 
    /// <summary>
@@ -25,14 +29,14 @@ public abstract class DependencyInjectionContainer : IDependencyInjectionContain
    /// <paramref name="serviceType"/> was not registered as a component set member (<c>ForSet(...)</c>) — those are only
    /// resolvable through <see cref="ResolveSet"/>.
    /// </summary>
-   public object Resolve(Type serviceType) => ComponentSetExclusivityGuard.Resolve(serviceType, _componentSetServiceTypes, ResolveCore);
+   public object Resolve(Type serviceType) => _resolver.Resolve(serviceType);
 
    /// <summary>
    /// Resolves every component registered as a member of the <paramref name="serviceType"/> component set (<c>ForSet(...)</c>).
    /// Delegates to <see cref="ResolveSetCore"/> after asserting <paramref name="serviceType"/> was not registered as a singular
    /// service — those are only resolvable through <see cref="Resolve"/>.
    /// </summary>
-   public IEnumerable<object> ResolveSet(Type serviceType) => ComponentSetExclusivityGuard.ResolveSet(serviceType, _singularServiceTypes, ResolveSetCore);
+   public IEnumerable<object> ResolveSet(Type serviceType) => _resolver.ResolveSet(serviceType);
 
    /// <summary>The concrete container's own singular resolution — see <see cref="Resolve"/> for the exclusivity guard around it.</summary>
    protected abstract object ResolveCore(Type serviceType);
