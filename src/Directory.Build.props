@@ -1,6 +1,6 @@
 <Project>
   <Import Project="$(MSBuildThisFileDirectory)../Directory.Build.props" />
   <PropertyGroup>
-    <Version>0.69.2-alpha</Version>
+    <Version>0.70.0-alpha</Version>
   </PropertyGroup>
 </Project>

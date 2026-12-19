@@ -4,6 +4,10 @@ All notable changes to Compze.DependencyInjection.Autofac.Extensions.Hosting wil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.70.0-alpha
+
+- **No code changes:** released with DI's other packages, which share one version from this release on.
+
 ## 0.69.2-alpha
 
 - **No code changes: released so that all six of DI's packages share one version,** for consumers that pin them

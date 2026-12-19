@@ -4,6 +4,12 @@ All notable changes to Compze.DependencyInjection.Microsoft will be documented i
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.70.0-alpha
+
+- **Built on Compze.DependencyInjection 0.70.0-alpha, which it requires exactly:** see its changelog for the
+  breaking change and the change in run-time behaviour. The adapter now hands DI's core its raw resolve functions,
+  and the core applies the component set check to every resolver. What it allows and refuses is unchanged.
+
 ## 0.69.2-alpha
 
 - **The synchronous runner can finish a Microsoft DI scope after the root provider closes.**

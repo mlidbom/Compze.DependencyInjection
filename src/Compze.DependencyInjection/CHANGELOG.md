@@ -4,7 +4,7 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 0.70.0-alpha
 
 - **Breaking change.** `Compze.DependencyInjection.ComponentSetExclusivityGuard` is now internal.
   Use `IServiceResolver.Resolve` for a singular service and `IServiceResolver.ResolveSet` for a component set.
@@ -15,6 +15,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   exception on the thread pool. The host's unhandled exception policy applies, which normally ends the process.
   The caller of `IScopeFactoryCE.ExecuteInIsolatedScope` still receives the original work failure or the refusal
   to dispose an async-only component synchronously.
+- **All six DI packages share one version from this release on,** and every release publishes all six, changed or
+  not. Pin them together.
 
 ## 0.69.2-alpha
 
