@@ -19,3 +19,27 @@ code is 1 when the command failed.
 `.github/workflows/ci.yml` runs C-Build and C-Test on pushes to main and pull requests: on Linux in Release and on Windows
 in Debug. A push to another branch starts none: `gh workflow run ci.yml --ref <branch>` does. A push to main that changes
 only `.aigents/` starts none either.
+
+## Releasing
+
+A release publishes each package whose version, the `<Version>` in its project file, no release has published yet:
+each whose tag, `<package>/v<version>`, GitHub doesn't have. `di-head` decides each release.
+
+1. **Prepare on the work branch,** after its last merge of main: `C-Prepare-Release -Package <package>` raises the
+   package's version, minor by default, `-Patch` for fixes alone, and gives its CHANGELOG.md a heading `## <version>`.
+   It does the same for each package that uses its internals: .Microsoft and .Autofac with Compze.DependencyInjection,
+   and the two hosting integrations with Compze.DependencyInjection.Extensions.Hosting.
+   Under each heading, write what changed for a consumer of that package. Commit.
+2. **Check it as publishing will:** `C-SimulateRelease` packs every package and runs
+   `.github/scripts/check_the_release.py` on them. It shows which packages the release publishes, and their notes.
+3. **Verify:** push the branch, then `C-Verify-ReleaseCommit`, which runs CI on the pushed commit and requires it to pass
+   with no warnings.
+4. **The go:** send `di-head` the SHA, each package and version, and the evidence. On its go, fast-forward main
+   to the SHA and push main, then run `C-Release -Commit <SHA>`. It runs `.github/workflows/publish.yml` on main, which
+   requires main at the SHA and a passed CI run of it, packs and checks the release, and publishes it to the shared
+   feed. Once the shared feed serves the release, it creates each package's GitHub release and tag.
+5. **Follow it:** `C-Release` returns once the shared feed serves the release; then tell `di-head`. When following
+   is interrupted, `C-Wait-ForReleaseToFinishPublishing` takes it up again. Nothing waits for nuget.org: it has locked
+   Magnus's account since 2026-12-10, so the `nuget-org` job is paused (Magnus, 2026-12-19), and a run doesn't try it.
+
+`C-Pack` packs every package at a trial version, for a consumer to try a build before its release.
