@@ -17,12 +17,10 @@ sealed class Scope<TScope>(IScopeResolver resolver, TScope scope, DisposalRequir
    public void RequireSynchronousDisposeMethodOfAllResolvedComponents() =>
       _requirements.RequireSynchronousDisposeMethodOfAllResolvedComponents();
 
-   ///<summary>Ends the scope of a synchronous run, which has already thrown if the scope needs asynchronous disposal: then the<br/>
-   /// container finishes its <see cref="DisposeAsync"/> when disposed and reports its failures.</summary>
+   ///<summary>Ends a synchronous run that has already thrown if its scope needs asynchronous disposal.<br/>
+   /// In that case <see cref="PendingScopeDisposals"/> reports any failure of <see cref="DisposeAsync"/>.</summary>
    public void EndSynchronousRun()
    {
-      //todo: If the container has already been disposed when a synchronous run refuses an async-only component,
-      //   the container can no longer report a failure of this scope's asynchronous disposal.
       if(_requirements.RequiresAsyncCleanup) _pendingScopeDisposals.Add(DisposeAsync().AsTask());
       else Dispose();
    }

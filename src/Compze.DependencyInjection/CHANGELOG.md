@@ -4,6 +4,15 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **A synchronous run can no longer silently lose a scope cleanup failure during shutdown.** The container reports
+  failures of all asynchronous scope cleanups it accepts, including those submitted while it waits for earlier ones.
+  It stops accepting cleanup before disposing its own components. If a later cleanup fails, DI rethrows the original
+  exception on the thread pool. The host's unhandled exception policy applies, which normally ends the process.
+  The caller of `IScopeFactoryCE.ExecuteInIsolatedScope` still receives the original work failure or the refusal
+  to dispose an async-only component synchronously.
+
 ## 0.69.2-alpha
 
 - **An isolated scope can finish after its container is disposed.** If the work disposes the container, for example

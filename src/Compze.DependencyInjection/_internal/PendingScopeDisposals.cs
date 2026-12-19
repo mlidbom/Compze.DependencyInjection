@@ -5,37 +5,28 @@ using Compze.Threading.Tasks;
 
 namespace Compze.DependencyInjection._internal;
 
-///<summary>The asynchronous disposals of scopes that a synchronous run of a unit of work began, and couldn't await: those of the scopes<br/>
-/// whose components require asynchronous cleanup. The container they belong to finishes them before it disposes the components of<br/>
-/// its root, which they may depend on, and reports what they failed on.</summary>
-///<remarks>Every container has its own, which a clone or a child container doesn't share. A disposal that succeeds is forgotten as it<br/>
-/// completes: one that fails is kept, for the container's disposal to report.</remarks>
+///<summary>Tracks the asynchronous scope disposals that synchronous runs can't await. The container finishes them<br/>
+/// before disposing its own components. Once it stops accepting disposals, failures go to the thread pool instead.</summary>
 sealed class PendingScopeDisposals
 {
-   readonly IThreadShared<List<Task>> _disposals = IThreadShared.New(new List<Task>());
+   readonly IThreadShared<DisposalQueue> _disposals = IThreadShared.New(new DisposalQueue());
 
-   ///<summary>Has the container finish <paramref name="disposal"/>, a scope's, before it disposes its own components.</summary>
    internal void Add(Task disposal)
    {
       if(disposal.IsCompletedSuccessfully) return;
-      _disposals.Locked(it => it.Add(disposal));
-      _ = ForgetAfterSuccessAsync(disposal);
+      _ = _disposals.Locked(it => it.TryAdd(disposal))
+             ? ForgetAfterSuccessAsync(disposal)
+             : RethrowLateFailureOnThreadPoolAsync(disposal);
    }
 
-   ///<summary>Throws an <see cref="InvalidOperationException"/> while a disposal is still running: a synchronous disposal of the container<br/>
-   /// can't wait for it.</summary>
-   internal void AssertAllFinished() => _disposals.Locked(disposals =>
-   {
-      if(disposals.Any(it => !it.IsCompleted))
-         throw new InvalidOperationException($"A synchronous run's scope is still disposing asynchronously. Use {nameof(IAsyncDisposable.DisposeAsync)} on the container. Nothing has been disposed by the container.");
-   });
+   ///<summary>Leaves the queue open if the container must retry disposal asynchronously.</summary>
+   internal void CloseForSynchronousDisposal() => _disposals.Locked(it => it.CloseIfAllFinished());
 
-   ///<summary>Throws what the disposals failed on, every one of which has finished (<see cref="AssertAllFinished"/>): one failure as<br/>
-   /// itself, several as an <see cref="AggregateException"/>.</summary>
+   ///<summary>Reports failures after <see cref="CloseForSynchronousDisposal"/> has established that every disposal has finished.</summary>
    internal void ThrowWhatTheyFailedOn()
    {
       var failures = new FailureGatherer();
-      foreach(var disposal in TakeAll())
+      foreach(var disposal in _disposals.Locked(it => it.TakeAllOrClose()))
          failures.Run(() => ThrowWhatItFailedOn(disposal));
       failures.ThrowIfAny(SeveralScopeDisposalsFailed);
    }
@@ -45,7 +36,7 @@ sealed class PendingScopeDisposals
    internal async Task FinishAsync()
    {
       var failures = new FailureGatherer();
-      while(TakeAll() is { Count: > 0 } disposals)
+      while(_disposals.Locked(it => it.TakeAllOrClose()) is { Count: > 0 } disposals)
          foreach(var disposal in disposals)
             await failures.RunAsync(() => disposal).caf();
 
@@ -57,19 +48,58 @@ sealed class PendingScopeDisposals
    async Task ForgetAfterSuccessAsync(Task disposal)
    {
       await disposal.caf(ConfigureAwaitOptions.SuppressThrowing);
-      if(disposal.IsCompletedSuccessfully) _disposals.Locked(it => it.Remove(disposal));
+      if(disposal.IsCompletedSuccessfully) _disposals.Locked(it => it.Forget(disposal));
    }
 
-   IReadOnlyList<Task> TakeAll() => _disposals.Locked(it =>
+   ///<summary>Throw outside any task so the host's unhandled exception policy applies.</summary>
+   static async Task RethrowLateFailureOnThreadPoolAsync(Task disposal)
    {
-      IReadOnlyList<Task> all = [..it];
-      it.Clear();
-      return all;
-   });
+      var failures = new FailureGatherer();
+      if(!await failures.RunAsync(() => disposal).caf())
+         ThreadPool.UnsafeQueueUserWorkItem(static it => it.ThrowIfAny(SeveralScopeDisposalsFailed), failures, preferLocal: false);
+   }
 
    static void ThrowWhatItFailedOn(Task disposal)
    {
       if(disposal.Exception is {} failure) ExceptionDispatchInfo.Throw(failure.InnerExceptions.Single());
       if(disposal.IsCanceled) throw new TaskCanceledException(disposal);
+   }
+
+   sealed class DisposalQueue
+   {
+      List<Task> _pending = [];
+      bool _closed;
+
+      internal bool TryAdd(Task disposal)
+      {
+         if(_closed) return false;
+         _pending.Add(disposal);
+         return true;
+      }
+
+      internal void Forget(Task disposal) => _pending.Remove(disposal);
+
+      internal void CloseIfAllFinished()
+      {
+         if(_pending.Any(it => !it.IsCompleted))
+            throw new InvalidOperationException($"A synchronous run's scope is still disposing asynchronously. Use {nameof(IAsyncDisposable.DisposeAsync)} on the container. Nothing has been disposed by the container.");
+
+         _closed = true;
+      }
+
+      ///<summary>Asynchronous disposal accepts more scopes while it awaits a batch. Finding no more and<br/>
+      /// closing must happen under the same lock as <see cref="TryAdd"/>.</summary>
+      internal IReadOnlyList<Task> TakeAllOrClose()
+      {
+         if(_pending.Count == 0)
+         {
+            _closed = true;
+            return [];
+         }
+
+         var all = _pending;
+         _pending = [];
+         return all;
+      }
    }
 }

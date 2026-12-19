@@ -35,6 +35,9 @@ public static class IScopeFactoryCE
       /// the runner throws after the work returns. A failure of the work takes precedence. Work that must be refused earlier,<br/>
       /// such as before it commits a transaction of its own, requires that of its scope itself, with<br/>
       /// <see cref="IScopeResolverCE.RequireSynchronousDisposeMethodOfAllResolvedComponents"/>.</remarks>
+      ///<remarks>When the scope needs asynchronous cleanup, <see cref="IDependencyInjectionContainer"/> normally reports<br/>
+      /// any cleanup failure during disposal. If the container has already stopped accepting cleanup, the failure is<br/>
+      /// rethrown on the thread pool under the host's unhandled exception policy, which normally ends the process.</remarks>
       public TResult ExecuteInIsolatedScope<TResult>([InstantHandle]Func<IScopeResolver, TResult> function)
       {
          var scope = @this.BeginScope();

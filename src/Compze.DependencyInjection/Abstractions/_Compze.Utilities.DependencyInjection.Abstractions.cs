@@ -41,8 +41,14 @@ public interface IContainerBuilder
 /// component created through <see cref="IComponentRegistrar"/> implements only <see cref="IAsyncDisposable"/>, it throws<br/>
 /// <see cref="InvalidOperationException"/> before disposing anything. Use <see cref="IAsyncDisposable.DisposeAsync"/> then.<br/>
 /// Asynchronous disposal prefers each component's asynchronous method and may continue on another thread.<br/>
-/// It also awaits cleanup of scopes refused by synchronous runners. Synchronous disposal throws before releasing<br/>
-/// anything if that cleanup is pending. Both forms report failures of the cleanup.
+/// It also awaits cleanup of scopes refused by synchronous runners, including cleanup submitted while it waits.<br/>
+/// Synchronous disposal throws before releasing anything if that cleanup is pending. Both forms report failures<br/>
+/// of the cleanup they accept.
+/// </remarks>
+/// <remarks>
+/// The container stops accepting scope cleanup before it starts disposing its own components. If cleanup submitted<br/>
+/// after that point fails, the original exception is rethrown on the thread pool. The host's unhandled exception<br/>
+/// policy applies, which normally terminates the process.
 /// </remarks>
 public interface IDependencyInjectionContainer : IDisposable, IAsyncDisposable
 {

@@ -10,14 +10,16 @@ namespace Compze.DependencyInjection.Specifications.Infrastructure;
 
 static class DependencyInjectionContainerFactory
 {
-   static DIContainer CurrentDIContainer => (DIContainer)MatrixCombination.Current.DimensionValues[0];
+   internal static DIContainer CurrentDIContainer => (DIContainer)MatrixCombination.Current.DimensionValues[0];
 
-   public static IContainerBuilder CreateContainerBuilder() =>
-      CurrentDIContainer switch
+   public static IContainerBuilder CreateContainerBuilder() => CreateContainerBuilder(CurrentDIContainer);
+
+   internal static IContainerBuilder CreateContainerBuilder(DIContainer container) =>
+      container switch
       {
          DIContainer.Microsoft => new MicrosoftContainerBuilder(),
          DIContainer.Autofac   => new AutofacContainerBuilder(),
-         _                     => throw new ArgumentOutOfRangeException()
+         _                     => throw new ArgumentOutOfRangeException(nameof(container), container, null)
       };
 
    ///<summary>Registers <paramref name="builder"/>'s container's own <see cref="Compze.DependencyInjection.Extensions.Hosting.IChildContainerHostIntegration"/>.</summary>

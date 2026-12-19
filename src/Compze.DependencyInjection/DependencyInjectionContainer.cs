@@ -128,7 +128,7 @@ public abstract class DependencyInjectionContainer : IDependencyInjectionContain
    {
       if(_disposalHasBegun) return;
       DisposalRequirements.AssertCanDisposeSynchronously();
-      PendingScopeDisposals.AssertAllFinished();
+      PendingScopeDisposals.CloseForSynchronousDisposal();
       _disposalHasBegun = true;
 
       FailureGatherer.RunEach(BothTheScopesAndTheComponentsFailedToDispose,
