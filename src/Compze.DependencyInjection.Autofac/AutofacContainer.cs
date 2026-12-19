@@ -9,8 +9,8 @@ public sealed class AutofacContainer : DependencyInjectionContainer, IRootResolv
 {
    readonly IContainer _container;
 
-   internal AutofacContainer(IContainer container, IReadOnlyList<ComponentRegistration> registrations)
-      : base(registrations)
+   internal AutofacContainer(IContainer container, AutofacContainerBuilder builder)
+      : base(builder)
    {
       _container = container;
       DisposalRequirements = container.Resolve<DisposalRequirements>();

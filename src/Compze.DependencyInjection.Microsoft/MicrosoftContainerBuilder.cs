@@ -14,18 +14,9 @@ public sealed class MicrosoftContainerBuilder : ContainerBuilder, IMicrosoftBuil
 
    protected override void RegisterInContainer(ComponentRegistration[] registrations)
    {
-      // Guards a component-factory-injected or scope-level IServiceResolver against resolving through the wrong one of
-      // Resolve/ResolveSet — see DependencyInjectionContainer.Resolve/ResolveSet for the equivalent root-level guard.
-      var componentSetServiceTypes = registrations.Where(it => it.IsComponentSetMember).SelectMany(it => it.ServiceTypes).ToHashSet();
-      var singularServiceTypes = registrations.Where(it => !it.IsComponentSetMember).SelectMany(it => it.ServiceTypes).ToHashSet();
-      ServiceResolver GuardedServiceResolver(IServiceProvider serviceProvider) =>
-         new(serviceType => ComponentSetExclusivityGuard.Resolve(serviceType, componentSetServiceTypes, serviceProvider.GetRequiredService),
-             serviceType => ComponentSetExclusivityGuard.ResolveSet(serviceType, singularServiceTypes, resolvedServiceType => serviceProvider.GetServices(resolvedServiceType).Cast<object>()));
-
+      var guard = ComponentSetExclusivity;
       _services.AddScoped(_ => new DisposalRequirements());
-      _services.AddScoped<ScopeResolver>(serviceProvider => new ScopeResolver(
-         serviceType => ComponentSetExclusivityGuard.Resolve(serviceType, componentSetServiceTypes, serviceProvider.GetRequiredService),
-         serviceType => ComponentSetExclusivityGuard.ResolveSet(serviceType, singularServiceTypes, resolvedServiceType => serviceProvider.GetServices(resolvedServiceType).Cast<object>())));
+      _services.AddScoped(serviceProvider => new ScopeResolver(GuardedServiceResolver(serviceProvider)));
       _services.AddScoped<IScopeResolver>(serviceProvider => serviceProvider.GetRequiredService<ScopeResolver>());
 
       foreach(var registration in registrations)
@@ -62,10 +53,13 @@ public sealed class MicrosoftContainerBuilder : ContainerBuilder, IMicrosoftBuil
             _services.Add(new ServiceDescriptor(serviceType, serviceProvider => serviceProvider.GetRequiredService(firstServiceType), lifetime));
          }
       }
+
+      ServiceResolver GuardedServiceResolver(IServiceProvider serviceProvider) =>
+         guard.CreateResolver(serviceProvider.GetRequiredService, serviceType => serviceProvider.GetServices(serviceType).Cast<object>());
    }
 
    protected override DependencyInjectionContainer BuildInternal() =>
-      new MicrosoftContainer(RegisteredComponents(), container =>
+      new MicrosoftContainer(this, container =>
       {
          //Registered as instances, which the service provider never disposes: disposing the container disposes the service
          //provider, never the other way around, as in the Autofac adapter.

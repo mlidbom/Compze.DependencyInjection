@@ -64,7 +64,7 @@ public class When_using_a_component_set
               .Must()
               .Throw<InvalidOperationException>()
               .Which.Message.Must()
-              .Contain($"Service type '{typeof(IPlugin).FullName}' is registered as a component set member — resolve it via ResolveSet instead of Resolve.");
+              .Be($"Service type '{typeof(IPlugin).FullName}' is registered as a component set member — resolve it via ResolveSet instead of Resolve.");
 
    [DependencyInjectionContainerMatrix]
    public void Resolving_a_singular_service_via_ResolveSet_throws_InvalidOperationException()
@@ -94,7 +94,7 @@ public class When_using_a_component_set
               .Must()
               .Throw<InvalidOperationException>()
               .Which.Message.Must()
-              .Contain($"Service type '{typeof(IPlugin).FullName}' is registered as a singular service — resolve it via Resolve instead of ResolveSet.");
+              .Be($"Service type '{typeof(IPlugin).FullName}' is registered as a singular service — resolve it via Resolve instead of ResolveSet.");
 
    [DependencyInjectionContainerMatrix]
    public void A_singleton_independently_resolvable_by_its_own_type_can_also_join_a_component_set_via_composition()
