@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 6cfa22d3-110f-4385-b178-05156bb972b4
-  modified: 2026-12-19T12:19:30.972Z
+  modified: 2026-12-19T12:44:35.550Z
 ---
 
 Agreed with each owner on 2026-12-19, when DI became its own fproj.
@@ -15,14 +15,15 @@ Agreed with each owner on 2026-12-19, when DI became its own fproj.
   `CompzeDependencyInjectionVersion` in `CompzePackagesFromOtherRepositories.props`.
   - Before a breaking DI release, tell it, and wait until Compze's move is ready. Compze releases on it right after.
   - Keep `IScopeResolverCE.RequireSynchronousDisposeMethodOfAllResolvedComponents`'s semantics, or tell it first.
-- **Cloyt** (cloyt-owner-rep): Compze.DependencyInjection (32 csprojs) and .Microsoft (23), pinned exactly.
-- **Deskmancer** (deskmancer-owner-rep): Deskmancer, Deskmancer.Bootstrapping and Deskmancer.Supervisor, with
+- **Cloyt** (cloyt-head): Compze.DependencyInjection (32 csprojs) and .Microsoft (23), pinned exactly.
+- **Deskmancer** (deskmancer-head): Deskmancer, Deskmancer.Bootstrapping and Deskmancer.Supervisor, with
   .Microsoft.
-- **JAStudio** (jastudio-owner-rep): Compze.DependencyInjection, .Microsoft, .Microsoft.Extensions.Hosting
+- **JAStudio** (jastudio-head): Compze.DependencyInjection, .Microsoft, .Microsoft.Extensions.Hosting
   and .Extensions.Hosting. It leans on `IComponentRegistrar` (`Singleton.For`, `TrackedTransient.For`),
   `IRootResolver`, `MicrosoftContainerBuilder`, `MicrosoftServiceProviderFactory`,
   `MicrosoftChildContainerHostIntegration` and Compze.UnitOfWork's scopes. It disposes once, through the generic
-  host.
+  host. At each Compze upgrade it sets its four DI lines to the version that Compze release depends on, never to
+  DI's newest, so it needs no word of a test or metadata-only release (2026-12-19).
 - **Loynks** uses no DI.
 
 **What the three applications need, all alike:**

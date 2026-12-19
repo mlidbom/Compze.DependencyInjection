@@ -20,8 +20,8 @@ took DI over from compze-owner-rep on 2026-12-19, when it moved out of Compze at
   specifications use Utilities' Must, xUnitBDD and xUnitMatrix. utilities-head and threading-head tell you before a
   breaking release of those.
 - **Who uses DI:** Compze (Tessaging, UnitOfWork, TypeIdentifiers.DependencyInjection, and its test matrix on both
-  containers), Cloyt, Deskmancer and JAStudio. Before each release, tell compze-owner-rep, cloyt-owner-rep,
-  deskmancer-owner-rep and jastudio-owner-rep. A breaking release waits until those it breaks have prepared their moves.
+  containers), Cloyt, Deskmancer and JAStudio. Before each release, tell compze-head, cloyt-head,
+  deskmancer-head and jastudio-head. A breaking release waits until those it breaks have prepared their moves.
 - **When the shared feed serves a release,** tell only the owners whose fproj uses a released package.
 
 ## With haigents
