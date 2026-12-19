@@ -1,6 +1,6 @@
+using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Specifications.Infrastructure;
 using Compze.Must;
-
 
 namespace Compze.DependencyInjection.Specifications.Component_sets;
 
@@ -44,13 +44,27 @@ public class When_using_a_component_set
 
       using var container = builder.Build();
 
-      container.Invoking(it => it.Resolve<IPlugin>())
-               .Must()
-               .Throw<InvalidOperationException>()
-               .Which.Message.Must()
-               .Contain("IPlugin")
-               .Contain("ResolveSet");
+      MustRejectSingularResolutionOfTheComponentSet(container.RootResolver);
    }
+
+   [DependencyInjectionContainerMatrix]
+   public void Resolving_a_component_set_type_singularly_in_a_scope_throws_InvalidOperationException()
+   {
+      var builder = DependencyInjectionContainerFactory.CreateContainerBuilder();
+      builder.Registrar.Register(Scoped.ForSet<IPlugin>().CreatedBy(() => new PluginA()));
+
+      using var container = builder.Build();
+      using var scope = container.BeginScope();
+
+      MustRejectSingularResolutionOfTheComponentSet(scope.Resolver);
+   }
+
+   static void MustRejectSingularResolutionOfTheComponentSet(IServiceResolver resolver) =>
+      resolver.Invoking(it => it.Resolve<IPlugin>())
+              .Must()
+              .Throw<InvalidOperationException>()
+              .Which.Message.Must()
+              .Contain($"Service type '{typeof(IPlugin).FullName}' is registered as a component set member — resolve it via ResolveSet instead of Resolve.");
 
    [DependencyInjectionContainerMatrix]
    public void Resolving_a_singular_service_via_ResolveSet_throws_InvalidOperationException()
@@ -60,13 +74,27 @@ public class When_using_a_component_set
 
       using var container = builder.Build();
 
-      container.Invoking(it => it.ResolveSet<IPlugin>().ToArray())
-               .Must()
-               .Throw<InvalidOperationException>()
-               .Which.Message.Must()
-               .Contain("IPlugin")
-               .Contain("Resolve");
+      MustRejectSetResolutionOfTheSingularService(container.RootResolver);
    }
+
+   [DependencyInjectionContainerMatrix]
+   public void Resolving_a_singular_service_via_ResolveSet_in_a_scope_throws_InvalidOperationException()
+   {
+      var builder = DependencyInjectionContainerFactory.CreateContainerBuilder();
+      builder.Registrar.Register(Scoped.For<IPlugin>().CreatedBy(() => new PluginA()));
+
+      using var container = builder.Build();
+      using var scope = container.BeginScope();
+
+      MustRejectSetResolutionOfTheSingularService(scope.Resolver);
+   }
+
+   static void MustRejectSetResolutionOfTheSingularService(IServiceResolver resolver) =>
+      resolver.Invoking(it => it.ResolveSet<IPlugin>())
+              .Must()
+              .Throw<InvalidOperationException>()
+              .Which.Message.Must()
+              .Contain($"Service type '{typeof(IPlugin).FullName}' is registered as a singular service — resolve it via Resolve instead of ResolveSet.");
 
    [DependencyInjectionContainerMatrix]
    public void A_singleton_independently_resolvable_by_its_own_type_can_also_join_a_component_set_via_composition()
