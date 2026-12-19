@@ -14,6 +14,16 @@ C-Test -NoBuild             # every specification; -Filter, -Iterations and the 
 `C-Get-Commands` lists them. In Bash: `pwsh -NoProfile -Command '. ./load-development-commands.ps1; C-Test'`, whose exit
 code is 1 when the command failed.
 
+## Benchmarks: what code costs in nanoseconds and bytes
+
+`test/Compze.DependencyInjection.Benchmarks` holds BenchmarkDotNet benchmarks, for comparing two versions of code too
+fast for a stopwatch. C-Build builds them with the rest, so they can't rot; neither C-Test nor CI runs them. Run them by
+hand, in Release, choosing them by name:
+`dotnet run -c Release --project test/Compze.DependencyInjection.Benchmarks -- --filter *ContainerClone*`. BenchmarkDotNet's
+own arguments choose the job: `--job dry` runs each benchmark once, in seconds, to show that they work, and `--job short`
+gives rough numbers. They all run in the program's own process, on one core; a full run takes minutes. Add a benchmark
+class there rather than a throwaway project.
+
 ## CI
 
 `.github/workflows/ci.yml` runs C-Build and C-Test on pushes to main and pull requests: on Linux in Release and on Windows

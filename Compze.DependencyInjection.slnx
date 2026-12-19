@@ -18,6 +18,9 @@
     <Project Path="test/Compze.DependencyInjection.Specifications/Compze.DependencyInjection.Specifications.csproj" />
     <Project Path="test/Compze.DependencyInjection.MsDiCompliance/Compze.DependencyInjection.MsDiCompliance.csproj" />
   </Folder>
+  <Folder Name="/Benchmarks/">
+    <Project Path="test/Compze.DependencyInjection.Benchmarks/Compze.DependencyInjection.Benchmarks.csproj" />
+  </Folder>
   <Folder Name="/Code policies/">
     <Project Path="test/Compze.DependencyInjection.Tests.CodePolicies/Compze.DependencyInjection.Tests.CodePolicies.csproj" />
   </Folder>

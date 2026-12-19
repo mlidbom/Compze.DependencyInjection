@@ -13,6 +13,8 @@ nCrunchTemp*
 **_NCrunchResults/
 *.orig
 /artifacts/
+# What a run of the benchmarks writes, in the folder it runs in.
+BenchmarkDotNet.Artifacts/
 
 # The shared Claude config: a git worktree of the machine's one clone of it, ~/.claude/.claude-shared, which the
 # SessionStart hook makes and keeps up to date.

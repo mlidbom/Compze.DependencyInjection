@@ -3,9 +3,8 @@ using BenchmarkDotNet.Attributes;
 using Compze.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Microsoft;
-using Compze.Internals.Logging;
 
-namespace Compze.Tests.Benchmarks.DependencyInjection;
+namespace Compze.DependencyInjection.Benchmarks;
 
 ///<summary>What cloning a container costs: the clone's builder receives each of the source container's registrations in a call of its own,<br/>
 /// as a testing host's builder does for each endpoint it starts, and then builds. Measured for containers of<br/>
@@ -22,7 +21,6 @@ public class ContainerCloneBenchmarks
 
    [GlobalSetup] public void BuildTheContainerToClone()
    {
-      CompzeLogger.LogLevel = LogLevel.Warning; // Each clone logs a line at Info, and writing it to the console would cost more than what is measured.
       var builder = new MicrosoftContainerBuilder();
       builder.Registrar.Register([..DistinctComponentRegistrations(Registrations)]);
       _containerToClone = builder.Build();

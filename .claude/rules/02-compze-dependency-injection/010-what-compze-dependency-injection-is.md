@@ -32,6 +32,7 @@ raised, under the tag `<package>/v<version>`.
   Microsoft.Extensions.DependencyInjection.Specification.Tests, run on both of ours. It runs on xUnit 2, which that
   package is built on.
 - `test/Compze.DependencyInjection.Tests.CodePolicies`: the code policies, which judge the compiled assemblies.
+- `test/Compze.DependencyInjection.Benchmarks`: BenchmarkDotNet benchmarks, run by hand.
 - No FlexRef: projects reference each other as projects, and the other Compze fprojs' packages as packages at a version:
   Compze.Contracts, Compze.Underscore, Compze.Unit and Compze.SystemBX of Compze.Utilities, and Compze.Threading, in the
   libraries; Compze.Must, Compze.xUnitBDD and Compze.xUnitMatrix in the specifications.
