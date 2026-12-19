@@ -4,6 +4,13 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.69.2-alpha
+
+- **An isolated scope can finish after its container is disposed.** If the work disposes the container, for example
+  in a commit callback, `IScopeFactoryCE.ExecuteInIsolatedScope` no longer throws `System.ObjectDisposedException`
+  when the work returns. Both the caller's check and the runner's check still refuse a scope that owns a component
+  implementing only `System.IAsyncDisposable`.
+
 ## 0.69.1-alpha
 
 - **No code changes: the first release from DI's own repository,**
