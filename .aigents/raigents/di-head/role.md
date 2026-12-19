@@ -19,8 +19,9 @@ took DI over from compze-owner-rep on 2026-12-19, when it moved out of Compze at
 - **What DI uses:** Utilities' Contracts, Underscore, Unit and SystemBX, and Threading's Compze.Threading; its
   specifications use Utilities' Must, xUnitBDD and xUnitMatrix. utilities-head and threading-head tell you before a
   breaking release of those.
-- **Who uses DI:** Compze (Tessaging, UnitOfWork, TypeIdentifiers.DependencyInjection, and its test matrix on both
-  containers), Cloyt, Deskmancer and JAStudio. Before each release, tell compze-head, cloyt-head,
+- **Who uses DI:** TypeIdentifiers (TypeIdentifiers.DependencyInjection, TypeIdentifiers.Sql.Common and its
+  interning specifications on both containers), Compze (Tessaging, UnitOfWork, and its test matrix on both
+  containers), Cloyt, Deskmancer and JAStudio. Before each release, tell ti-head, compze-head, cloyt-head,
   deskmancer-head and jastudio-head. A breaking release waits until those it breaks have prepared their moves.
 - **When the shared feed serves a release,** tell only the owners whose fproj uses a released package.
 
