@@ -6,9 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## 0.69.2-alpha
 
-- **An Autofac scope can check its disposal requirements after the root container closes.**
-  `IScopeFactoryCE.ExecuteInIsolatedScope` no longer throws `System.ObjectDisposedException` after successful work
-  that disposed the container. Scoped components are still disposed when the scope ends.
+- **The synchronous runner can finish an Autofac scope after the root container closes.**
+  `IScopeFactoryCE.ExecuteInIsolatedScope` no longer throws `System.ObjectDisposedException` when the work disposes
+  the container before returning. Scoped components are still disposed when the scope ends.
 
 ## 0.69.1-alpha
 

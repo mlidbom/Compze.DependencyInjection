@@ -19,14 +19,13 @@ public class When_the_container_is_disposed_before_its_scope
    }
 
    [DependencyInjectionContainerMatrix]
-   public async Task work_in_an_asynchronous_scope_can_check_synchronous_disposal_before_and_after_disposing_the_container()
+   public async Task the_asynchronous_runner_finishes_after_the_work_checks_synchronous_disposal_and_disposes_the_container()
    {
       var container = DependencyInjectionContainerFactory.CreateContainerBuilder().Build();
       await container.ScopeFactory.ExecuteInIsolatedScopeAsync(async it =>
       {
          it.RequireSynchronousDisposeMethodOfAllResolvedComponents();
          await container.DisposeAsync();
-         it.RequireSynchronousDisposeMethodOfAllResolvedComponents();
       });
    }
 
@@ -64,15 +63,19 @@ public class When_the_container_is_disposed_before_its_scope
    }
 
    [DependencyInjectionContainerMatrix]
-   public async Task the_callers_check_still_refuses_a_scope_that_owns_an_async_only_component()
+   public async Task the_scope_refuses_synchronous_disposal_and_then_disposes_its_async_only_component_once_asynchronously()
    {
       var container = AContainerWithAnAsyncOnlyComponent();
-      await using var scope = container.BeginScope();
-      scope.Resolve<AsyncOnly>();
+      var scope = container.BeginScope();
+      var component = scope.Resolve<AsyncOnly>();
       await container.DisposeAsync();
 
-      Invoking(scope.Resolver.RequireSynchronousDisposeMethodOfAllResolvedComponents).Must().Throw<InvalidOperationException>()
+      Invoking(scope.Dispose).Must().Throw<InvalidOperationException>()
          .Which.Message.Must().Contain(nameof(AsyncOnly)).Contain(nameof(IAsyncDisposable.DisposeAsync));
+      component.Disposals.Must().Be(0);
+
+      await scope.DisposeAsync();
+      component.Disposals.Must().Be(1);
    }
 
    [DependencyInjectionContainerMatrix]

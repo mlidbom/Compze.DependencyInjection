@@ -41,7 +41,7 @@ public static class IScopeFactoryCE
          try
          {
             var result = function(scope.Resolver);
-            scope.Resolver.RequireSynchronousDisposeMethodOfAllResolvedComponents();
+            RequireSynchronousDisposeMethodOfAllResolvedComponents(scope);
             return result;
          }
          finally { EndSynchronousRun(scope); }
@@ -50,6 +50,12 @@ public static class IScopeFactoryCE
       ///<summary>Runs <paramref name="action"/> in a fresh <see cref="IScope"/> with no transaction of its own — see <see cref="ExecuteInIsolatedScope{TResult}"/>.</summary>
       public void ExecuteInIsolatedScope([InstantHandle]Action<IScopeResolver> action) =>
          @this.ExecuteInIsolatedScope(action.ToFunc());
+   }
+
+   static void RequireSynchronousDisposeMethodOfAllResolvedComponents(IScope scope)
+   {
+      if(scope is IScopeOfASynchronousRun run) run.RequireSynchronousDisposeMethodOfAllResolvedComponents();
+      else scope.Resolver.RequireSynchronousDisposeMethodOfAllResolvedComponents();
    }
 
    static void EndSynchronousRun(IScope scope)

@@ -24,10 +24,7 @@ public sealed class AutofacContainerBuilder : ContainerBuilder, IAutofacBuilderI
          var scope = componentContext.Resolve<ILifetimeScope>();
          return new ScopeResolver(
             serviceType => ComponentSetExclusivityGuard.Resolve(serviceType, componentSetServiceTypes, scope.Resolve),
-            serviceType => ComponentSetExclusivityGuard.ResolveSet(serviceType, singularServiceTypes, resolvedServiceType => ResolveAll(scope, resolvedServiceType)))
-         {
-            DisposalRequirements = componentContext.Resolve<DisposalRequirements>()
-         };
+            serviceType => ComponentSetExclusivityGuard.ResolveSet(serviceType, singularServiceTypes, resolvedServiceType => ResolveAll(scope, resolvedServiceType)));
       }).InstancePerLifetimeScope();
       _containerBuilder.Register(componentContext => (IScopeResolver)componentContext.Resolve<ScopeResolver>())
                        .As<IScopeResolver>()
