@@ -7,11 +7,13 @@ namespace Compze.DependencyInjection;
 /// <see cref="ScopeResolver"/> wiring — see <see cref="ComponentRegistration.IsComponentSetMember"/> for what it enforces.
 /// </summary>
 /// <remarks>
-/// Public only because adapter assemblies (<c>Compze.DependencyInjection.Microsoft</c> and siblings) need it and this project
-/// grants them no internals visibility — it is adapter plumbing, not something application code should call directly.
+/// For container adapters. Application code uses <see cref="Abstractions.IServiceResolver.Resolve"/> and
+/// <see cref="Abstractions.IServiceResolver.ResolveSet"/> through its resolver.
 /// </remarks>
 public static class ComponentSetExclusivityGuard
 {
+   //refactor: Both adapters now have access to internals. Consider moving DependencyInjection.ComponentSetExclusivityGuard
+   //   to _internal when a breaking API change is appropriate.
    public static object Resolve(Type serviceType, IReadOnlySet<Type> componentSetServiceTypes, Func<Type, object> resolve)
    {
       Contract.State.Assert(!componentSetServiceTypes.Contains(serviceType),
