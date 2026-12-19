@@ -25,7 +25,10 @@ public sealed class MicrosoftContainerBuilder : ContainerBuilder, IMicrosoftBuil
       _services.AddScoped(_ => new DisposalRequirements());
       _services.AddScoped<ScopeResolver>(serviceProvider => new ScopeResolver(
          serviceType => ComponentSetExclusivityGuard.Resolve(serviceType, componentSetServiceTypes, serviceProvider.GetRequiredService),
-         serviceType => ComponentSetExclusivityGuard.ResolveSet(serviceType, singularServiceTypes, resolvedServiceType => serviceProvider.GetServices(resolvedServiceType).Cast<object>())));
+         serviceType => ComponentSetExclusivityGuard.ResolveSet(serviceType, singularServiceTypes, resolvedServiceType => serviceProvider.GetServices(resolvedServiceType).Cast<object>()))
+      {
+         DisposalRequirements = serviceProvider.GetRequiredService<DisposalRequirements>()
+      });
       _services.AddScoped<IScopeResolver>(serviceProvider => serviceProvider.GetRequiredService<ScopeResolver>());
 
       foreach(var registration in registrations)

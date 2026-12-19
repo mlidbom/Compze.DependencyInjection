@@ -5,11 +5,11 @@ using Compze.SystemBX;
 
 namespace Compze.DependencyInjection._internal;
 
-sealed class Scope<TScope>(IScopeResolver resolver, TScope scope, DisposalRequirements requirements, PendingScopeDisposals pendingScopeDisposals) : IScope, IScopeOfASynchronousRun
+sealed class Scope<TScope>(IScopeResolver resolver, TScope scope, PendingScopeDisposals pendingScopeDisposals) : IScope, IScopeOfASynchronousRun
    where TScope : IDisposable, IAsyncDisposable
 {
    readonly TScope _scope = scope;
-   readonly DisposalRequirements _requirements = requirements;
+   readonly DisposalRequirements _requirements = resolver.GetDisposalRequirements();
    readonly PendingScopeDisposals _pendingScopeDisposals = pendingScopeDisposals;
    bool _disposalHasBegun;
 
@@ -17,6 +17,8 @@ sealed class Scope<TScope>(IScopeResolver resolver, TScope scope, DisposalRequir
    /// container finishes its <see cref="DisposeAsync"/> when disposed and reports its failures.</summary>
    public void EndSynchronousRun()
    {
+      //todo: If the container has already been disposed when a synchronous run refuses an async-only component,
+      //   the container can no longer report a failure of this scope's asynchronous disposal.
       if(_requirements.RequiresAsyncCleanup) _pendingScopeDisposals.Add(DisposeAsync().AsTask());
       else Dispose();
    }

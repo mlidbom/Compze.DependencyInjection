@@ -16,6 +16,11 @@ public static class IScopeResolverCE
       /// the work that <see cref="IScopeFactoryCE"/>'s <c>ExecuteInIsolatedScope</c> runs, which ends the scope correctly after a refusal.<br/>
       /// <c>ExecuteInIsolatedScope</c> requires it itself too, when the work returns.</remarks>
       public void RequireSynchronousDisposeMethodOfAllResolvedComponents() =>
-         @this.Resolve<DisposalRequirements>().RequireSynchronousDisposeMethodOfAllResolvedComponents();
+         @this.GetDisposalRequirements().RequireSynchronousDisposeMethodOfAllResolvedComponents();
+
+      ///<summary>Use the scope's own requirements. A consumer-supplied resolver can provide them through<br/>
+      /// <see cref="IServiceResolver.Resolve"/> as before.</summary>
+      internal DisposalRequirements GetDisposalRequirements() =>
+         (@this as ScopeResolver)?.DisposalRequirements ?? @this.Resolve<DisposalRequirements>();
    }
 }
