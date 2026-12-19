@@ -4,6 +4,12 @@ All notable changes to Compze.DependencyInjection.Autofac will be documented in 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.69.1-alpha
+
+- **No code changes: the first release from DI's own repository,**
+  [mlidbom/Compze.DependencyInjection](https://github.com/mlidbom/Compze.DependencyInjection). The package's links and
+  its source link point there; those of 0.69.0-alpha point to Compze's repository.
+
 ## 0.69.0-alpha
 
 - **No longer depends on Compze.Internals.Logging or Compze.Internals.SystemBX.** It used nothing of the first, and has a

@@ -4,6 +4,16 @@ All notable changes to Compze.DependencyInjection.Autofac.Extensions.Hosting wil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.69.1-alpha
+
+- **No code changes: the first release from DI's own repository,**
+  [mlidbom/Compze.DependencyInjection](https://github.com/mlidbom/Compze.DependencyInjection). The package's links and
+  its source link point there; those of 0.69.0-alpha point to Compze's repository.
+- **Requires Compze.DependencyInjection.Autofac at a minimum version, 0.69.1-alpha, no longer at exactly the version it
+  was built with.** It uses none of Compze.DependencyInjection.Autofac's internals, so a newer
+  Compze.DependencyInjection.Autofac serves it too. It still requires exactly the
+  Compze.DependencyInjection.Extensions.Hosting it was built with, whose internals it uses.
+
 ## 0.69.0-alpha
 
 - **A host's disposal no longer stops singletons first,** as disposing the container no longer does: see

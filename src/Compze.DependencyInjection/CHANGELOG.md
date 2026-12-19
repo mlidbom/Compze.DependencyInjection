@@ -4,6 +4,12 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.69.1-alpha
+
+- **No code changes: the first release from DI's own repository,**
+  [mlidbom/Compze.DependencyInjection](https://github.com/mlidbom/Compze.DependencyInjection). The package's links and
+  its source link point there; those of 0.69.0-alpha point to Compze's repository.
+
 ## 0.69.0-alpha
 
 - **A container no longer stops singletons as the first step of its disposal.** Stopping what runs in the background,

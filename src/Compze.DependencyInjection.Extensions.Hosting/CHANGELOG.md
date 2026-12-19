@@ -4,6 +4,15 @@ All notable changes to Compze.DependencyInjection.Extensions.Hosting will be doc
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.69.1-alpha
+
+- **No code changes: the first release from DI's own repository,**
+  [mlidbom/Compze.DependencyInjection](https://github.com/mlidbom/Compze.DependencyInjection). The package's links and
+  its source link point there; those of 0.69.0-alpha point to Compze's repository.
+- **Requires Compze.DependencyInjection at a minimum version, 0.69.1-alpha, no longer at exactly the version it was
+  built with.** It uses none of Compze.DependencyInjection's internals, so a newer Compze.DependencyInjection serves it
+  too.
+
 ## 0.69.0-alpha
 
 - No changes of its own: every release publishes all of Compze's packages.
