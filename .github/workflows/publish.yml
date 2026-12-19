@@ -1,8 +1,7 @@
-# Releases each package whose version no release has published yet, from the commit on main that di-head approved,
-# whose CI run passed. Run by hand, by C-Release: gh workflow run publish.yml --ref main -f commit=<full SHA>.
-# Each package's version is the one its project file states, and a package whose release tag, <package>/v<version>, exists
-# is left out. The rest go to the shared feed and to nuget.org, and once the shared feed serves them, each gets its GitHub
-# release, with its tag and that version's section of its changelog. Nothing waits for nuget.org, whose job is paused: see it.
+# Releases all six DI packages at the version in src/Directory.Build.props from the approved commit on main.
+# Run by hand through C-Release with a commit whose CI run passed.
+# Any existing <package>/v<version> tag stops the run before upload. Once the shared feed serves all six,
+# each package gets a GitHub release with its own tag and notes. The nuget.org job is paused.
 name: Publish
 
 on:
@@ -67,7 +66,7 @@ jobs:
       - name: Pack every package
         run: dotnet pack Compze.DependencyInjection.slnx --configuration Release --output packed
 
-      # Takes the packages whose versions no release has published, checks them, and writes their release notes.
+      # Only a complete, untagged release reaches the upload steps.
       - name: Check the release, and lay it out
         run: python3 .github/scripts/check_the_release.py packed release
 
@@ -97,7 +96,7 @@ jobs:
       deploy-key: ${{ secrets.NUGET_FEED_DEPLOY_KEY }}
 
   # Once the shared feed serves the release, consumers can restore it: the GitHub releases say so then, not after nuget.org.
-  # Each tags its package's version, so the next release leaves it out.
+  # If interrupted, rerun this job against the same checked artifacts to finish creating the six tags.
   github-releases:
     needs: [pack, shared-feed]
     runs-on: ubuntu-latest

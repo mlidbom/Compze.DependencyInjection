@@ -30,26 +30,31 @@ class there rather than a throwaway project.
 in Debug. A push to another branch starts none: `gh workflow run ci.yml --ref <branch>` does. A push to main that changes
 only `.aigents/` starts none either.
 
+## On a work branch
+
+As you make changes, write what they mean for consumers under `## Unreleased` at the top of each affected
+`src/<package>/CHANGELOG.md`. Add to the same section as you go. Leave the shared version for release preparation.
+For a consumer to try the build, `C-Pack` packs all six at one trial version.
+
 ## Releasing
 
-A release publishes each package whose version, the `<Version>` in its project file, no release has published yet:
-each whose tag, `<package>/v<version>`, GitHub doesn't have. `di-head` decides each release.
+[@di-head](aigent:88b48016ecd681ef86052ea97d03c8a5) decides each release. All six packages ship together at the
+single `<Version>` in `src/Directory.Build.props`. Each has its own GitHub release and `<package>/v<version>` tag.
 
-1. **Prepare on the work branch,** after its last merge of main: `C-Prepare-Release -Package <package>` raises the
-   package's version, minor by default, `-Patch` for fixes alone, and gives its CHANGELOG.md a heading `## <version>`.
-   It does the same for each package that uses its internals: .Microsoft and .Autofac with Compze.DependencyInjection,
-   and the two hosting integrations with Compze.DependencyInjection.Extensions.Hosting.
-   Under each heading, write what changed for a consumer of that package. Commit.
-2. **Check it as publishing will:** `C-SimulateRelease` packs every package and runs
-   `.github/scripts/check_the_release.py` on them. It shows which packages the release publishes, and their notes.
-3. **Verify:** push the branch, then `C-Verify-ReleaseCommit`, which runs CI on the pushed commit and requires it to pass
-   with no warnings.
-4. **The go:** send `di-head` the SHA, each package and version, and the evidence. On its go, fast-forward main
-   to the SHA and push main, then run `C-Release -Commit <SHA>`. It runs `.github/workflows/publish.yml` on main, which
-   requires main at the SHA and a passed CI run of it, packs and checks the release, and publishes it to the shared
-   feed. Once the shared feed serves the release, it creates each package's GitHub release and tag.
-5. **Follow it:** `C-Release` returns once the shared feed serves the release; then tell `di-head`. When following
-   is interrupted, `C-Wait-ForReleaseToFinishPublishing` takes it up again. Nothing waits for nuget.org: it has locked
-   Magnus's account since 2026-12-10, so the `nuget-org` job is paused (Magnus, 2026-12-19), and a run doesn't try it.
-
-`C-Pack` packs every package at a trial version, for a consumer to try a build before its release.
+1. **Prepare** on the work branch after its last merge of main. Run `C-Prepare-Release` for the next minor version,
+   `C-Prepare-Release -Patch` for fixes alone or `C-Prepare-Release -Version <version>` for an explicit version.
+   The command raises the shared version and renames each `## Unreleased` heading to `## <version>`, keeping the notes.
+   Where there are no notes it writes “No code changes.” Review all six sections, correct any omissions and commit.
+2. **Simulate** with `C-SimulateRelease`. It packs all six and runs `.github/scripts/check_the_release.py`, just as
+   publishing does. The check refuses missing packages, versions that differ from the shared version, incorrect
+   dependencies on internals, empty or missing notes, and any remaining `## Unreleased` section. If all six tags
+   exist there is nothing to release. A partial set of tags stops the release. Review the six sets of release notes.
+3. **Verify** by pushing the branch and running `C-Verify-ReleaseCommit`. CI must pass on that commit with no warnings.
+4. **Get the go** from [@di-head](aigent:88b48016ecd681ef86052ea97d03c8a5). Send the commit SHA, shared version and
+   evidence. On its go, fast-forward main to the SHA and push main, then run `C-Release -Commit <SHA>`.
+   `.github/workflows/publish.yml` requires main at the approved SHA and a passed CI run on it. It packs, checks and
+   publishes all six to the shared feed, then creates each GitHub release and tag.
+5. **Follow the run** until `C-Release` returns, then tell [@di-head](aigent:88b48016ecd681ef86052ea97d03c8a5).
+   Resume an interrupted wait with `C-Wait-ForReleaseToFinishPublishing`. If tag creation failed partway through,
+   rerun the failed `github-releases` job on the original run so it uses the checked packages and finishes the set.
+   The `nuget-org` job is paused (Magnus, 2026-12-19) because nuget.org has locked his account since 2026-12-10.

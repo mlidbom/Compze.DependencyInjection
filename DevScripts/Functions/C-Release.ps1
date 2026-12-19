@@ -5,9 +5,10 @@ function C-Release {
 
     .DESCRIPTION
     Run it on di-head's go, once main on GitHub is at the approved commit. It starts the Publish workflow on main,
-    which requires main at the commit and a passed CI run of it, and publishes each package whose version no release has
-    published. Then it follows the run as C-Wait-ForReleaseToFinishPublishing does, and returns once the shared feed serves
-    the release and each released package has its GitHub release and tag.
+    which requires main at the commit and a passed CI run of it. It publishes all six DI packages together at the
+    version in src/Directory.Build.props. Any existing tag for that version stops the release before upload.
+    C-Wait-ForReleaseToFinishPublishing follows the run until the shared feed serves the release and all six
+    GitHub releases and tags exist.
 
     It refuses, starting nothing, when main on GitHub isn't at the commit.
 

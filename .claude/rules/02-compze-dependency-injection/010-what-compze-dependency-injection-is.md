@@ -10,17 +10,17 @@ as packages.
 
 ## Packages
 
-Each package has its own version, in its project file, and its own cadence: a release publishes it when its version is
-raised, under the tag `<package>/v<version>`.
+All six packages share one `<Version>` in `src/Directory.Build.props`. Consumers pin their DI packages together,
+so every release publishes all six, including unchanged packages. Each keeps its own `CHANGELOG.md`, GitHub release
+and `<package>/v<version>` tag.
 
 - **Compze.DependencyInjection:** the container-agnostic abstraction: registration, lifestyles, scopes and disposal.
 - **Compze.DependencyInjection.Microsoft** and **.Autofac:** the abstraction over Microsoft.Extensions.DependencyInjection
-  and over Autofac. Each uses Compze.DependencyInjection's internals and requires the exact version it was built against,
-  so each release of Compze.DependencyInjection releases both.
+  and over Autofac. Each uses Compze.DependencyInjection's internals and requires the exact version it was built against.
 - **Compze.DependencyInjection.Extensions.Hosting:** what the generic host's integration of a container builds on.
 - **Compze.DependencyInjection.Microsoft.Extensions.Hosting** and **.Autofac.Extensions.Hosting:** each container's
-  integration with the generic host. Each uses Compze.DependencyInjection.Extensions.Hosting's internals, so each
-  release of it releases both.
+  integration with the generic host. Each uses Compze.DependencyInjection.Extensions.Hosting's internals and requires
+  the exact version it was built against.
 
 ## Layout
 
@@ -39,4 +39,5 @@ raised, under the tag `<package>/v<version>`.
 
 ## Who owns it
 
-`di-head`, since 2026-12-19: the fproj, its main branch, and every release's go.
+[@di-head](aigent:88b48016ecd681ef86052ea97d03c8a5) owns the fproj, its main branch and every release's go
+since 2026-12-19.
