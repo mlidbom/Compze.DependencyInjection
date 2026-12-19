@@ -31,13 +31,15 @@ public static class IScopeFactoryCE
       ///<summary>Runs <paramref name="function"/> in a fresh <see cref="IScope"/> with no transaction of its own — the context<br/>
       /// for work that changes nothing, such as executing a tuery. An ambient transaction, when the caller has one, is left as<br/>
       /// it is, so reads join its consistency.</summary>
-      ///<remarks>Use <see cref="ExecuteInIsolatedScopeAsync{TResult}"/> if the scope can own an async-only component. Otherwise<br/>
+      ///<remarks>
+      /// <para>Use <see cref="ExecuteInIsolatedScopeAsync{TResult}"/> if the scope can own an async-only component. Otherwise<br/>
       /// the runner throws after the work returns. A failure of the work takes precedence. Work that must be refused earlier,<br/>
       /// such as before it commits a transaction of its own, requires that of its scope itself, with<br/>
-      /// <see cref="IScopeResolverCE.RequireSynchronousDisposeMethodOfAllResolvedComponents"/>.</remarks>
-      ///<remarks>When the scope needs asynchronous cleanup, <see cref="IDependencyInjectionContainer"/> normally reports<br/>
+      /// <see cref="IScopeResolverCE.RequireSynchronousDisposeMethodOfAllResolvedComponents"/>.</para>
+      /// <para>When the scope needs asynchronous cleanup, <see cref="IDependencyInjectionContainer"/> normally reports<br/>
       /// any cleanup failure during disposal. If the container has already stopped accepting cleanup, the failure is<br/>
-      /// rethrown on the thread pool under the host's unhandled exception policy, which normally ends the process.</remarks>
+      /// rethrown on the thread pool under the host's unhandled exception policy, which normally ends the process.</para>
+      ///</remarks>
       public TResult ExecuteInIsolatedScope<TResult>([InstantHandle]Func<IScopeResolver, TResult> function)
       {
          var scope = @this.BeginScope();

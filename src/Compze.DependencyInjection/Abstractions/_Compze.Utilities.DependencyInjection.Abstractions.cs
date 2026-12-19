@@ -32,23 +32,19 @@ public interface IContainerBuilder
 /// Does not inherit resolution or scope creation — exposes them via properties.
 /// </summary>
 /// <remarks>
-/// Disposing it disposes every component it created, in the reverse order of their creation, even when some of them fail to<br/>
+/// <para>Disposing it disposes every component it created, in the reverse order of their creation, even when some of them fail to<br/>
 /// dispose. Then it throws their failures: one as itself, several as an <see cref="AggregateException"/> of them in the order<br/>
-/// they occurred. An instance registered through <see cref="SingletonRegistrationWithoutInstantiationSpec{TService}.Instance"/> is not disposed.
-/// </remarks>
-/// <remarks>
-/// <see cref="IDisposable.Dispose"/> calls each component's <see cref="IDisposable.Dispose"/> on the calling thread. If a<br/>
+/// they occurred. An instance registered through <see cref="SingletonRegistrationWithoutInstantiationSpec{TService}.Instance"/> is not disposed.</para>
+/// <para><see cref="IDisposable.Dispose"/> calls each component's <see cref="IDisposable.Dispose"/> on the calling thread. If a<br/>
 /// component created through <see cref="IComponentRegistrar"/> implements only <see cref="IAsyncDisposable"/>, it throws<br/>
 /// <see cref="InvalidOperationException"/> before disposing anything. Use <see cref="IAsyncDisposable.DisposeAsync"/> then.<br/>
 /// Asynchronous disposal prefers each component's asynchronous method and may continue on another thread.<br/>
 /// It also awaits cleanup of scopes refused by synchronous runners, including cleanup submitted while it waits.<br/>
 /// Synchronous disposal throws before releasing anything if that cleanup is pending. Both forms report failures<br/>
-/// of the cleanup they accept.
-/// </remarks>
-/// <remarks>
-/// The container stops accepting scope cleanup before it starts disposing its own components. If cleanup submitted<br/>
+/// of the cleanup they accept.</para>
+/// <para>The container stops accepting scope cleanup before it starts disposing its own components. If cleanup submitted<br/>
 /// after that point fails, the original exception is rethrown on the thread pool. The host's unhandled exception<br/>
-/// policy applies, which normally terminates the process.
+/// policy applies, which normally terminates the process.</para>
 /// </remarks>
 public interface IDependencyInjectionContainer : IDisposable, IAsyncDisposable
 {

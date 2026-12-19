@@ -7,6 +7,8 @@ namespace Compze.DependencyInjection._internal;
 
 ///<summary>Tracks the asynchronous scope disposals that synchronous runs can't await. The container finishes them<br/>
 /// before disposing its own components. Once it stops accepting disposals, failures go to the thread pool instead.</summary>
+///<remarks>Each container, including each clone and child, has its own queue. Successful disposals are forgotten<br/>
+/// as they complete.</remarks>
 sealed class PendingScopeDisposals
 {
    readonly IThreadShared<DisposalQueue> _disposals = IThreadShared.New(new DisposalQueue());
