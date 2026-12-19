@@ -1,0 +1,45 @@
+---
+name: what-di-s-consumers-need-before-a-release
+description: "Which fprojs use which DI packages, and what each owner asked to be told before and after a DI release (as of 2026-12-19)"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 6cfa22d3-110f-4385-b178-05156bb972b4
+  modified: 2026-12-19T12:17:45.264Z
+---
+
+Agreed with each owner on 2026-12-19, when DI became its own fproj.
+
+- **Compze** (compze-head, formerly compze-owner-rep): Tessaging, Hosting, UnitOfWork,
+  TypeIdentifiers.DependencyInjection, and its test matrix on both containers. It takes DI at
+  `CompzeDependencyInjectionVersion` in `CompzePackagesFromOtherRepositories.props`.
+  - Before a breaking DI release, tell it, and wait until Compze's move is ready. Compze releases on it right after.
+  - Keep `IScopeResolverCE.RequireSynchronousDisposeMethodOfAllResolvedComponents`'s semantics, or tell it first.
+- **Cloyt** (cloyt-owner-rep): Compze.DependencyInjection (32 csprojs) and .Microsoft (23), pinned exactly.
+- **Deskmancer** (deskmancer-owner-rep): Deskmancer, Deskmancer.Bootstrapping and Deskmancer.Supervisor, with
+  .Microsoft.
+- **JAStudio** (jastudio-owner-rep): Compze.DependencyInjection, .Microsoft, .Microsoft.Extensions.Hosting
+  and .Extensions.Hosting. It leans on `IComponentRegistrar` (`Singleton.For`, `TrackedTransient.For`),
+  `IRootResolver`, `MicrosoftContainerBuilder`, `MicrosoftServiceProviderFactory`,
+  `MicrosoftChildContainerHostIntegration` and Compze.UnitOfWork's scopes. It disposes once, through the generic
+  host.
+- **Loynks** uses no DI.
+
+**What the three applications need, all alike:**
+- No warning before a breaking release; they pin exact versions and move by haigent.
+- When the feed serves it, a notice to each that uses a released package, saying:
+  - which Compze release accepts it. They raise every Compze line together and take DI only with that Compze.
+  - what breaks, and how to move past each break;
+  - run-time behaviour changes, such as disposal order, the disposal thread or singleton lifetimes, listed apart
+    from API changes;
+  - for each trimmed dependency, the compile errors it causes, such as CS0234 and CS0246.
+
+**The version set Cloyt takes:** loynks-owner-rep (loynks-head) carries the DI version named in the Compze
+release notice into each Compze and Loynks set it confirms for Cloyt, unchanged. That's the pattern it uses for
+Threading.Interprocess. So a DI release changes no set until a Compze release adopts it.
+
+**Why:** Compze's packages depend on DI. A consumer that pins a DI version its Compze wasn't built against fails
+to restore or fails at run time, as the BX rename did on 2026-12-14.
+
+**How to apply:** before each release, tell compze-head. After it, tell the applications only once a Compze release
+is on it, with the notice above. See [[release-order-with-utilities-and-threading]].

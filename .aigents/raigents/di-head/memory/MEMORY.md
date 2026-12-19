@@ -1,0 +1,2 @@
+- [What DI's consumers need before a release](what-di-s-consumers-need-before-a-release.md) — who uses which DI package; notices name the Compze release that accepts it
+- [Release order with Utilities and Threading](release-order-with-utilities-and-threading.md) — their breaking tag waits for DI's move; DI releases right after, then Compze
