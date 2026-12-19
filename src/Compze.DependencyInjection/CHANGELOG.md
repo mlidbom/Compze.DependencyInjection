@@ -4,6 +4,12 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **Breaking change.** `Compze.DependencyInjection.ComponentSetExclusivityGuard` is now internal.
+  Use `IServiceResolver.Resolve` for a singular service and `IServiceResolver.ResolveSet` for a component set.
+  Both adapters already enforce this distinction at the root and in every scope.
+
 ## 0.69.2-alpha
 
 - **An isolated scope can finish after its container is disposed.** If the work disposes the container, for example
