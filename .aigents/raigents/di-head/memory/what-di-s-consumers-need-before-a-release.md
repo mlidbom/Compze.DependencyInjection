@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 6cfa22d3-110f-4385-b178-05156bb972b4
-  modified: 2026-12-19T12:17:45.264Z
+  modified: 2026-12-19T12:19:30.972Z
 ---
 
 Agreed with each owner on 2026-12-19, when DI became its own fproj.
@@ -34,9 +34,16 @@ Agreed with each owner on 2026-12-19, when DI became its own fproj.
     from API changes;
   - for each trimmed dependency, the compile errors it causes, such as CS0234 and CS0246.
 
-**The version set Cloyt takes:** loynks-owner-rep (loynks-head) carries the DI version named in the Compze
-release notice into each Compze and Loynks set it confirms for Cloyt, unchanged. That's the pattern it uses for
-Threading.Interprocess. So a DI release changes no set until a Compze release adopts it.
+**The version set Cloyt takes:** from the swap on, each of compze-head's Compze release notices names the DI version
+that release was built against. loynks-head carries that version, unchanged, into each Compze and Loynks set it
+confirms for Cloyt, as it does for Threading.Interprocess. So a DI release changes no set until a Compze release
+adopts it.
+
+**Minimum, not exact:** from the first Compze release after the swap, Compze's packages require DI at a minimum
+version (`$(CompzeDependencyInjectionVersion)`). Only 0.69.0-alpha requires it exactly, because Compze still packed DI
+as a sibling then. So NuGet lets a consumer take a newer DI under an older Compze. What keeps DI in step with Compze
+is the consumers' exact pins and the notice. A non-breaking DI release may be taken ahead of Compze only if the notice
+says Compze's newest release was checked with it.
 
 **Why:** Compze's packages depend on DI. A consumer that pins a DI version its Compze wasn't built against fails
 to restore or fails at run time, as the BX rename did on 2026-12-14.
