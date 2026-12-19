@@ -3,6 +3,7 @@
     <File Path="Directory.Build.props" />
     <File Path="Directory.Build.targets" />
     <File Path="README.md" />
+    <File Path="src/Directory.Build.props" />
   </Folder>
   <Folder Name="/Compze.DependencyInjection/">
     <Project Path="src/Compze.DependencyInjection/Compze.DependencyInjection.csproj" />
