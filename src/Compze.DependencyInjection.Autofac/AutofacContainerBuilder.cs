@@ -3,7 +3,6 @@ using Autofac.Builder;
 using Compze.DependencyInjection._internal;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Autofac._private;
-using Compze.DependencyInjection.Autofac._private.SystemBX.LinqBX;
 
 namespace Compze.DependencyInjection.Autofac;
 
@@ -44,9 +43,8 @@ public sealed class AutofacContainerBuilder : ContainerBuilder, IAutofacBuilderI
             case Lifestyle.Singleton:
                if(registration.InstantiationSpec.SingletonInstance is {} instance)
                {
-                  serviceTypes.ForEach(serviceType => _containerBuilder.RegisterInstance(instance)
-                                                                       .As(serviceType)
-                                                                       .ExternallyOwned());
+                  foreach(var serviceType in serviceTypes)
+                     _containerBuilder.RegisterInstance(instance).As(serviceType).ExternallyOwned();
                } else
                {
                   RegisterComponentThatCompzeDisposes(registration.InstantiationSpec, componentContext => registration.InstantiationSpec.RunFactoryMethod(LifetimeStableResolver(componentContext, componentSetServiceTypes, singularServiceTypes)))
