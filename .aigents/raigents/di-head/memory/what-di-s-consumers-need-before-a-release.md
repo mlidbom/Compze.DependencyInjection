@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 6cfa22d3-110f-4385-b178-05156bb972b4
-  modified: 2026-12-19T15:04:01.920Z
+  modified: 2026-12-20T17:30:11.315Z
 ---
 
 Agreed with each owner on 2026-12-19, when DI became its own fproj.
@@ -23,6 +23,11 @@ Agreed with each owner on 2026-12-19, when DI became its own fproj.
   `CompzeDependencyInjectionVersion` in `CompzePackagesFromOtherRepositories.props`.
   - Before a breaking DI release, tell it, and wait until Compze's move is ready. Compze releases on it right after.
   - Keep `IScopeResolverCE.RequireSynchronousDisposeMethodOfAllResolvedComponents`'s semantics, or tell it first.
+- **Compze.Infrastructure** (infra-head), found 2026-12-20: Compze.UnitOfWork, Compze.Internals.UnitOfWork,
+  Compze.Internals.Sql.Common, Compze.Internals.Sql.SerializedData, the Compze.Sql.*.Testing packages and its
+  specifications, at `CompzeDependencyInjectionVersion` in its `Directory.Build.props`. A library consumer like Compze:
+  tell it before a breaking release and wait for its move. Where it falls in the release order isn't settled yet:
+  ask infra-head.
 - **Cloyt** (cloyt-head): Compze.DependencyInjection (32 csprojs) and .Microsoft (23), pinned exactly.
 - **Deskmancer** (deskmancer-head): Deskmancer, Deskmancer.Bootstrapping and Deskmancer.Supervisor, with
   .Microsoft.
@@ -57,5 +62,5 @@ says Compze's newest release was checked with it.
 **Why:** Compze's packages depend on DI. A consumer that pins a DI version its Compze wasn't built against fails
 to restore or fails at run time, as the BX rename did on 2026-12-14.
 
-**How to apply:** before each release, tell ti-head and compze-head. After it, tell the applications only once a Compze release
+**How to apply:** before each release, tell ti-head, infra-head and compze-head. After it, tell the applications only once a Compze release
 is on it, with the notice above. See [[release-order-with-utilities-and-threading]].
