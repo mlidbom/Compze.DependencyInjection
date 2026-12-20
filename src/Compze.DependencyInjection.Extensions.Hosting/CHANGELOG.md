@@ -4,6 +4,10 @@ All notable changes to Compze.DependencyInjection.Extensions.Hosting will be doc
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.72.0-alpha
+
+- No code changes.
+
 ## 0.71.0-alpha
 
 - **No code changes:** built against Compze.DependencyInjection 0.71.0-alpha, in which a container no longer resolves

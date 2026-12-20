@@ -4,7 +4,7 @@ All notable changes to Compze.DependencyInjection.Microsoft.Extensions.Hosting w
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 0.72.0-alpha
 
 - **Breaking change: `MicrosoftChildContainerHostIntegration` has no public constructor.** Register it with
   `MicrosoftChildContainerHostIntegration.RegisterWith`, as before.

@@ -4,7 +4,7 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 0.72.0-alpha
 
 - **Breaking change: `ContainerBuilder.Build` returns `IDependencyInjectionContainer`, and is no longer virtual.** The
   container adapters no longer narrow it to their own container types.

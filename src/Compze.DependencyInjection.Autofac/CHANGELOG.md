@@ -4,11 +4,13 @@ All notable changes to Compze.DependencyInjection.Autofac will be documented in 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 0.72.0-alpha
 
 - **Breaking change: `AutofacContainer` is internal.** `AutofacContainerBuilder.Build` returns
   `IDependencyInjectionContainer`, which has every member a consumer used. Code that wrote `var` compiles unchanged; code
-  that named `AutofacContainer` names `IDependencyInjectionContainer` instead.
+  that named `AutofacContainer` names `IDependencyInjectionContainer` instead. The one narrowing lost:
+  `CreateChildContainerBuilder()` returns `IContainerBuilder`, not `AutofacContainerBuilder`. For a child container
+  of the generic host, register `AutofacChildContainerHostIntegration`.
 - **Breaking change: `IAutofacBuilderInternals` and `IAutofacContainerInternals` are gone.** They handed any consumer
   Autofac's own container builder and `IContainer`, through which it could register and resolve around Compze's
   lifestyle validation, component set checks and disposal. The generic host's integration reaches them internally.

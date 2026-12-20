@@ -4,11 +4,13 @@ All notable changes to Compze.DependencyInjection.Microsoft will be documented i
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 0.72.0-alpha
 
 - **Breaking change: `MicrosoftContainer` is internal.** `MicrosoftContainerBuilder.Build` returns
   `IDependencyInjectionContainer`, which has every member a consumer used. Code that wrote `var` compiles unchanged; code
-  that named `MicrosoftContainer` names `IDependencyInjectionContainer` instead.
+  that named `MicrosoftContainer` names `IDependencyInjectionContainer` instead. The one narrowing lost:
+  `CreateChildContainerBuilder()` returns `IContainerBuilder`, not `MicrosoftContainerBuilder`. For a child container
+  of the generic host, register `MicrosoftChildContainerHostIntegration`.
 - **Breaking change: `IMicrosoftBuilderInternals` and `IMicrosoftContainerInternals` are gone.** They handed any consumer
   the underlying `IServiceCollection` and service provider, through which it could register and resolve around Compze's
   lifestyle validation, component set checks and disposal. The generic host's integration reaches them internally.
