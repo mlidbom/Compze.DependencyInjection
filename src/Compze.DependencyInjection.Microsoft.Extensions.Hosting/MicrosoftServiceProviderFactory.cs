@@ -1,5 +1,6 @@
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Extensions.Hosting._internal;
+using Compze.DependencyInjection.Microsoft._internal;
 using Compze.DependencyInjection.Microsoft.Extensions.Hosting._private.SystemBX;
 using Compze.DependencyInjection.Microsoft.Extensions.Hosting._private.SystemBX.LinqBX;
 using Compze.Underscore;
@@ -13,8 +14,7 @@ public class MicrosoftServiceProviderFactory(MicrosoftContainerBuilder compzeBui
    readonly ContainerOptions _options = options ?? ContainerOptions.Default;
 
    public IServiceCollection CreateBuilder(IServiceCollection services) =>
-      _compzeBuilder.CastTo<IMicrosoftBuilderInternals>()
-                    .ServiceCollection
+      _compzeBuilder.ServiceCollection
                     ._mutate(it => services.ForEach(it.Add));
 
    ///<summary>Builds the container, and returns the service provider the host is to use: it serves the container's services, and<br/>
@@ -22,6 +22,6 @@ public class MicrosoftServiceProviderFactory(MicrosoftContainerBuilder compzeBui
    public IServiceProvider CreateServiceProvider(IServiceCollection services)
    {
       var container = _compzeBuilder.Build(_options);
-      return new ServiceProviderDisposedThroughItsContainer(container.CastTo<IMicrosoftContainerInternals>().ServiceProvider, container);
+      return new ServiceProviderDisposedThroughItsContainer(container.CastTo<MicrosoftContainer>().ServiceProvider, container);
    }
 }

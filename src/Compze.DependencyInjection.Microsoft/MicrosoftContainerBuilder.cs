@@ -7,7 +7,7 @@ using Compze.DependencyInjection.Microsoft._private;
 
 namespace Compze.DependencyInjection.Microsoft;
 
-public sealed class MicrosoftContainerBuilder : ContainerBuilder, IMicrosoftBuilderInternals
+public sealed class MicrosoftContainerBuilder : ContainerBuilder
 {
    readonly IServiceCollection _services = new ServiceCollection();
 
@@ -71,5 +71,6 @@ public sealed class MicrosoftContainerBuilder : ContainerBuilder, IMicrosoftBuil
             ValidateScopes = !Options.AllowScopedResolutionFromRoot
          });
       });
-   IServiceCollection IMicrosoftBuilderInternals.ServiceCollection => _services;
+   ///<summary>The Microsoft DI service collection the container is built from, for the generic host's integration.</summary>
+   internal IServiceCollection ServiceCollection => _services;
 }

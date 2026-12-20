@@ -7,7 +7,7 @@ using Compze.DependencyInjection.Autofac._private;
 
 namespace Compze.DependencyInjection.Autofac;
 
-public sealed class AutofacContainerBuilder : ContainerBuilder, IAutofacBuilderInternals
+public sealed class AutofacContainerBuilder : ContainerBuilder
 {
    readonly global::Autofac.ContainerBuilder _containerBuilder = new();
 
@@ -112,5 +112,6 @@ public sealed class AutofacContainerBuilder : ContainerBuilder, IAutofacBuilderI
       builtContainer = new AutofacContainer(container, this);
       return builtContainer;
    }
-   global::Autofac.ContainerBuilder IAutofacBuilderInternals.ContainerBuilder => _containerBuilder;
+   ///<summary>The Autofac container builder the container is built from, for the generic host's integration.</summary>
+   internal global::Autofac.ContainerBuilder UnderlyingBuilder => _containerBuilder;
 }

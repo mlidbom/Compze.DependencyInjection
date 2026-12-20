@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Compze.DependencyInjection.Microsoft._internal;
 
-sealed class MicrosoftContainer : DependencyInjectionContainer, IMicrosoftContainerInternals
+sealed class MicrosoftContainer : DependencyInjectionContainer
 {
    readonly ServiceProvider _serviceProvider;
    bool _isDisposed;
@@ -52,7 +52,8 @@ sealed class MicrosoftContainer : DependencyInjectionContainer, IMicrosoftContai
          ? DisposalRequirements
          : provider.GetRequiredService<DisposalRequirements>();
 
-   IKeyedServiceProvider IMicrosoftContainerInternals.ServiceProvider => _serviceProvider;
+   ///<summary>The Microsoft DI service provider underneath the container, for the generic host's integration.</summary>
+   internal IKeyedServiceProvider ServiceProvider => _serviceProvider;
 
    protected override void DisposeComponents()
    {

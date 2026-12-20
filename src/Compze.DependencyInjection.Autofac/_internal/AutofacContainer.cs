@@ -5,7 +5,7 @@ using Compze.Threading.Tasks;
 
 namespace Compze.DependencyInjection.Autofac._internal;
 
-sealed class AutofacContainer : DependencyInjectionContainer, IAutofacContainerInternals
+sealed class AutofacContainer : DependencyInjectionContainer
 {
    readonly IContainer _container;
 
@@ -32,7 +32,8 @@ sealed class AutofacContainer : DependencyInjectionContainer, IAutofacContainerI
       return new Scope<ILifetimeScope>(scopeResolver, lifetimeScope, lifetimeScope.Resolve<DisposalRequirements>(), PendingScopeDisposals);
    }
 
-   IContainer IAutofacContainerInternals.Container => _container;
+   ///<summary>The Autofac container underneath the container, for the generic host's integration.</summary>
+   internal IContainer UnderlyingContainer => _container;
 
    protected override void DisposeComponents() => _container.Dispose();
 

@@ -1,6 +1,7 @@
 using Autofac;
 using Autofac.Extensions.DependencyInjection;
 using Compze.DependencyInjection.Abstractions;
+using Compze.DependencyInjection.Autofac._internal;
 using Compze.DependencyInjection.Extensions.Hosting._internal;
 using Compze.DependencyInjection.Autofac.Extensions.Hosting._private.SystemBX;
 using Compze.Underscore;
@@ -19,8 +20,7 @@ public class CompzeAutofacServiceProviderFactory(AutofacContainerBuilder builder
       //   MicrosoftServiceProviderFactory disposes them all, and then throws every failure. Compze disposes only what it registers
       //   itself, through the Autofac adapter's ComponentDisposal. Fixing it means registering the services through Compze's
       //   disposal rather than through Populate. (Found 2026-12-05.)
-      _builder.CastTo<IAutofacBuilderInternals>()
-              .ContainerBuilder
+      _builder.UnderlyingBuilder
               ._mutate(it => it.Populate(services));
 
    ///<summary>Builds the container, and returns the service provider the host is to use: it serves the container's services, and<br/>
@@ -29,7 +29,7 @@ public class CompzeAutofacServiceProviderFactory(AutofacContainerBuilder builder
    {
       var container = _builder.Build(_options);
       //The AutofacServiceProvider that Populate registers, in CreateBuilder: externally owned, as the container disposes its lifetime scope.
-      var autofacServiceProvider = container.CastTo<IAutofacContainerInternals>().Container.Resolve<IKeyedServiceProvider>();
+      var autofacServiceProvider = container.CastTo<AutofacContainer>().UnderlyingContainer.Resolve<IKeyedServiceProvider>();
       return new ServiceProviderDisposedThroughItsContainer(autofacServiceProvider, container);
    }
 }

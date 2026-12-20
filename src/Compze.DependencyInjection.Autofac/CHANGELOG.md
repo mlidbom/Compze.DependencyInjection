@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - **Breaking change: `AutofacContainer` is internal.** `AutofacContainerBuilder.Build` returns
   `IDependencyInjectionContainer`, which has every member a consumer used. Code that wrote `var` compiles unchanged; code
   that named `AutofacContainer` names `IDependencyInjectionContainer` instead.
+- **Breaking change: `IAutofacBuilderInternals` and `IAutofacContainerInternals` are gone.** They handed any consumer
+  Autofac's own container builder and `IContainer`, through which it could register and resolve around Compze's
+  lifestyle validation, component set checks and disposal. The generic host's integration reaches them internally.
 
 ## 0.71.0-alpha
 

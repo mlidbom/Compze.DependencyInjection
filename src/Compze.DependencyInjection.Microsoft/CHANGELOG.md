@@ -9,6 +9,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 - **Breaking change: `MicrosoftContainer` is internal.** `MicrosoftContainerBuilder.Build` returns
   `IDependencyInjectionContainer`, which has every member a consumer used. Code that wrote `var` compiles unchanged; code
   that named `MicrosoftContainer` names `IDependencyInjectionContainer` instead.
+- **Breaking change: `IMicrosoftBuilderInternals` and `IMicrosoftContainerInternals` are gone.** They handed any consumer
+  the underlying `IServiceCollection` and service provider, through which it could register and resolve around Compze's
+  lifestyle validation, component set checks and disposal. The generic host's integration reaches them internally.
 
 ## 0.71.0-alpha
 
