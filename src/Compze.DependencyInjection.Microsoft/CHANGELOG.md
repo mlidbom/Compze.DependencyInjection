@@ -4,6 +4,13 @@ All notable changes to Compze.DependencyInjection.Microsoft will be documented i
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **Requires Compze.Threading 0.32.0 (was 0.30.0), and runs only with it:** Threading 0.32.0 renamed the awaitables
+  that `caf()` returns, so earlier releases of this package throw `TypeLoadException` under it, and this one throws
+  under an earlier Threading. Raise Compze.Threading to 0.32.0 together with this package; its changelog lists the
+  renames that break code naming Threading's types.
+
 ## 0.72.0-alpha
 
 - **Breaking change: `MicrosoftContainer` is internal.** `MicrosoftContainerBuilder.Build` returns
