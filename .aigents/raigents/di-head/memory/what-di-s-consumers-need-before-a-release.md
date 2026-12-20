@@ -25,9 +25,11 @@ Agreed with each owner on 2026-12-19, when DI became its own fproj.
   - Keep `IScopeResolverCE.RequireSynchronousDisposeMethodOfAllResolvedComponents`'s semantics, or tell it first.
 - **Compze.Infrastructure** (infra-head), found 2026-12-20: Compze.UnitOfWork, Compze.Internals.UnitOfWork,
   Compze.Internals.Sql.Common, Compze.Internals.Sql.SerializedData, the Compze.Sql.*.Testing packages and its
-  specifications, at `CompzeDependencyInjectionVersion` in its `Directory.Build.props`. A library consumer like Compze:
-  tell it before a breaking release and wait for its move. Where it falls in the release order isn't settled yet:
-  ask infra-head.
+  specifications, at `CompzeDependencyInjectionVersion` in its `Directory.Build.props`. Agreed 2026-12-20: a word
+  before each DI release and another when the feed serves it. Its packages block neither TypeIdentifiers nor Compze;
+  its specifications follow DI and TypeIdentifiers. Its packages use only `IDependencyInjectionContainer.ScopeFactory`,
+  `IScopeFactoryCE.ExecuteInIsolatedScope` and `IScopeResolver` (its `UnitOfWorkResolver` implements it), so a change
+  to `IScopeResolver`'s members needs an Infrastructure release first.
 - **Cloyt** (cloyt-head): Compze.DependencyInjection (32 csprojs) and .Microsoft (23), pinned exactly.
 - **Deskmancer** (deskmancer-head): Deskmancer, Deskmancer.Bootstrapping and Deskmancer.Supervisor, with
   .Microsoft.
