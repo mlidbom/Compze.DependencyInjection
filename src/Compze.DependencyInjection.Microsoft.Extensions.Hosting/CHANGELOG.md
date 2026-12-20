@@ -4,6 +4,11 @@ All notable changes to Compze.DependencyInjection.Microsoft.Extensions.Hosting w
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.73.0-alpha
+
+- No code changes. Built on Compze.DependencyInjection.Microsoft 0.73.0-alpha, which requires Compze.Threading 0.32.0,
+  and on Compze.DependencyInjection 0.73.0-alpha, which renames four extension classes: see their changelogs.
+
 ## 0.72.0-alpha
 
 - **Breaking change: `MicrosoftChildContainerHostIntegration` has no public constructor.** Register it with

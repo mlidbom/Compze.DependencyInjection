@@ -4,7 +4,7 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 0.73.0-alpha
 
 - **Breaking change: four extension classes are renamed from `CE` to `MI`, for mixin:** `IScopeFactoryCE` to
   `IScopeFactoryMI`, `IScopeResolverCE` to `IScopeResolverMI`, `IServiceResolverCE` to `IServiceResolverMI`, and

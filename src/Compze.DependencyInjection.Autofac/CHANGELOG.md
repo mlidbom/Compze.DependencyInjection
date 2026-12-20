@@ -4,7 +4,7 @@ All notable changes to Compze.DependencyInjection.Autofac will be documented in 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 0.73.0-alpha
 
 - **Requires Compze.Threading 0.32.0 (was 0.30.0), and runs only with it:** Threading 0.32.0 renamed the awaitables
   that `caf()` returns, so earlier releases of this package throw `TypeLoadException` under it, and this one throws
