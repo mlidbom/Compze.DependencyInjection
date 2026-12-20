@@ -15,7 +15,7 @@ public class When_a_component_requires_async_disposal
                                  Scoped.For<Dependent>().CreatedBy((AsyncOnly singleton) => new Dependent(singleton)));
       var container = builder.Build();
       var scope = container.ScopeFactory.BeginScope();
-      var singleton = scope.Resolve<Dependent>().Singleton;
+      var singleton = scope.Resolver.Resolve<Dependent>().Singleton;
       scope.Dispose();
       Invoking(container.Dispose).Must().Throw<InvalidOperationException>().Which.Message.Must().Contain(nameof(AsyncOnly));
       singleton.Disposals.Must().Be(0);

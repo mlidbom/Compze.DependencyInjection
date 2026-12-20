@@ -25,11 +25,11 @@ public class When_two_components_of_a_scope_fail_to_dispose : SpecificationBase
       _container = builder.Build();
       _scope = _container.ScopeFactory.BeginScope();
 
-      _scope.Resolve<ITransientComponent>();
-      _scope.Resolve<IScopedComponent>();
-      _scope.Resolve<ITransientComponent>();
-      _scope.Resolve<ITransientComponent>();
-      _scope.Resolve<ITransientComponent>();
+      _scope.Resolver.Resolve<ITransientComponent>();
+      _scope.Resolver.Resolve<IScopedComponent>();
+      _scope.Resolver.Resolve<ITransientComponent>();
+      _scope.Resolver.Resolve<ITransientComponent>();
+      _scope.Resolver.Resolve<ITransientComponent>();
    }
 
    protected override void DisposeInternal() => _container.Dispose();

@@ -47,8 +47,8 @@ public class When_disposing_components_resolved_through_two_service_types
       ICounted component;
       using(var scope = container.ScopeFactory.BeginScope())
       {
-         component = scope.Resolve<ICounted>();
-         scope.Resolve<IAlsoCounted>().Must().Be(component);
+         component = scope.Resolver.Resolve<ICounted>();
+         scope.Resolver.Resolve<IAlsoCounted>().Must().Be(component);
       }
 
       component.Disposals.Must().Be(1);

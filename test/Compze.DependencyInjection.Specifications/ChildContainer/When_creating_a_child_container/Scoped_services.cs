@@ -16,7 +16,7 @@ public class Scoped_services
       using var child = parent.CreateChildContainerBuilder().Build();
 
       using var scope = child.ScopeFactory.BeginScope();
-      scope.Resolve<IScopedService>().Must().NotBeNull();
+      scope.Resolver.Resolve<IScopedService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -33,12 +33,12 @@ public class Scoped_services
 
       {
          using var parentScope = parent.ScopeFactory.BeginScope();
-         parentInstance = parentScope.Resolve<IScopedService>();
+         parentInstance = parentScope.Resolver.Resolve<IScopedService>();
       }
 
       {
          using var childScope = child.ScopeFactory.BeginScope();
-         childInstance = childScope.Resolve<IScopedService>();
+         childInstance = childScope.Resolver.Resolve<IScopedService>();
       }
 
       parentInstance.Must().NotBe(childInstance);

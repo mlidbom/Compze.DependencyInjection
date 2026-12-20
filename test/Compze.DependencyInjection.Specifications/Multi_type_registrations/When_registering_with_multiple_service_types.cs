@@ -37,8 +37,8 @@ public class When_registering_with_multiple_service_types
       using var container = builder.Build();
 
       using var scope = container.ScopeFactory.BeginScope();
-      var resolvedAsA = scope.Resolve<IServiceA>();
-      var resolvedAsB = scope.Resolve<IServiceB>();
+      var resolvedAsA = scope.Resolver.Resolve<IServiceA>();
+      var resolvedAsB = scope.Resolver.Resolve<IServiceB>();
 
       resolvedAsA.Must().Be(resolvedAsB);
    }
@@ -56,12 +56,12 @@ public class When_registering_with_multiple_service_types
       IServiceA fromScope1;
       {
          using var scope1 = container.ScopeFactory.BeginScope();
-         fromScope1 = scope1.Resolve<IServiceA>();
+         fromScope1 = scope1.Resolver.Resolve<IServiceA>();
       }
 
       {
          using var scope2 = container.ScopeFactory.BeginScope();
-         var fromScope2 = scope2.Resolve<IServiceA>();
+         var fromScope2 = scope2.Resolver.Resolve<IServiceA>();
          fromScope2.Must().NotBe(fromScope1);
       }
    }
@@ -97,12 +97,12 @@ public class When_registering_with_multiple_service_types
       IServiceA resolvedAsA;
       {
          using var scope1 = container.ScopeFactory.BeginScope();
-         resolvedAsA = scope1.Resolve<IServiceA>();
+         resolvedAsA = scope1.Resolver.Resolve<IServiceA>();
       }
 
       {
          using var scope2 = container.ScopeFactory.BeginScope();
-         var resolvedAsB = scope2.Resolve<IServiceB>();
+         var resolvedAsB = scope2.Resolver.Resolve<IServiceB>();
          resolvedAsB.Must().Be(resolvedAsA);
       }
    }

@@ -40,12 +40,12 @@ public class Multiple_children
 
       {
          using var scope1 = child1.ScopeFactory.BeginScope();
-         child1Instance = scope1.Resolve<IScopedService>();
+         child1Instance = scope1.Resolver.Resolve<IScopedService>();
       }
 
       {
          using var scope2 = child2.ScopeFactory.BeginScope();
-         child2Instance = scope2.Resolve<IScopedService>();
+         child2Instance = scope2.Resolver.Resolve<IScopedService>();
       }
 
       child1Instance.Must().NotBe(child2Instance);

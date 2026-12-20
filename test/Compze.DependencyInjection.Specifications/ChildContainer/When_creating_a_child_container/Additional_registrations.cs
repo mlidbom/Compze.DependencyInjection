@@ -36,7 +36,7 @@ public class Additional_registrations
 
       using var child = childBuilder.Build();
       using var scope = child.ScopeFactory.BeginScope();
-      scope.Resolve<IChildOnlyService>().Must().NotBeNull();
+      scope.Resolver.Resolve<IChildOnlyService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -53,6 +53,6 @@ public class Additional_registrations
 
       using var child = childBuilder.Build();
       using var scope = child.ScopeFactory.BeginScope();
-      scope.Resolve<IScopedService>().Must().NotBeNull();
+      scope.Resolver.Resolve<IScopedService>().Must().NotBeNull();
    }
 }

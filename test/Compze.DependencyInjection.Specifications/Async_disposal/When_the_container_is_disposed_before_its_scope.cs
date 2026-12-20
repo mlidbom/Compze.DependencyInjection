@@ -67,7 +67,7 @@ public class When_the_container_is_disposed_before_its_scope
    {
       var container = AContainerWithAnAsyncOnlyComponent();
       var scope = container.ScopeFactory.BeginScope();
-      var component = scope.Resolve<AsyncOnly>();
+      var component = scope.Resolver.Resolve<AsyncOnly>();
       await container.DisposeAsync();
 
       Invoking(scope.Dispose).Must().Throw<InvalidOperationException>()

@@ -80,9 +80,9 @@ public class When_a_scope_its_consumer_disposes_has_rejected_a_component
    static (IScope Scope, Dependency Dependency) AScopeThatRejectedAComponent(IDependencyInjectionContainer container)
    {
       var scope = container.ScopeFactory.BeginScope();
-      var dependency = scope.Resolve<Dependency>();
+      var dependency = scope.Resolver.Resolve<Dependency>();
       scope.Resolver.RequireSynchronousDisposeMethodOfAllResolvedComponents();
-      Invoking(() => scope.Resolve<IComponent>()).Must().Throw<Exception>().Which.GetBaseException().Message.Must().Contain(nameof(RejectedComponent));
+      Invoking(() => scope.Resolver.Resolve<IComponent>()).Must().Throw<Exception>().Which.GetBaseException().Message.Must().Contain(nameof(RejectedComponent));
       return (scope, dependency);
    }
 

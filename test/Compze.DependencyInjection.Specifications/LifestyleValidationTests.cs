@@ -93,7 +93,7 @@ public class LifestyleValidationTests
 
       using var container = builder.Build();
       using var scope = container.ScopeFactory.BeginScope();
-      scope.Resolve<IScopedService>().Must().NotBeNull();
+      scope.Resolver.Resolve<IScopedService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -140,7 +140,7 @@ public class LifestyleValidationTests
 
       using var container = builder.Build();
       using var scope = container.ScopeFactory.BeginScope();
-      scope.Resolve<IScopedService>().Must().NotBeNull();
+      scope.Resolver.Resolve<IScopedService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -154,7 +154,7 @@ public class LifestyleValidationTests
 
       using var container = builder.Build();
       using var scope = container.ScopeFactory.BeginScope();
-      scope.Resolve<ITransientService>().Must().NotBeNull();
+      scope.Resolver.Resolve<ITransientService>().Must().NotBeNull();
    }
 
    interface IScopedService;

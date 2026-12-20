@@ -16,7 +16,7 @@ public class Scoped_services
       using var clone = source.CreateCloneContainerBuilder().Build();
 
       using var scope = clone.ScopeFactory.BeginScope();
-      scope.Resolve<IScopedService>().Must().NotBeNull();
+      scope.Resolver.Resolve<IScopedService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -33,12 +33,12 @@ public class Scoped_services
 
       {
          using var sourceScope = source.ScopeFactory.BeginScope();
-         sourceInstance = sourceScope.Resolve<IScopedService>();
+         sourceInstance = sourceScope.Resolver.Resolve<IScopedService>();
       }
 
       {
          using var cloneScope = clone.ScopeFactory.BeginScope();
-         cloneInstance = cloneScope.Resolve<IScopedService>();
+         cloneInstance = cloneScope.Resolver.Resolve<IScopedService>();
       }
 
       sourceInstance.Must().NotBe(cloneInstance);

@@ -127,8 +127,8 @@ public class When_resolving_a_tracked_transient
 
          using var container = builder.Build();
          using var scope = container.ScopeFactory.BeginScope();
-         var first = scope.Resolve<IMyService>();
-         var second = scope.Resolve<IMyService>();
+         var first = scope.Resolver.Resolve<IMyService>();
+         var second = scope.Resolver.Resolve<IMyService>();
 
          first.Must().NotBe(second);
       }
@@ -146,8 +146,8 @@ public class When_resolving_a_tracked_transient
 
          {
             using var scope = container.ScopeFactory.BeginScope();
-            instance1 = (DisposableService)scope.Resolve<IDisposableService>();
-            instance2 = (DisposableService)scope.Resolve<IDisposableService>();
+            instance1 = (DisposableService)scope.Resolver.Resolve<IDisposableService>();
+            instance2 = (DisposableService)scope.Resolver.Resolve<IDisposableService>();
 
             instance1.IsDisposed.Must().BeFalse();
             instance2.IsDisposed.Must().BeFalse();
@@ -166,8 +166,8 @@ public class When_resolving_a_tracked_transient
 
          using var container = builder.Build();
          var scope = container.ScopeFactory.BeginScope();
-         var asyncOnly = (AsyncOnlyDisposableService)scope.Resolve<IAsyncOnlyDisposableService>();
-         var last = (DisposableService)scope.Resolve<IDisposableService>();
+         var asyncOnly = (AsyncOnlyDisposableService)scope.Resolver.Resolve<IAsyncOnlyDisposableService>();
+         var last = (DisposableService)scope.Resolver.Resolve<IDisposableService>();
 
          var failure = Invoking(scope.Dispose).Must().Throw<InvalidOperationException>().Which;
          failure.Message.Must().Contain(nameof(AsyncOnlyDisposableService));

@@ -46,7 +46,7 @@ public class ScopeValidationTests
       using var container = builder.Build();
       using var scope = container.ScopeFactory.BeginScope();
 
-      scope.Resolve<IScopedService>().Must().NotBeNull();
+      scope.Resolver.Resolve<IScopedService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]

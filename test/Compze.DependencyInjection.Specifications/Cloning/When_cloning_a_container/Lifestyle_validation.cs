@@ -32,6 +32,6 @@ public class Lifestyle_validation
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
       using var scope = clone.ScopeFactory.BeginScope();
-      scope.Resolve<IScopedService>().Must().NotBeNull();
+      scope.Resolver.Resolve<IScopedService>().Must().NotBeNull();
    }
 }

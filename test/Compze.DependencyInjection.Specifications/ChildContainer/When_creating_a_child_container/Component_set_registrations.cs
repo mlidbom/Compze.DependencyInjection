@@ -65,8 +65,8 @@ public class Component_set_registrations
       using var parentScope = parent.ScopeFactory.BeginScope();
       using var childScope = child.ScopeFactory.BeginScope();
 
-      var parentInstances = parentScope.ResolveSet<IPlugin>().ToArray();
-      var childInstances = childScope.ResolveSet<IPlugin>().ToArray();
+      var parentInstances = parentScope.Resolver.ResolveSet<IPlugin>().ToArray();
+      var childInstances = childScope.Resolver.ResolveSet<IPlugin>().ToArray();
 
       childInstances.Must().HaveCount(2);
       childInstances.Intersect(parentInstances).Must().BeEmpty();

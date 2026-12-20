@@ -24,6 +24,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   - `IServiceResolverCE.Resolve` and `IServiceResolverCE.ResolveSet` lose their overloads for `IRootResolver` and
     `IScopeResolver`. Those for `IServiceResolver` cover both, so calls compile unchanged.
   - `DependencyInjectionContainer.BeginScopeCore` is new: a container adapter begins its scopes there.
+- **Breaking change: a scope no longer resolves components itself either.** It has an `IScope.Resolver` that resolves.
+  `IServiceScopeCE` is gone, with its `Resolve` and `ResolveSet`: insert `.Resolver` into each call that no longer
+  compiles, such as `scope.Resolver.Resolve<T>()`.
 
 ## 0.70.0-alpha
 

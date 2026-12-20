@@ -34,7 +34,7 @@ public class Delegated_singletons
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
       using var scope1 = clone.ScopeFactory.BeginScope();
-      scope1.Resolve<ISingletonService>().Must().NotBeNull();
+      scope1.Resolver.Resolve<ISingletonService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -52,10 +52,10 @@ public class Delegated_singletons
 
       var sourceDepInstance = source.RootResolver.Resolve<IDelegatedDependency>();
       using var scope2 = clone.ScopeFactory.BeginScope();
-      var cloneService = scope2.Resolve<ISingletonService>();
+      var cloneService = scope2.Resolver.Resolve<ISingletonService>();
       cloneService.Must().NotBeNull();
 
-      var cloneDepInstance = scope2.Resolve<IDelegatedDependency>();
+      var cloneDepInstance = scope2.Resolver.Resolve<IDelegatedDependency>();
       cloneDepInstance.Must().Be(sourceDepInstance);
    }
 
@@ -79,7 +79,7 @@ public class Delegated_singletons
       clone.RootResolver.Resolve<ISingletonService>();
 
       using var scope3 = clone.ScopeFactory.BeginScope();
-      scope3.Resolve<ISingletonService>();
+      scope3.Resolver.Resolve<ISingletonService>();
 
       factoryCallCount.Must().Be(1);
    }

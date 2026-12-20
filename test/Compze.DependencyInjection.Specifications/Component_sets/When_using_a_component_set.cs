@@ -123,6 +123,6 @@ public class When_using_a_component_set
       using var container = builder.Build();
       using var scope = container.ScopeFactory.BeginScope();
 
-      scope.ResolveSet<IPlugin>().ToArray().Must().HaveCount(2);
+      scope.Resolver.ResolveSet<IPlugin>().ToArray().Must().HaveCount(2);
    }
 }

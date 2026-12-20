@@ -62,10 +62,10 @@ public class When_injecting_a_component_set
       using var firstScope = container.ScopeFactory.BeginScope();
       using var secondScope = container.ScopeFactory.BeginScope();
 
-      var firstScopesPlugins = firstScope.Resolve<PluginConsumer>().Plugins.ToArray();
-      var secondScopesPlugins = secondScope.Resolve<PluginConsumer>().Plugins.ToArray();
+      var firstScopesPlugins = firstScope.Resolver.Resolve<PluginConsumer>().Plugins.ToArray();
+      var secondScopesPlugins = secondScope.Resolver.Resolve<PluginConsumer>().Plugins.ToArray();
 
-      firstScopesPlugins.ToHashSet().SetEquals(firstScope.ResolveSet<IPlugin>()).Must().BeTrue();
+      firstScopesPlugins.ToHashSet().SetEquals(firstScope.Resolver.ResolveSet<IPlugin>()).Must().BeTrue();
       firstScopesPlugins.Intersect(secondScopesPlugins).Must().BeEmpty();
    }
 

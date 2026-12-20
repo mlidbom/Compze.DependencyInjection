@@ -51,8 +51,8 @@ public class When_breaking_a_circular_dependency_with_a_service_resolver
 
       using var container = builder.Build();
       using var scope = container.ScopeFactory.BeginScope();
-      var serviceA = (ServiceA)scope.Resolve<IServiceA>();
-      var serviceB = scope.Resolve<IServiceB>();
+      var serviceA = (ServiceA)scope.Resolver.Resolve<IServiceA>();
+      var serviceB = scope.Resolver.Resolve<IServiceB>();
 
       serviceA.ResolveServiceB().Must().Be(serviceB);
       ((ServiceB)serviceB).InjectedServiceA.Must().Be(serviceA);
@@ -71,8 +71,8 @@ public class When_breaking_a_circular_dependency_with_a_service_resolver
       using var firstScope = container.ScopeFactory.BeginScope();
       using var secondScope = container.ScopeFactory.BeginScope();
 
-      var serviceBInFirstScope = ((ServiceA)firstScope.Resolve<IServiceA>()).ResolveServiceB();
-      var serviceBInSecondScope = ((ServiceA)secondScope.Resolve<IServiceA>()).ResolveServiceB();
+      var serviceBInFirstScope = ((ServiceA)firstScope.Resolver.Resolve<IServiceA>()).ResolveServiceB();
+      var serviceBInSecondScope = ((ServiceA)secondScope.Resolver.Resolve<IServiceA>()).ResolveServiceB();
 
       serviceBInFirstScope.Must().NotBe(serviceBInSecondScope);
    }
