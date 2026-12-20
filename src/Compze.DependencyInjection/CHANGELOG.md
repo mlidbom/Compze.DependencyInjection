@@ -13,6 +13,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   `ContainerBuilder`'s constructor, `ContainerBuilder.RegisterInContainer`, `ContainerBuilder.BuildInternal`,
   `ContainerBuilder.Options` and `ContainerBuilder.RegisteredComponents()` are internal. A builder offers consumers
   `ContainerBuilder.Registrar` and `ContainerBuilder.Build`, as `IContainerBuilder` does.
+- **Breaking change: `ServiceResolver` and `ScopeResolver` are internal.** Their public constructors built the one
+  resolver without the component set check that every resolver a container hands out applies. Depend on
+  `IServiceResolver` and `IScopeResolver`.
 
 ## 0.71.0-alpha
 

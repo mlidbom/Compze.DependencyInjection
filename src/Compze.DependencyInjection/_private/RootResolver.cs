@@ -1,3 +1,4 @@
+using Compze.DependencyInjection._internal;
 using Compze.DependencyInjection.Abstractions;
 
 namespace Compze.DependencyInjection._private;
