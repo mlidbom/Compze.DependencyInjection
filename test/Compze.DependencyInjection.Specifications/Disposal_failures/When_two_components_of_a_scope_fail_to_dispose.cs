@@ -23,7 +23,7 @@ public class When_two_components_of_a_scope_fail_to_dispose : SpecificationBase
       builder.Registrar.Register(Scoped.For<IScopedComponent>().CreatedBy(() => Component.ThatFailsToDispose("failing scoped component", _disposalLog)));
       builder.Registrar.Register(TrackedTransient.For<ITransientComponent>().CreatedBy(() => transientsInCreationOrder.Dequeue()()));
       _container = builder.Build();
-      _scope = _container.BeginScope();
+      _scope = _container.ScopeFactory.BeginScope();
 
       _scope.Resolve<ITransientComponent>();
       _scope.Resolve<IScopedComponent>();

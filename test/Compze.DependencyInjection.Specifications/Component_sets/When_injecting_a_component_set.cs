@@ -31,10 +31,10 @@ public class When_injecting_a_component_set
 
       using var container = builder.Build();
 
-      var receivedPlugins = container.Resolve<PluginConsumer>().Plugins.ToArray();
+      var receivedPlugins = container.RootResolver.Resolve<PluginConsumer>().Plugins.ToArray();
 
       receivedPlugins.Must().HaveCount(2);
-      receivedPlugins.ToHashSet().SetEquals(container.ResolveSet<IPlugin>()).Must().BeTrue();
+      receivedPlugins.ToHashSet().SetEquals(container.RootResolver.ResolveSet<IPlugin>()).Must().BeTrue();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -46,7 +46,7 @@ public class When_injecting_a_component_set
 
       using var container = builder.Build();
 
-      container.Resolve<PluginConsumer>().Plugins.Must().BeEmpty();
+      container.RootResolver.Resolve<PluginConsumer>().Plugins.Must().BeEmpty();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -59,8 +59,8 @@ public class When_injecting_a_component_set
          Scoped.For<PluginConsumer>().CreatedBy((IComponentSet<IPlugin> plugins) => new PluginConsumer(plugins)));
 
       using var container = builder.Build();
-      using var firstScope = container.BeginScope();
-      using var secondScope = container.BeginScope();
+      using var firstScope = container.ScopeFactory.BeginScope();
+      using var secondScope = container.ScopeFactory.BeginScope();
 
       var firstScopesPlugins = firstScope.Resolve<PluginConsumer>().Plugins.ToArray();
       var secondScopesPlugins = secondScope.Resolve<PluginConsumer>().Plugins.ToArray();
@@ -124,6 +124,6 @@ public class When_injecting_a_component_set
       childBuilder.Registrar.Register(Singleton.For<PluginConsumer>().CreatedBy((IComponentSet<IPlugin> plugins) => new PluginConsumer(plugins)));
       using var child = childBuilder.Build();
 
-      child.Resolve<PluginConsumer>().Plugins.ToHashSet().SetEquals(parent.ResolveSet<IPlugin>()).Must().BeTrue();
+      child.RootResolver.Resolve<PluginConsumer>().Plugins.ToHashSet().SetEquals(parent.RootResolver.ResolveSet<IPlugin>()).Must().BeTrue();
    }
 }

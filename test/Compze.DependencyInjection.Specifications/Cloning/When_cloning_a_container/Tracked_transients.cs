@@ -15,8 +15,8 @@ public class Tracked_transients
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
 
-      var first = clone.Resolve<ITransientService>();
-      var second = clone.Resolve<ITransientService>();
+      var first = clone.RootResolver.Resolve<ITransientService>();
+      var second = clone.RootResolver.Resolve<ITransientService>();
 
       first.Must().NotBe(second);
    }
@@ -29,7 +29,7 @@ public class Tracked_transients
 
       using var source = sourceBuilder.Build();
       var clone = source.CreateCloneContainerBuilder().Build();
-      var cloneInstance = (DisposableService)clone.Resolve<IDisposableService>();
+      var cloneInstance = (DisposableService)clone.RootResolver.Resolve<IDisposableService>();
 
       cloneInstance.IsDisposed.Must().BeFalse();
       clone.Dispose();

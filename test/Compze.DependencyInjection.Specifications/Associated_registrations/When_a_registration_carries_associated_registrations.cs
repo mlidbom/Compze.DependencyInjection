@@ -19,8 +19,8 @@ public class When_a_registration_carries_associated_registrations
 
       using var container = builder.Build();
 
-      container.Resolve<IPrimaryService>().Must().NotBeNull();
-      container.Resolve<IAssociatedService>().Must().NotBeNull();
+      container.RootResolver.Resolve<IPrimaryService>().Must().NotBeNull();
+      container.RootResolver.Resolve<IAssociatedService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -38,8 +38,8 @@ public class When_a_registration_carries_associated_registrations
 
       using var container = builder.Build();
 
-      container.Resolve<IAssociatedService>().Must().NotBeNull();
-      container.Resolve<INestedAssociatedService>().Must().NotBeNull();
+      container.RootResolver.Resolve<IAssociatedService>().Must().NotBeNull();
+      container.RootResolver.Resolve<INestedAssociatedService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]

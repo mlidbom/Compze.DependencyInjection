@@ -15,8 +15,8 @@ public class Singleton_registrations
       using var parent = parentBuilder.Build();
       using var child = parent.CreateChildContainerBuilder().Build();
 
-      var parentInstance = parent.Resolve<ISingletonService>();
-      var childInstance = child.Resolve<ISingletonService>();
+      var parentInstance = parent.RootResolver.Resolve<ISingletonService>();
+      var childInstance = child.RootResolver.Resolve<ISingletonService>();
 
       childInstance.Must().Be(parentInstance);
    }
@@ -30,8 +30,8 @@ public class Singleton_registrations
       using var parent = parentBuilder.Build();
       using var child = parent.CreateChildContainerBuilder().Build();
 
-      var first = child.Resolve<ISingletonService>();
-      var second = child.Resolve<ISingletonService>();
+      var first = child.RootResolver.Resolve<ISingletonService>();
+      var second = child.RootResolver.Resolve<ISingletonService>();
 
       first.Must().Be(second);
    }
@@ -47,8 +47,8 @@ public class Singleton_registrations
       using var parent = parentBuilder.Build();
       using var child = parent.CreateChildContainerBuilder().Build();
 
-      var parentInstance = parent.Resolve<ISingletonService>();
-      var childInstance = child.Resolve<ISingletonService>();
+      var parentInstance = parent.RootResolver.Resolve<ISingletonService>();
+      var childInstance = child.RootResolver.Resolve<ISingletonService>();
 
       childInstance.Must().Be(parentInstance);
    }

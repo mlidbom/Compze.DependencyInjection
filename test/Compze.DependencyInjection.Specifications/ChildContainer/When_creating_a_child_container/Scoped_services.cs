@@ -15,7 +15,7 @@ public class Scoped_services
       using var parent = parentBuilder.Build();
       using var child = parent.CreateChildContainerBuilder().Build();
 
-      using var scope = child.BeginScope();
+      using var scope = child.ScopeFactory.BeginScope();
       scope.Resolve<IScopedService>().Must().NotBeNull();
    }
 
@@ -32,12 +32,12 @@ public class Scoped_services
       IScopedService childInstance;
 
       {
-         using var parentScope = parent.BeginScope();
+         using var parentScope = parent.ScopeFactory.BeginScope();
          parentInstance = parentScope.Resolve<IScopedService>();
       }
 
       {
-         using var childScope = child.BeginScope();
+         using var childScope = child.ScopeFactory.BeginScope();
          childInstance = childScope.Resolve<IScopedService>();
       }
 

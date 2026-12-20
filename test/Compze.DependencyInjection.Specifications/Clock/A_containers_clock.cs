@@ -10,7 +10,7 @@ public class A_containers_clock
    public void is_TimeProvider_System_when_nothing_registers_one()
    {
       using var container = DependencyInjectionContainerFactory.CreateContainerBuilder().Build();
-      container.Resolve<TimeProvider>().Must().ReferenceEqual(TimeProvider.System);
+      container.RootResolver.Resolve<TimeProvider>().Must().ReferenceEqual(TimeProvider.System);
    }
 
    [DependencyInjectionContainerMatrix]
@@ -21,7 +21,7 @@ public class A_containers_clock
       builder.Registrar.Register(Singleton.For<TimeProvider>().Instance(clock));
 
       using var container = builder.Build();
-      container.Resolve<TimeProvider>().Must().ReferenceEqual(clock);
+      container.RootResolver.Resolve<TimeProvider>().Must().ReferenceEqual(clock);
    }
 
    [DependencyInjectionContainerMatrix]
@@ -33,7 +33,7 @@ public class A_containers_clock
 
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
-      clone.Resolve<TimeProvider>().Must().ReferenceEqual(clock);
+      clone.RootResolver.Resolve<TimeProvider>().Must().ReferenceEqual(clock);
    }
 
    [DependencyInjectionContainerMatrix]
@@ -45,7 +45,7 @@ public class A_containers_clock
       cloneBuilder.Registrar.Register(Singleton.For<TimeProvider>().Instance(clock));
 
       using var clone = cloneBuilder.Build();
-      clone.Resolve<TimeProvider>().Must().ReferenceEqual(clock);
+      clone.RootResolver.Resolve<TimeProvider>().Must().ReferenceEqual(clock);
    }
 
    [DependencyInjectionContainerMatrix]
@@ -53,7 +53,7 @@ public class A_containers_clock
    {
       using var source = DependencyInjectionContainerFactory.CreateContainerBuilder().Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
-      clone.Resolve<TimeProvider>().Must().ReferenceEqual(TimeProvider.System);
+      clone.RootResolver.Resolve<TimeProvider>().Must().ReferenceEqual(TimeProvider.System);
    }
 
    [DependencyInjectionContainerMatrix]
@@ -65,7 +65,7 @@ public class A_containers_clock
       childBuilder.Registrar.Register(Singleton.For<TimeProvider>().Instance(clock));
 
       using var child = childBuilder.Build();
-      child.Resolve<TimeProvider>().Must().ReferenceEqual(clock);
+      child.RootResolver.Resolve<TimeProvider>().Must().ReferenceEqual(clock);
    }
 
    [DependencyInjectionContainerMatrix]
@@ -77,7 +77,7 @@ public class A_containers_clock
 
       using var parent = parentBuilder.Build();
       using var child = parent.CreateChildContainerBuilder().Build();
-      child.Resolve<TimeProvider>().Must().ReferenceEqual(clock);
+      child.RootResolver.Resolve<TimeProvider>().Must().ReferenceEqual(clock);
    }
 
    ///<summary>A clock of the test's own, told apart from <see cref="TimeProvider.System"/> by its identity.</summary>

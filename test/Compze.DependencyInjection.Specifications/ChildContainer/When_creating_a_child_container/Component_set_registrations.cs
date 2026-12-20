@@ -26,8 +26,8 @@ public class Component_set_registrations
       using var parent = parentBuilder.Build();
       using var child = parent.CreateChildContainerBuilder().Build();
 
-      var parentInstances = parent.ResolveSet<IPlugin>().ToArray();
-      var childInstances = child.ResolveSet<IPlugin>().ToArray();
+      var parentInstances = parent.RootResolver.ResolveSet<IPlugin>().ToArray();
+      var childInstances = child.RootResolver.ResolveSet<IPlugin>().ToArray();
 
       childInstances.Must().HaveCount(2);
       childInstances.ToHashSet().SetEquals(parentInstances).Must().BeTrue();
@@ -42,8 +42,8 @@ public class Component_set_registrations
       using var parent = parentBuilder.Build();
       var child = parent.CreateChildContainerBuilder().Build();
 
-      var parentInstance = (DisposablePlugin)parent.ResolveSet<IPlugin>().Single();
-      var childInstance = (DisposablePlugin)child.ResolveSet<IPlugin>().Single();
+      var parentInstance = (DisposablePlugin)parent.RootResolver.ResolveSet<IPlugin>().Single();
+      var childInstance = (DisposablePlugin)child.RootResolver.ResolveSet<IPlugin>().Single();
       childInstance.Must().Be(parentInstance);
 
       child.Dispose();
@@ -62,8 +62,8 @@ public class Component_set_registrations
       using var parent = parentBuilder.Build();
       using var child = parent.CreateChildContainerBuilder().Build();
 
-      using var parentScope = parent.BeginScope();
-      using var childScope = child.BeginScope();
+      using var parentScope = parent.ScopeFactory.BeginScope();
+      using var childScope = child.ScopeFactory.BeginScope();
 
       var parentInstances = parentScope.ResolveSet<IPlugin>().ToArray();
       var childInstances = childScope.ResolveSet<IPlugin>().ToArray();

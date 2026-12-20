@@ -15,7 +15,7 @@ public class Scoped_services
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
 
-      using var scope = clone.BeginScope();
+      using var scope = clone.ScopeFactory.BeginScope();
       scope.Resolve<IScopedService>().Must().NotBeNull();
    }
 
@@ -32,12 +32,12 @@ public class Scoped_services
       IScopedService cloneInstance;
 
       {
-         using var sourceScope = source.BeginScope();
+         using var sourceScope = source.ScopeFactory.BeginScope();
          sourceInstance = sourceScope.Resolve<IScopedService>();
       }
 
       {
-         using var cloneScope = clone.BeginScope();
+         using var cloneScope = clone.ScopeFactory.BeginScope();
          cloneInstance = cloneScope.Resolve<IScopedService>();
       }
 

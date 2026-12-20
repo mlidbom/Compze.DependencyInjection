@@ -19,8 +19,8 @@ public class Additional_registrations
 
       using var child = childBuilder.Build();
 
-      child.Resolve<IChildOnlyService>().Must().NotBeNull();
-      child.Resolve<ISingletonService>().Must().Be(parent.Resolve<ISingletonService>());
+      child.RootResolver.Resolve<IChildOnlyService>().Must().NotBeNull();
+      child.RootResolver.Resolve<ISingletonService>().Must().Be(parent.RootResolver.Resolve<ISingletonService>());
    }
 
    [DependencyInjectionContainerMatrix]
@@ -35,7 +35,7 @@ public class Additional_registrations
       childBuilder.Registrar.Register(Scoped.For<IChildOnlyService>().CreatedBy(() => new ChildOnlyService()));
 
       using var child = childBuilder.Build();
-      using var scope = child.BeginScope();
+      using var scope = child.ScopeFactory.BeginScope();
       scope.Resolve<IChildOnlyService>().Must().NotBeNull();
    }
 
@@ -52,7 +52,7 @@ public class Additional_registrations
          Scoped.For<IScopedService>().CreatedBy((ISingletonService s) => new ScopedServiceDependingOnSingleton(s)));
 
       using var child = childBuilder.Build();
-      using var scope = child.BeginScope();
+      using var scope = child.ScopeFactory.BeginScope();
       scope.Resolve<IScopedService>().Must().NotBeNull();
    }
 }

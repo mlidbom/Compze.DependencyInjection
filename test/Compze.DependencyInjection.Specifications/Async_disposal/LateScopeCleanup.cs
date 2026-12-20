@@ -60,7 +60,7 @@ static class LateScopeCleanup
       var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
       builder.Registrar.Register(Scoped.For<AsyncOnly>().CreatedBy(() => new AsyncOnly(release.Task, failure)));
       var container = builder.Build();
-      Invoking(() => container.ExecuteInIsolatedScope(it =>
+      Invoking(() => container.ScopeFactory.ExecuteInIsolatedScope(it =>
       {
          it.Resolve<AsyncOnly>();
          container.Dispose();
@@ -74,9 +74,9 @@ static class LateScopeCleanup
       builder.Registrar.Register(Scoped.For<AsyncOnly>().CreatedBy(() => new AsyncOnly(Task.CompletedTask, failure)),
                                  Singleton.For<BlockingSingleton>().CreatedBy(() => new BlockingSingleton()));
       var container = builder.Build();
-      var singleton = container.Resolve<BlockingSingleton>();
+      var singleton = container.RootResolver.Resolve<BlockingSingleton>();
       Task? disposing = null;
-      Invoking(() => container.ExecuteInIsolatedScope(it =>
+      Invoking(() => container.ScopeFactory.ExecuteInIsolatedScope(it =>
       {
          it.Resolve<AsyncOnly>();
          disposing = container.DisposeAsync().AsTask();

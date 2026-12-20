@@ -17,7 +17,7 @@ public class Cross_lifestyle_dependencies
 
       using var parent = parentBuilder.Build();
       using var child = parent.CreateChildContainerBuilder().Build();
-      using var scope = child.BeginScope();
+      using var scope = child.ScopeFactory.BeginScope();
       scope.Resolve<IScopedService>().Must().NotBeNull();
    }
 }

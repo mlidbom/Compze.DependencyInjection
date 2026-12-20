@@ -64,8 +64,8 @@ public sealed class MicrosoftContainerBuilder : ContainerBuilder, IMicrosoftBuil
          //Registered as instances, which the service provider never disposes: disposing the container disposes the service
          //provider, never the other way around, as in the Autofac adapter.
          _services.AddSingleton<IDependencyInjectionContainer>(container);
-         _services.AddSingleton<IRootResolver>(container);
-         _services.AddSingleton<IScopeFactory>(container);
+         _services.AddSingleton(container.RootResolver);
+         _services.AddSingleton(container.ScopeFactory);
          _services.AddSingleton(container);
          return _services.BuildServiceProvider(new ServiceProviderOptions
          {

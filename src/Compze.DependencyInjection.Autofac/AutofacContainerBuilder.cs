@@ -105,8 +105,8 @@ public sealed class AutofacContainerBuilder : ContainerBuilder, IAutofacBuilderI
       AutofacContainer builtContainer = null!;
       // ReSharper disable AccessToModifiedClosure
       _containerBuilder.Register(_ => (IDependencyInjectionContainer)builtContainer).As<IDependencyInjectionContainer>().SingleInstance().ExternallyOwned();
-      _containerBuilder.Register(_ => (IRootResolver)builtContainer).As<IRootResolver>().SingleInstance().ExternallyOwned();
-      _containerBuilder.Register(_ => (IScopeFactory)builtContainer).As<IScopeFactory>().SingleInstance().ExternallyOwned();
+      _containerBuilder.Register(_ => builtContainer.RootResolver).As<IRootResolver>().SingleInstance().ExternallyOwned();
+      _containerBuilder.Register(_ => builtContainer.ScopeFactory).As<IScopeFactory>().SingleInstance().ExternallyOwned();
       _containerBuilder.Register(_ => builtContainer).SingleInstance().ExternallyOwned();
       // ReSharper restore AccessToModifiedClosure
       var container = _containerBuilder.Build();

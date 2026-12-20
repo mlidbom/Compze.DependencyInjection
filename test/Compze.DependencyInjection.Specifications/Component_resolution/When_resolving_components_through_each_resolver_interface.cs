@@ -45,7 +45,7 @@ public class When_resolving_components_through_each_resolver_interface
    public void a_scopes_resolver_resolves_the_whole_component_set_with_ResolveSet()
    {
       using var container = CreateContainerWithAServiceAndTwoPlugins();
-      using var scope = container.BeginScope();
+      using var scope = container.ScopeFactory.BeginScope();
       scope.Resolver.ResolveSet<IVocabularyPlugin>().Must().HaveCount(2);
    }
 
@@ -53,7 +53,7 @@ public class When_resolving_components_through_each_resolver_interface
    public void a_scope_resolves_a_component_by_its_runtime_Type()
    {
       using var container = CreateContainerWithAServiceAndTwoPlugins();
-      using var scope = container.BeginScope();
+      using var scope = container.ScopeFactory.BeginScope();
 #pragma warning disable CA2263 //The Type-taking overload IS the surface under specification: the form for component types only known at runtime.
       scope.Resolve(typeof(IVocabularyService)).Must().BeAssignableTo<IVocabularyService>();
 #pragma warning restore CA2263

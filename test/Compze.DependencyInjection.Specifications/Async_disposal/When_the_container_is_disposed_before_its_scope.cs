@@ -66,7 +66,7 @@ public class When_the_container_is_disposed_before_its_scope
    public async Task the_scope_refuses_synchronous_disposal_and_then_disposes_its_async_only_component_once_asynchronously()
    {
       var container = AContainerWithAnAsyncOnlyComponent();
-      var scope = container.BeginScope();
+      var scope = container.ScopeFactory.BeginScope();
       var component = scope.Resolve<AsyncOnly>();
       await container.DisposeAsync();
 

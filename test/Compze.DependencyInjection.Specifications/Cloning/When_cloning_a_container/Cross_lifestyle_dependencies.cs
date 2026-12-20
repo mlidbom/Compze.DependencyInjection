@@ -17,7 +17,7 @@ public class Cross_lifestyle_dependencies
 
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
-      using var scope = clone.BeginScope();
+      using var scope = clone.ScopeFactory.BeginScope();
       scope.Resolve<IScopedService>().Must().NotBeNull();
    }
 }

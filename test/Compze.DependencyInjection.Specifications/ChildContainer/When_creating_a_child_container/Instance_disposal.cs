@@ -14,10 +14,10 @@ public class Instance_disposal
          Singleton.For<IDisposableService>().CreatedBy(() => new DisposableService()));
 
       using var parent = parentBuilder.Build();
-      var parentInstance = (DisposableService)parent.Resolve<IDisposableService>();
+      var parentInstance = (DisposableService)parent.RootResolver.Resolve<IDisposableService>();
 
       var child = parent.CreateChildContainerBuilder().Build();
-      var childInstance = child.Resolve<IDisposableService>();
+      var childInstance = child.RootResolver.Resolve<IDisposableService>();
 
       childInstance.Must().Be(parentInstance);
 
@@ -27,7 +27,7 @@ public class Instance_disposal
       parentInstance.IsDisposed.Must().BeFalse();
 
       // Parent should still be able to resolve it
-      parent.Resolve<IDisposableService>().Must().Be(parentInstance);
+      parent.RootResolver.Resolve<IDisposableService>().Must().Be(parentInstance);
    }
 
    [DependencyInjectionContainerMatrix]
@@ -38,10 +38,10 @@ public class Instance_disposal
          Singleton.For<IAsyncDisposableService>().CreatedBy(() => new AsyncDisposableService()));
 
       await using var parent = parentBuilder.Build();
-      var parentInstance = parent.Resolve<IAsyncDisposableService>();
+      var parentInstance = parent.RootResolver.Resolve<IAsyncDisposableService>();
 
       var child = parent.CreateChildContainerBuilder().Build();
-      var childInstance = child.Resolve<IAsyncDisposableService>();
+      var childInstance = child.RootResolver.Resolve<IAsyncDisposableService>();
 
       childInstance.Must().Be(parentInstance);
 

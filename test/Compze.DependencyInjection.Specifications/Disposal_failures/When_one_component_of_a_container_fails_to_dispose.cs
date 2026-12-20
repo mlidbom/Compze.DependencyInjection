@@ -20,9 +20,9 @@ public class When_one_component_of_a_container_fails_to_dispose : SpecificationB
       builder.Registrar.Register(TrackedTransient.For<ITransientComponent>().CreatedBy(() => transientsInCreationOrder.Dequeue()()));
       _container = builder.Build();
 
-      _container.Resolve<ITransientComponent>();
-      _container.Resolve<ITransientComponent>();
-      _container.Resolve<ITransientComponent>();
+      _container.RootResolver.Resolve<ITransientComponent>();
+      _container.RootResolver.Resolve<ITransientComponent>();
+      _container.RootResolver.Resolve<ITransientComponent>();
    }
 
    public class and_it_is_disposed : When_one_component_of_a_container_fails_to_dispose

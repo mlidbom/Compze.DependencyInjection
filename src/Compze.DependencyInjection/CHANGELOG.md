@@ -4,6 +4,27 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **Breaking change: a container no longer resolves components or begins scopes itself.** It has an
+  `IDependencyInjectionContainer.RootResolver` that resolves and an `IDependencyInjectionContainer.ScopeFactory` that
+  begins scopes. Insert `.RootResolver` or `.ScopeFactory` into each call that no longer compiles:
+  `container.RootResolver.Resolve<T>()`, `container.ScopeFactory.BeginScope()`,
+  `container.ScopeFactory.ExecuteInIsolatedScope(...)`. This ends the CS0121 (ambiguous call) that
+  `container.Resolve<T>()`, `container.ResolveSet<T>()` and `container.ExecuteInIsolatedScope(...)` failed with on the
+  `MicrosoftContainer` or `AutofacContainer` that a builder's `Build` returns.
+  - `IDependencyInjectionContainerCE` is gone, with its `Resolve`, `ResolveSet`, `BeginScope` and
+    `ExecuteInIsolatedScope`.
+  - `DependencyInjectionContainer.Resolve` and `DependencyInjectionContainer.ResolveSet` are gone.
+  - `DependencyInjectionContainer.RootResolver` and `DependencyInjectionContainer.ScopeFactory` are public. They used to
+    be explicit implementations, so `container.RootResolver` didn't compile on the concrete container.
+  - `DependencyInjectionContainer` is neither an `IRootResolver` nor an `IScopeFactory` any more. A component that takes
+    either receives the container's `RootResolver` or `ScopeFactory`, not the container itself. Code that cast a
+    container to either interface uses the property.
+  - `IServiceResolverCE.Resolve` and `IServiceResolverCE.ResolveSet` lose their overloads for `IRootResolver` and
+    `IScopeResolver`. Those for `IServiceResolver` cover both, so calls compile unchanged.
+  - `DependencyInjectionContainer.BeginScopeCore` is new: a container adapter begins its scopes there.
+
 ## 0.70.0-alpha
 
 - **Breaking change.** `Compze.DependencyInjection.ComponentSetExclusivityGuard` is now internal.

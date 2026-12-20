@@ -23,11 +23,11 @@ public class When_two_components_of_a_container_fail_to_dispose : SpecificationB
       builder.Registrar.Register(TrackedTransient.For<ITransientComponent>().CreatedBy(() => transientsInCreationOrder.Dequeue()()));
       _container = builder.Build();
 
-      _container.Resolve<ITransientComponent>();
-      _container.Resolve<ISingletonComponent>();
-      _container.Resolve<ITransientComponent>();
-      _container.Resolve<ITransientComponent>();
-      _container.Resolve<ITransientComponent>();
+      _container.RootResolver.Resolve<ITransientComponent>();
+      _container.RootResolver.Resolve<ISingletonComponent>();
+      _container.RootResolver.Resolve<ITransientComponent>();
+      _container.RootResolver.Resolve<ITransientComponent>();
+      _container.RootResolver.Resolve<ITransientComponent>();
    }
 
    public class and_it_is_disposed : When_two_components_of_a_container_fail_to_dispose

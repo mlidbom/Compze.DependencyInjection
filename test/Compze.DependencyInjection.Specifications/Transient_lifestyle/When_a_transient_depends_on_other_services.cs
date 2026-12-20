@@ -16,8 +16,8 @@ public class When_a_transient_depends_on_other_services
       );
 
       using var container = builder.Build();
-      var first = container.Resolve<IServiceWithDependency>();
-      var second = container.Resolve<IServiceWithDependency>();
+      var first = container.RootResolver.Resolve<IServiceWithDependency>();
+      var second = container.RootResolver.Resolve<IServiceWithDependency>();
 
       first.Must().NotBe(second);
       ((ServiceWithDependency)first).Dependency.Must().Be(((ServiceWithDependency)second).Dependency);
@@ -33,8 +33,8 @@ public class When_a_transient_depends_on_other_services
       );
 
       using var container = builder.Build();
-      var first = (ServiceWithTransientDependency)container.Resolve<IServiceWithTransientDependency>();
-      var second = (ServiceWithTransientDependency)container.Resolve<IServiceWithTransientDependency>();
+      var first = (ServiceWithTransientDependency)container.RootResolver.Resolve<IServiceWithTransientDependency>();
+      var second = (ServiceWithTransientDependency)container.RootResolver.Resolve<IServiceWithTransientDependency>();
 
       first.Must().NotBe(second);
       first.Dependency.Must().NotBe(second.Dependency);

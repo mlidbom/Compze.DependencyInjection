@@ -33,7 +33,7 @@ and design rules no inspection covers.
   usually on that type or its interface — for discoverability.
 - **A bux's classes carry BX:** the extensions of another library's type, such as `TypeBX` and `EnumerableBX`. Our own
   interface implemented over another library's type is no bux, and has no mark. Extension classes of our own types keep the
-  `{TypeName}CE` suffix until Magnus decides their mark: `IDependencyInjectionContainerCE`, `IServiceResolverCE`.
+  `{TypeName}CE` suffix until Magnus decides their mark: `IScopeFactoryCE`, `IServiceResolverCE`.
 - **Use extension blocks, not the old `this T @this` syntax**, and always name the receiver `@this` —
   making it instantly recognizable:
   ```csharp

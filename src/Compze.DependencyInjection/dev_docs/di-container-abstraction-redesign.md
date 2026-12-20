@@ -118,7 +118,7 @@ Both legacy interfaces have been deleted. The single `DependencyInjectionContain
 
 **Builder/Container split:**
 - `ContainerBuilderBase` — abstract builder. Holds registrations, `IComponentRegistrar`, `Register()`, `Build()`. Not disposable. `Build()` throws on second call.
-- `DependencyInjectionContainer` — abstract built container. Holds registration list copy, `Clone()`, `Dispose()`. Concrete types implement `IRootResolver` + `IScopeFactory`.
+- `DependencyInjectionContainer` — abstract built container. Holds registration list copy, `Clone()`, `Dispose()`. Exposes `RootResolver` and `ScopeFactory`, objects of their own: since 2026-12-20 neither it nor the concrete types implement `IRootResolver` or `IScopeFactory`, and no extension puts resolution back on the container.
 - `MicrosoftContainerBuilder` + `MicrosoftContainer` — replaced `MicrosoftDependencyInjectionContainer`
 - `AutofacContainerBuilder` + `AutofacContainer` — replaced `AutofacDependencyInjectionContainer`
 

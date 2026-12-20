@@ -20,8 +20,8 @@ public class When_registering_with_multiple_service_types
 
       using var container = builder.Build();
 
-      var resolvedAsA = container.Resolve<IServiceA>();
-      var resolvedAsB = container.Resolve<IServiceB>();
+      var resolvedAsA = container.RootResolver.Resolve<IServiceA>();
+      var resolvedAsB = container.RootResolver.Resolve<IServiceB>();
 
       resolvedAsA.Must().Be(resolvedAsB);
    }
@@ -36,7 +36,7 @@ public class When_registering_with_multiple_service_types
 
       using var container = builder.Build();
 
-      using var scope = container.BeginScope();
+      using var scope = container.ScopeFactory.BeginScope();
       var resolvedAsA = scope.Resolve<IServiceA>();
       var resolvedAsB = scope.Resolve<IServiceB>();
 
@@ -55,12 +55,12 @@ public class When_registering_with_multiple_service_types
 
       IServiceA fromScope1;
       {
-         using var scope1 = container.BeginScope();
+         using var scope1 = container.ScopeFactory.BeginScope();
          fromScope1 = scope1.Resolve<IServiceA>();
       }
 
       {
-         using var scope2 = container.BeginScope();
+         using var scope2 = container.ScopeFactory.BeginScope();
          var fromScope2 = scope2.Resolve<IServiceA>();
          fromScope2.Must().NotBe(fromScope1);
       }
@@ -78,8 +78,8 @@ public class When_registering_with_multiple_service_types
 
       using var container = builder.Build();
 
-      var resolvedAsA = container.Resolve<IServiceA>();
-      var resolvedAsB = container.Resolve<IServiceB>();
+      var resolvedAsA = container.RootResolver.Resolve<IServiceA>();
+      var resolvedAsB = container.RootResolver.Resolve<IServiceB>();
 
       resolvedAsA.Must().Be(resolvedAsB);
    }
@@ -96,12 +96,12 @@ public class When_registering_with_multiple_service_types
 
       IServiceA resolvedAsA;
       {
-         using var scope1 = container.BeginScope();
+         using var scope1 = container.ScopeFactory.BeginScope();
          resolvedAsA = scope1.Resolve<IServiceA>();
       }
 
       {
-         using var scope2 = container.BeginScope();
+         using var scope2 = container.ScopeFactory.BeginScope();
          var resolvedAsB = scope2.Resolve<IServiceB>();
          resolvedAsB.Must().Be(resolvedAsA);
       }

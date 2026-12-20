@@ -17,7 +17,7 @@ public class Lifestyle_validation
 
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
-      clone.Resolve<ISingletonService>().Must().NotBeNull();
+      clone.RootResolver.Resolve<ISingletonService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -31,7 +31,7 @@ public class Lifestyle_validation
 
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
-      using var scope = clone.BeginScope();
+      using var scope = clone.ScopeFactory.BeginScope();
       scope.Resolve<IScopedService>().Must().NotBeNull();
    }
 }

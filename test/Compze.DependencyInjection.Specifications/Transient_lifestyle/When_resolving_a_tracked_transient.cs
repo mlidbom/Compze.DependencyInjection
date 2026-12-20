@@ -16,8 +16,8 @@ public class When_resolving_a_tracked_transient
          builder.Registrar.Register(TrackedTransient.For<IMyService>().CreatedBy(() => new MyService()));
 
          using var container = builder.Build();
-         var first = container.Resolve<IMyService>();
-         var second = container.Resolve<IMyService>();
+         var first = container.RootResolver.Resolve<IMyService>();
+         var second = container.RootResolver.Resolve<IMyService>();
 
          first.Must().NotBe(second);
       }
@@ -33,8 +33,8 @@ public class When_resolving_a_tracked_transient
             builder.Registrar.Register(TrackedTransient.For<IDisposableService>().CreatedBy(() => new DisposableService()));
 
             var container = builder.Build();
-            instance1 = (DisposableService)container.Resolve<IDisposableService>();
-            instance2 = (DisposableService)container.Resolve<IDisposableService>();
+            instance1 = (DisposableService)container.RootResolver.Resolve<IDisposableService>();
+            instance2 = (DisposableService)container.RootResolver.Resolve<IDisposableService>();
 
             instance1.IsDisposed.Must().BeFalse();
             instance2.IsDisposed.Must().BeFalse();
@@ -54,8 +54,8 @@ public class When_resolving_a_tracked_transient
                                     TrackedTransient.For<IDisposableService>().CreatedBy(() => new DisposableService()));
 
          var container = builder.Build();
-         var asyncOnly = (AsyncOnlyDisposableService)container.Resolve<IAsyncOnlyDisposableService>();
-         var last = (DisposableService)container.Resolve<IDisposableService>();
+         var asyncOnly = (AsyncOnlyDisposableService)container.RootResolver.Resolve<IAsyncOnlyDisposableService>();
+         var last = (DisposableService)container.RootResolver.Resolve<IDisposableService>();
 
          var failure = Invoking(container.Dispose).Must().Throw<InvalidOperationException>().Which;
          failure.Message.Must().Contain(nameof(AsyncOnlyDisposableService));
@@ -79,8 +79,8 @@ public class When_resolving_a_tracked_transient
             builder.Registrar.Register(TrackedTransient.For<IDisposableService>().CreatedBy(() => new DisposableService()));
 
             var container = builder.Build();
-            instance1 = (DisposableService)container.Resolve<IDisposableService>();
-            instance2 = (DisposableService)container.Resolve<IDisposableService>();
+            instance1 = (DisposableService)container.RootResolver.Resolve<IDisposableService>();
+            instance2 = (DisposableService)container.RootResolver.Resolve<IDisposableService>();
 
             instance1.IsDisposed.Must().BeFalse();
             instance2.IsDisposed.Must().BeFalse();
@@ -103,8 +103,8 @@ public class When_resolving_a_tracked_transient
             builder.Registrar.Register(TrackedTransient.For<IAsyncOnlyDisposableService>().CreatedBy(() => new AsyncOnlyDisposableService()));
 
             var container = builder.Build();
-            instance1 = (AsyncOnlyDisposableService)container.Resolve<IAsyncOnlyDisposableService>();
-            instance2 = (AsyncOnlyDisposableService)container.Resolve<IAsyncOnlyDisposableService>();
+            instance1 = (AsyncOnlyDisposableService)container.RootResolver.Resolve<IAsyncOnlyDisposableService>();
+            instance2 = (AsyncOnlyDisposableService)container.RootResolver.Resolve<IAsyncOnlyDisposableService>();
 
             instance1.IsDisposed.Must().BeFalse();
             instance2.IsDisposed.Must().BeFalse();
@@ -126,7 +126,7 @@ public class When_resolving_a_tracked_transient
          builder.Registrar.Register(TrackedTransient.For<IMyService>().CreatedBy(() => new MyService()));
 
          using var container = builder.Build();
-         using var scope = container.BeginScope();
+         using var scope = container.ScopeFactory.BeginScope();
          var first = scope.Resolve<IMyService>();
          var second = scope.Resolve<IMyService>();
 
@@ -145,7 +145,7 @@ public class When_resolving_a_tracked_transient
          DisposableService instance2;
 
          {
-            using var scope = container.BeginScope();
+            using var scope = container.ScopeFactory.BeginScope();
             instance1 = (DisposableService)scope.Resolve<IDisposableService>();
             instance2 = (DisposableService)scope.Resolve<IDisposableService>();
 
@@ -165,7 +165,7 @@ public class When_resolving_a_tracked_transient
                                     TrackedTransient.For<IDisposableService>().CreatedBy(() => new DisposableService()));
 
          using var container = builder.Build();
-         var scope = container.BeginScope();
+         var scope = container.ScopeFactory.BeginScope();
          var asyncOnly = (AsyncOnlyDisposableService)scope.Resolve<IAsyncOnlyDisposableService>();
          var last = (DisposableService)scope.Resolve<IDisposableService>();
 

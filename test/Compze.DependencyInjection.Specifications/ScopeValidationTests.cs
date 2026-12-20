@@ -18,7 +18,7 @@ public class ScopeValidationTests
 
       using var container = builder.Build();
 
-      Invoking(() => container.Resolve<IScopedService>())
+      Invoking(() => container.RootResolver.Resolve<IScopedService>())
          .Must().Throw<Exception>();
    }
 
@@ -32,7 +32,7 @@ public class ScopeValidationTests
 
       using var container = builder.Build(new ContainerOptions { AllowScopedResolutionFromRoot = true });
 
-      container.Resolve<IScopedService>().Must().NotBeNull();
+      container.RootResolver.Resolve<IScopedService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -44,7 +44,7 @@ public class ScopeValidationTests
       );
 
       using var container = builder.Build();
-      using var scope = container.BeginScope();
+      using var scope = container.ScopeFactory.BeginScope();
 
       scope.Resolve<IScopedService>().Must().NotBeNull();
    }
@@ -59,7 +59,7 @@ public class ScopeValidationTests
 
       using var container = builder.Build();
 
-      container.Resolve<ISingletonService>().Must().NotBeNull();
+      container.RootResolver.Resolve<ISingletonService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -72,7 +72,7 @@ public class ScopeValidationTests
 
       using var container = builder.Build();
 
-      container.Resolve<ISingletonService>().Must().NotBeNull();
+      container.RootResolver.Resolve<ISingletonService>().Must().NotBeNull();
    }
 
    interface IScopedService;

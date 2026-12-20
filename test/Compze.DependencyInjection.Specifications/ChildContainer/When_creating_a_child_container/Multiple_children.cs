@@ -16,9 +16,9 @@ public class Multiple_children
       using var child1 = parent.CreateChildContainerBuilder().Build();
       using var child2 = parent.CreateChildContainerBuilder().Build();
 
-      var parentInstance = parent.Resolve<ISingletonService>();
-      var child1Instance = child1.Resolve<ISingletonService>();
-      var child2Instance = child2.Resolve<ISingletonService>();
+      var parentInstance = parent.RootResolver.Resolve<ISingletonService>();
+      var child1Instance = child1.RootResolver.Resolve<ISingletonService>();
+      var child2Instance = child2.RootResolver.Resolve<ISingletonService>();
 
       // All resolve to the same parent singleton
       child1Instance.Must().Be(parentInstance);
@@ -39,12 +39,12 @@ public class Multiple_children
       IScopedService child2Instance;
 
       {
-         using var scope1 = child1.BeginScope();
+         using var scope1 = child1.ScopeFactory.BeginScope();
          child1Instance = scope1.Resolve<IScopedService>();
       }
 
       {
-         using var scope2 = child2.BeginScope();
+         using var scope2 = child2.ScopeFactory.BeginScope();
          child2Instance = scope2.Resolve<IScopedService>();
       }
 
