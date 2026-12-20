@@ -17,7 +17,7 @@ public class When_a_thread_outside_the_thread_pool_completes_a_component_s_async
       var builder = DependencyInjectionContainerFactory.CreateContainerBuilder();
       builder.Registrar.Register(TrackedTransient.For<IComponentWithAnAsyncDisposal>().CreatedBy(() => new ComponentWhoseDisposalIsTheTask(_componentsDisposal.Task)));
       var container = builder.Build();
-      container.Resolve<IComponentWithAnAsyncDisposal>();
+      container.RootResolver.Resolve<IComponentWithAnAsyncDisposal>();
 
       var awaitingTheContainersDisposal = IsOnAThreadPoolThreadAfterAwaitingAsync(container.DisposeAsync());
       CompleteTheComponentsDisposalOnAThreadOutsideThePool();

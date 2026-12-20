@@ -15,8 +15,8 @@ public class Singleton_registrations
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
 
-      var sourceInstance = source.Resolve<ISingletonService>();
-      var cloneInstance = clone.Resolve<ISingletonService>();
+      var sourceInstance = source.RootResolver.Resolve<ISingletonService>();
+      var cloneInstance = clone.RootResolver.Resolve<ISingletonService>();
 
       sourceInstance.Must().NotBe(cloneInstance);
    }
@@ -30,8 +30,8 @@ public class Singleton_registrations
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
 
-      var first = clone.Resolve<ISingletonService>();
-      var second = clone.Resolve<ISingletonService>();
+      var first = clone.RootResolver.Resolve<ISingletonService>();
+      var second = clone.RootResolver.Resolve<ISingletonService>();
 
       first.Must().Be(second);
    }
@@ -45,10 +45,10 @@ public class Singleton_registrations
       );
 
       using var source = sourceBuilder.Build();
-      var sourceInstance = source.Resolve<ISingletonService>();
+      var sourceInstance = source.RootResolver.Resolve<ISingletonService>();
 
       using var clone = source.CreateCloneContainerBuilder().Build();
-      var cloneInstance = clone.Resolve<ISingletonService>();
+      var cloneInstance = clone.RootResolver.Resolve<ISingletonService>();
 
       sourceInstance.Must().Be(cloneInstance);
    }

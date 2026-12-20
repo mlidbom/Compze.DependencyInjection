@@ -5,7 +5,7 @@ using Compze.Threading.Tasks;
 
 namespace Compze.DependencyInjection.Autofac;
 
-public sealed class AutofacContainer : DependencyInjectionContainer, IRootResolver, IScopeFactory, IAutofacContainerInternals
+public sealed class AutofacContainer : DependencyInjectionContainer, IAutofacContainerInternals
 {
    readonly IContainer _container;
 
@@ -25,7 +25,7 @@ public sealed class AutofacContainer : DependencyInjectionContainer, IRootResolv
    protected override IEnumerable<object> ResolveSetCore(Type serviceType) =>
       (IEnumerable<object>)_container.Resolve(typeof(IEnumerable<>).MakeGenericType(serviceType));
 
-   public IScope BeginScope()
+   protected override IScope BeginScopeCore()
    {
       var lifetimeScope = _container.BeginLifetimeScope();
       var scopeResolver = lifetimeScope.Resolve<ScopeResolver>();

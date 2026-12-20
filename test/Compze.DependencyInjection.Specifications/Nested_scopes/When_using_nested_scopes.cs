@@ -25,9 +25,9 @@ public class When_using_nested_scopes
 
       using var container = builder.Build();
 
-      using var outerScope = container.BeginScope();
-      using var innerScope = container.BeginScope();
-      innerScope.Resolve<IScopedService>().Must().NotBeNull();
+      using var outerScope = container.ScopeFactory.BeginScope();
+      using var innerScope = container.ScopeFactory.BeginScope();
+      innerScope.Resolver.Resolve<IScopedService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -38,11 +38,11 @@ public class When_using_nested_scopes
 
       using var container = builder.Build();
 
-      using var outerScope = container.BeginScope();
-      var outerInstance = outerScope.Resolve<IScopedCounter>();
+      using var outerScope = container.ScopeFactory.BeginScope();
+      var outerInstance = outerScope.Resolver.Resolve<IScopedCounter>();
 
-      using var innerScope = container.BeginScope();
-      var innerInstance = innerScope.Resolve<IScopedCounter>();
+      using var innerScope = container.ScopeFactory.BeginScope();
+      var innerInstance = innerScope.Resolver.Resolve<IScopedCounter>();
       innerInstance.Must().NotBe(outerInstance);
    }
 
@@ -54,15 +54,15 @@ public class When_using_nested_scopes
 
       using var container = builder.Build();
 
-      using var outerScope = container.BeginScope();
-      var outerInstance = outerScope.Resolve<IScopedCounter>();
+      using var outerScope = container.ScopeFactory.BeginScope();
+      var outerInstance = outerScope.Resolver.Resolve<IScopedCounter>();
 
       {
-         using var innerScope = container.BeginScope();
-         innerScope.Resolve<IScopedCounter>();
+         using var innerScope = container.ScopeFactory.BeginScope();
+         innerScope.Resolver.Resolve<IScopedCounter>();
       }
 
-      var outerInstanceAfterInnerDisposed = outerScope.Resolve<IScopedCounter>();
+      var outerInstanceAfterInnerDisposed = outerScope.Resolver.Resolve<IScopedCounter>();
       outerInstanceAfterInnerDisposed.Must().Be(outerInstance);
    }
 
@@ -74,14 +74,14 @@ public class When_using_nested_scopes
 
       using var container = builder.Build();
 
-      using var level1Scope = container.BeginScope();
-      var level1 = level1Scope.Resolve<IScopedCounter>();
+      using var level1Scope = container.ScopeFactory.BeginScope();
+      var level1 = level1Scope.Resolver.Resolve<IScopedCounter>();
 
-      using var level2Scope = container.BeginScope();
-      var level2 = level2Scope.Resolve<IScopedCounter>();
+      using var level2Scope = container.ScopeFactory.BeginScope();
+      var level2 = level2Scope.Resolver.Resolve<IScopedCounter>();
 
-      using var level3Scope = container.BeginScope();
-      var level3 = level3Scope.Resolve<IScopedCounter>();
+      using var level3Scope = container.ScopeFactory.BeginScope();
+      var level3 = level3Scope.Resolver.Resolve<IScopedCounter>();
 
       level1.Must().NotBe(level2);
       level2.Must().NotBe(level3);
@@ -98,11 +98,11 @@ public class When_using_nested_scopes
 
       using var container = builder.Build();
 
-      using var outerScope = container.BeginScope();
-      var outerSingleton = outerScope.Resolve<IScopedService>();
+      using var outerScope = container.ScopeFactory.BeginScope();
+      var outerSingleton = outerScope.Resolver.Resolve<IScopedService>();
 
-      using var innerScope = container.BeginScope();
-      var innerSingleton = innerScope.Resolve<IScopedService>();
+      using var innerScope = container.ScopeFactory.BeginScope();
+      var innerSingleton = innerScope.Resolver.Resolve<IScopedService>();
       innerSingleton.Must().Be(outerSingleton);
    }
 
@@ -114,13 +114,13 @@ public class When_using_nested_scopes
 
       using var container = builder.Build();
 
-      using var outerScope = container.BeginScope();
-      var outerInstance = (DisposableScopedService)outerScope.Resolve<IDisposableScopedService>();
+      using var outerScope = container.ScopeFactory.BeginScope();
+      var outerInstance = (DisposableScopedService)outerScope.Resolver.Resolve<IDisposableScopedService>();
 
       DisposableScopedService innerInstance;
       {
-         using var innerScope = container.BeginScope();
-         innerInstance = (DisposableScopedService)innerScope.Resolve<IDisposableScopedService>();
+         using var innerScope = container.ScopeFactory.BeginScope();
+         innerInstance = (DisposableScopedService)innerScope.Resolver.Resolve<IDisposableScopedService>();
          innerInstance.IsDisposed.Must().BeFalse();
       }
 
@@ -136,10 +136,10 @@ public class When_using_nested_scopes
 
       using var container = builder.Build();
 
-      using var outerScope = container.BeginScope();
-      var outerInstance = outerScope.Resolve<IScopedCounter>();
+      using var outerScope = container.ScopeFactory.BeginScope();
+      var outerInstance = outerScope.Resolver.Resolve<IScopedCounter>();
 
-      var innerInstance = container.ExecuteInIsolatedScope(scope => scope.Resolve<IScopedCounter>());
+      var innerInstance = container.ScopeFactory.ExecuteInIsolatedScope(scope => scope.Resolve<IScopedCounter>());
 
       innerInstance.Must().NotBe(outerInstance);
    }

@@ -1,6 +1,7 @@
 using Compze.Contracts;
 using Compze.DependencyInjection._internal;
 using Compze.DependencyInjection.Abstractions;
+using Compze.DependencyInjection._private;
 using Compze.DependencyInjection._private.SystemBX.LinqBX;
 using Compze.SystemBX;
 using Compze.Threading.Tasks;
@@ -10,7 +11,6 @@ namespace Compze.DependencyInjection;
 public abstract class DependencyInjectionContainer : IDependencyInjectionContainer
 {
    readonly IReadOnlyList<ComponentRegistration> _registrations;
-   readonly ServiceResolver _resolver;
 
    protected DependencyInjectionContainer(IReadOnlyList<ComponentRegistration> registrations)
       : this(registrations, new ComponentSetExclusivityGuard(registrations)) {}
@@ -21,47 +21,36 @@ public abstract class DependencyInjectionContainer : IDependencyInjectionContain
    DependencyInjectionContainer(IReadOnlyList<ComponentRegistration> registrations, ComponentSetExclusivityGuard componentSetExclusivity)
    {
       _registrations = registrations;
-      _resolver = componentSetExclusivity.CreateResolver(ResolveCore, ResolveSetCore);
+      RootResolver = new RootResolver(componentSetExclusivity.CreateResolver(ResolveCore, ResolveSetCore));
+      ScopeFactory = new ScopeFactory(BeginScopeCore);
    }
 
-   /// <summary>
-   /// Resolves the singular instance of <paramref name="serviceType"/>. Delegates to <see cref="ResolveCore"/> after asserting
-   /// <paramref name="serviceType"/> was not registered as a component set member (<c>ForSet(...)</c>) — those are only
-   /// resolvable through <see cref="ResolveSet"/>.
-   /// </summary>
-   public object Resolve(Type serviceType) => _resolver.Resolve(serviceType);
+   /// <inheritdoc/>
+   public IRootResolver RootResolver { get; }
 
-   /// <summary>
-   /// Resolves every component registered as a member of the <paramref name="serviceType"/> component set (<c>ForSet(...)</c>).
-   /// Delegates to <see cref="ResolveSetCore"/> after asserting <paramref name="serviceType"/> was not registered as a singular
-   /// service — those are only resolvable through <see cref="Resolve"/>.
-   /// </summary>
-   public IEnumerable<object> ResolveSet(Type serviceType) => _resolver.ResolveSet(serviceType);
+   /// <inheritdoc/>
+   public IScopeFactory ScopeFactory { get; }
 
-   /// <summary>The concrete container's own singular resolution — see <see cref="Resolve"/> for the exclusivity guard around it.</summary>
+   /// <summary>The concrete container's own singular resolution, which <see cref="RootResolver"/> calls once it has checked that<br/>
+   /// <paramref name="serviceType"/> is not the service type of a component set.</summary>
    protected abstract object ResolveCore(Type serviceType);
 
-   /// <summary>The concrete container's own component-set resolution — see <see cref="ResolveSet"/> for the exclusivity guard around it.</summary>
+   /// <summary>The concrete container's own component set resolution, which <see cref="RootResolver"/> calls once it has checked<br/>
+   /// that <paramref name="serviceType"/> is not the service type of a singular service.</summary>
    protected abstract IEnumerable<object> ResolveSetCore(Type serviceType);
 
-   //refactor: RootResolver and ScopeFactory are explicit interface implementations, and the container builders' Build() returns
-   //   the concrete container (MicrosoftContainerBuilder.Build() returns MicrosoftContainer), so container.RootResolver doesn't
-   //   compile on what Build() returns: a consumer has to type the builder or the container as its interface. (website-and-docs, 2026-11-24)
-#pragma warning disable CA1033 // Concrete subclasses always implement IRootResolver and IScopeFactory themselves; these explicit-interface impls just downcast and there is nothing for subclasses to override.
-   IRootResolver IDependencyInjectionContainer.RootResolver => (IRootResolver)this;
-   IScopeFactory IDependencyInjectionContainer.ScopeFactory => (IScopeFactory)this;
-#pragma warning restore CA1033
+   /// <summary>Begins a scope of the concrete container, for <see cref="ScopeFactory"/>.</summary>
+   protected abstract IScope BeginScopeCore();
 
    IContainerBuilder IDependencyInjectionContainer.CreateCloneContainerBuilder() => CreateCloneContainerBuilder();
 
    protected virtual ContainerBuilder CreateCloneContainerBuilder()
    {
-      IRootResolver sourceRootResolver = (IRootResolver)this;
       var cloneBuilder = CreateConcreteBuilder();
       cloneBuilder.IsClone = true;
 
       RegistrationsToCopy()
-        .ForEach(action: registration => cloneBuilder.Registrar.Register(registration.CreateCloneRegistration(sourceRootResolver)));
+        .ForEach(action: registration => cloneBuilder.Registrar.Register(registration.CreateCloneRegistration(RootResolver)));
 
       return cloneBuilder;
    }
@@ -74,11 +63,10 @@ public abstract class DependencyInjectionContainer : IDependencyInjectionContain
 
    public virtual ContainerBuilder CreateChildContainerBuilder()
    {
-      IRootResolver parentRootResolver = (IRootResolver)this;
       var childBuilder = CreateConcreteBuilder();
 
       RegistrationsToCopy().Where(it => !it.IsComponentSetMember)
-                    .ForEach(registration => childBuilder.Registrar.Register(registration.CreateChildRegistration(parentRootResolver)));
+                    .ForEach(registration => childBuilder.Registrar.Register(registration.CreateChildRegistration(RootResolver)));
 
       RegistrationsToCopy().Where(it => it.IsComponentSetMember)
                     .GroupBy(it => it.ServiceTypes.Single())
@@ -91,7 +79,7 @@ public abstract class DependencyInjectionContainer : IDependencyInjectionContain
          if(setMembers.All(it => it.Lifestyle != Lifestyle.Singleton))
          {
             // Non-singleton set members follow the same child semantics as their singular counterparts: the registration is copied and the child creates fresh instances.
-            setMembers.ForEach(member => childBuilder.Registrar.Register(member.CreateChildRegistration(parentRootResolver)));
+            setMembers.ForEach(member => childBuilder.Registrar.Register(member.CreateChildRegistration(RootResolver)));
             return;
          }
 
@@ -105,7 +93,7 @@ public abstract class DependencyInjectionContainer : IDependencyInjectionContain
          // Singular resolution is forbidden for a component set's service type, so the parent's whole set is resolved once and
          // handed out one instance per member registration. Which instance lands on which member registration is unobservable —
          // the child's set contains exactly the parent's instances either way.
-         var parentInstances = ResolveSet(setMembers.Key).ToList();
+         var parentInstances = RootResolver.ResolveSet(setMembers.Key).ToList();
          var memberRegistrations = setMembers.ToList();
          Contract.State.Assert(parentInstances.Count == memberRegistrations.Count,
             $"Component set '{setMembers.Key.FullName}' resolved {parentInstances.Count} instances for its {memberRegistrations.Count} member registrations.");

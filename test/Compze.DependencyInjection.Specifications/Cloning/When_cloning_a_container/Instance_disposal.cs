@@ -15,10 +15,10 @@ public class Instance_disposal
                   .CreatedBy(() => new DisposableTracking()));
 
       using var source = sourceBuilder.Build();
-      var instance = source.Resolve<IDisposableTracking>();
+      var instance = source.RootResolver.Resolve<IDisposableTracking>();
 
       var clone = source.CreateCloneContainerBuilder().Build();
-      var cloneInstance = clone.Resolve<IDisposableTracking>();
+      var cloneInstance = clone.RootResolver.Resolve<IDisposableTracking>();
 
       cloneInstance.Must().Be(instance);
 
@@ -28,7 +28,7 @@ public class Instance_disposal
       ((DisposableTracking)instance).IsDisposed.Must().BeFalse();
 
       // Source should still be able to resolve it
-      source.Resolve<IDisposableTracking>().Must().Be(instance);
+      source.RootResolver.Resolve<IDisposableTracking>().Must().Be(instance);
    }
 
    [DependencyInjectionContainerMatrix]
@@ -40,10 +40,10 @@ public class Instance_disposal
                   .CreatedBy(() => new AsyncDisposableTracking()));
 
       using var source = sourceBuilder.Build();
-      var instance = source.Resolve<IAsyncDisposableTracking>();
+      var instance = source.RootResolver.Resolve<IAsyncDisposableTracking>();
 
       var clone = source.CreateCloneContainerBuilder().Build();
-      var cloneInstance = clone.Resolve<IAsyncDisposableTracking>();
+      var cloneInstance = clone.RootResolver.Resolve<IAsyncDisposableTracking>();
 
       cloneInstance.Must().Be(instance);
 

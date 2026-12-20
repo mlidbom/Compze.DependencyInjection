@@ -15,8 +15,8 @@ public class Tracked_transients
       using var parent = parentBuilder.Build();
       using var child = parent.CreateChildContainerBuilder().Build();
 
-      var first = child.Resolve<ITransientService>();
-      var second = child.Resolve<ITransientService>();
+      var first = child.RootResolver.Resolve<ITransientService>();
+      var second = child.RootResolver.Resolve<ITransientService>();
 
       first.Must().NotBe(second);
    }
@@ -29,7 +29,7 @@ public class Tracked_transients
 
       using var parent = parentBuilder.Build();
       var child = parent.CreateChildContainerBuilder().Build();
-      var childInstance = (DisposableService)child.Resolve<IDisposableService>();
+      var childInstance = (DisposableService)child.RootResolver.Resolve<IDisposableService>();
 
       childInstance.IsDisposed.Must().BeFalse();
       child.Dispose();

@@ -16,8 +16,8 @@ public class Multiple_clones
       using var clone1 = source.CreateCloneContainerBuilder().Build();
       using var clone2 = source.CreateCloneContainerBuilder().Build();
 
-      var instance1 = clone1.Resolve<ISingletonService>();
-      var instance2 = clone2.Resolve<ISingletonService>();
+      var instance1 = clone1.RootResolver.Resolve<ISingletonService>();
+      var instance2 = clone2.RootResolver.Resolve<ISingletonService>();
 
       instance1.Must().NotBe(instance2);
    }

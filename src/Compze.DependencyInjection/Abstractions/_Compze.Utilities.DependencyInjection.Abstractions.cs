@@ -48,7 +48,10 @@ public interface IContainerBuilder
 /// </remarks>
 public interface IDependencyInjectionContainer : IDisposable, IAsyncDisposable
 {
+   ///<summary>Resolves components from the root of the container, outside any <see cref="IScope"/>.</summary>
    IRootResolver RootResolver { get; }
+
+   ///<summary>Begins the container's scopes.</summary>
    IScopeFactory ScopeFactory { get; }
    IContainerBuilder CreateCloneContainerBuilder();
 

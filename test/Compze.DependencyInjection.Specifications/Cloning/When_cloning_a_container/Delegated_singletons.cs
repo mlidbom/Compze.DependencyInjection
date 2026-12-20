@@ -17,8 +17,8 @@ public class Delegated_singletons
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
 
-      var sourceInstance = source.Resolve<ISingletonService>();
-      var cloneInstance = clone.Resolve<ISingletonService>();
+      var sourceInstance = source.RootResolver.Resolve<ISingletonService>();
+      var cloneInstance = clone.RootResolver.Resolve<ISingletonService>();
 
       cloneInstance.Must().Be(sourceInstance);
    }
@@ -33,8 +33,8 @@ public class Delegated_singletons
 
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
-      using var scope1 = clone.BeginScope();
-      scope1.Resolve<ISingletonService>().Must().NotBeNull();
+      using var scope1 = clone.ScopeFactory.BeginScope();
+      scope1.Resolver.Resolve<ISingletonService>().Must().NotBeNull();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -50,12 +50,12 @@ public class Delegated_singletons
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
 
-      var sourceDepInstance = source.Resolve<IDelegatedDependency>();
-      using var scope2 = clone.BeginScope();
-      var cloneService = scope2.Resolve<ISingletonService>();
+      var sourceDepInstance = source.RootResolver.Resolve<IDelegatedDependency>();
+      using var scope2 = clone.ScopeFactory.BeginScope();
+      var cloneService = scope2.Resolver.Resolve<ISingletonService>();
       cloneService.Must().NotBeNull();
 
-      var cloneDepInstance = scope2.Resolve<IDelegatedDependency>();
+      var cloneDepInstance = scope2.Resolver.Resolve<IDelegatedDependency>();
       cloneDepInstance.Must().Be(sourceDepInstance);
    }
 
@@ -75,11 +75,11 @@ public class Delegated_singletons
       using var source = sourceBuilder.Build();
       using var clone = source.CreateCloneContainerBuilder().Build();
 
-      clone.Resolve<ISingletonService>();
-      clone.Resolve<ISingletonService>();
+      clone.RootResolver.Resolve<ISingletonService>();
+      clone.RootResolver.Resolve<ISingletonService>();
 
-      using var scope3 = clone.BeginScope();
-      scope3.Resolve<ISingletonService>();
+      using var scope3 = clone.ScopeFactory.BeginScope();
+      scope3.Resolver.Resolve<ISingletonService>();
 
       factoryCallCount.Must().Be(1);
    }

@@ -20,7 +20,7 @@ public class When_using_a_component_set
 
       using var container = builder.Build();
 
-      var plugins = container.ResolveSet<IPlugin>().ToArray();
+      var plugins = container.RootResolver.ResolveSet<IPlugin>().ToArray();
 
       plugins.Must().HaveCount(2);
       plugins.OfType<PluginA>().Any().Must().BeTrue();
@@ -33,7 +33,7 @@ public class When_using_a_component_set
       var builder = DependencyInjectionContainerFactory.CreateContainerBuilder();
       using var container = builder.Build();
 
-      container.ResolveSet<IPlugin>().Must().BeEmpty();
+      container.RootResolver.ResolveSet<IPlugin>().Must().BeEmpty();
    }
 
    [DependencyInjectionContainerMatrix]
@@ -54,7 +54,7 @@ public class When_using_a_component_set
       builder.Registrar.Register(Scoped.ForSet<IPlugin>().CreatedBy(() => new PluginA()));
 
       using var container = builder.Build();
-      using var scope = container.BeginScope();
+      using var scope = container.ScopeFactory.BeginScope();
 
       MustRejectSingularResolutionOfTheComponentSet(scope.Resolver);
    }
@@ -84,7 +84,7 @@ public class When_using_a_component_set
       builder.Registrar.Register(Scoped.For<IPlugin>().CreatedBy(() => new PluginA()));
 
       using var container = builder.Build();
-      using var scope = container.BeginScope();
+      using var scope = container.ScopeFactory.BeginScope();
 
       MustRejectSetResolutionOfTheSingularService(scope.Resolver);
    }
@@ -106,8 +106,8 @@ public class When_using_a_component_set
 
       using var container = builder.Build();
 
-      var resolvedDirectly = container.Resolve<PluginA>();
-      var resolvedFromSet = container.ResolveSet<IPlugin>().Single();
+      var resolvedDirectly = container.RootResolver.Resolve<PluginA>();
+      var resolvedFromSet = container.RootResolver.ResolveSet<IPlugin>().Single();
 
       resolvedFromSet.Must().Be(resolvedDirectly);
    }
@@ -121,8 +121,8 @@ public class When_using_a_component_set
          Scoped.ForSet<IPlugin>().CreatedBy(() => new PluginB()));
 
       using var container = builder.Build();
-      using var scope = container.BeginScope();
+      using var scope = container.ScopeFactory.BeginScope();
 
-      scope.ResolveSet<IPlugin>().ToArray().Must().HaveCount(2);
+      scope.Resolver.ResolveSet<IPlugin>().ToArray().Must().HaveCount(2);
    }
 }

@@ -6,7 +6,7 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Compze.DependencyInjection.Microsoft;
 
-public sealed class MicrosoftContainer : DependencyInjectionContainer, IRootResolver, IScopeFactory, IMicrosoftContainerInternals
+public sealed class MicrosoftContainer : DependencyInjectionContainer, IMicrosoftContainerInternals
 {
    readonly ServiceProvider _serviceProvider;
    bool _isDisposed;
@@ -35,7 +35,7 @@ public sealed class MicrosoftContainer : DependencyInjectionContainer, IRootReso
       return _serviceProvider.GetServices(serviceType).Cast<object>();
    }
 
-   public IScope BeginScope()
+   protected override IScope BeginScopeCore()
    {
       Contract.State.NotDisposed(_isDisposed, this);
 

@@ -41,7 +41,7 @@ public class When_a_consumer_written_feature_extension_attaches_registrations_th
 
       using var container = builder.Build();
 
-      var companion = container.Resolve<CompanionRecordingTheDecoratedRegistration>();
+      var companion = container.RootResolver.Resolve<CompanionRecordingTheDecoratedRegistration>();
       companion.DecoratedServiceTypes.Contains(typeof(IFeatureDecoratedService)).Must().BeTrue();
       companion.DecoratedLifestyle.Must().Be(Lifestyle.Singleton);
    }

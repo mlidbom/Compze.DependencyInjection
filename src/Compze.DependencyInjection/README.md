@@ -83,7 +83,7 @@ same way.
 ### Running work in a scope of its own
 
 ```csharp
-container.ExecuteInIsolatedScope(scope => scope.Resolve<IUserReader>().Find(userId)); // Scope disposed
+container.ScopeFactory.ExecuteInIsolatedScope(scope => scope.Resolve<IUserReader>().Find(userId)); // Scope disposed
 ```
 
 For a scope paired with a transaction, a unit of work, see [Compze.UnitOfWork](https://www.nuget.org/packages/Compze.UnitOfWork).

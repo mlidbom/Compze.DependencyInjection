@@ -15,7 +15,7 @@ public class When_a_synchronous_runs_scope_needs_asynchronous_disposal
    {
       var container = ContainerAwaitingItsFirstCleanup();
       Task? finishing = null;
-      Invoking(() => container.ExecuteInIsolatedScope(it =>
+      Invoking(() => container.ScopeFactory.ExecuteInIsolatedScope(it =>
       {
          it.Resolve<Failing>();
          finishing = container.DisposeAsync().AsTask();
@@ -31,7 +31,7 @@ public class When_a_synchronous_runs_scope_needs_asynchronous_disposal
    {
       var container = ContainerAwaitingItsFirstCleanup();
       Invoking(container.Dispose).Must().Throw<InvalidOperationException>().Which.Message.Must().Contain(nameof(IAsyncDisposable.DisposeAsync));
-      Invoking(() => container.ExecuteInIsolatedScope(it => it.Resolve<Failing>())).Must().Throw<InvalidOperationException>()
+      Invoking(() => container.ScopeFactory.ExecuteInIsolatedScope(it => it.Resolve<Failing>())).Must().Throw<InvalidOperationException>()
          .Which.Message.Must().Contain(nameof(Failing));
 
       _firstDisposal.SetResult();
@@ -52,7 +52,7 @@ public class When_a_synchronous_runs_scope_needs_asynchronous_disposal
       builder.Registrar.Register(Scoped.For<Waiting>().CreatedBy(() => new Waiting(_firstDisposal.Task)),
                                  Scoped.For<Failing>().CreatedBy(() => new Failing(_secondFailure)));
       var container = builder.Build();
-      Invoking(() => container.ExecuteInIsolatedScope(it => it.Resolve<Waiting>())).Must().Throw<InvalidOperationException>()
+      Invoking(() => container.ScopeFactory.ExecuteInIsolatedScope(it => it.Resolve<Waiting>())).Must().Throw<InvalidOperationException>()
          .Which.Message.Must().Contain(nameof(Waiting));
       return container;
    }

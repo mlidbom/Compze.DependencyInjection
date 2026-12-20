@@ -89,27 +89,27 @@ public class When_a_component_is_registered_with_a_CreatedBy_factory_of_each_dep
 
       using var container = builder.Build();
 
-      object[] dependenciesInDeclarationOrder = [container.Resolve<Dependency1>(), container.Resolve<Dependency2>(), container.Resolve<Dependency3>(), container.Resolve<Dependency4>(), container.Resolve<Dependency5>(), container.Resolve<Dependency6>(), container.Resolve<Dependency7>(), container.Resolve<Dependency8>(), container.Resolve<Dependency9>(), container.Resolve<Dependency10>(), container.Resolve<Dependency11>(), container.Resolve<Dependency12>(), container.Resolve<Dependency13>(), container.Resolve<Dependency14>(), container.Resolve<Dependency15>(), container.Resolve<Dependency16>()];
+      object[] dependenciesInDeclarationOrder = [container.RootResolver.Resolve<Dependency1>(), container.RootResolver.Resolve<Dependency2>(), container.RootResolver.Resolve<Dependency3>(), container.RootResolver.Resolve<Dependency4>(), container.RootResolver.Resolve<Dependency5>(), container.RootResolver.Resolve<Dependency6>(), container.RootResolver.Resolve<Dependency7>(), container.RootResolver.Resolve<Dependency8>(), container.RootResolver.Resolve<Dependency9>(), container.RootResolver.Resolve<Dependency10>(), container.RootResolver.Resolve<Dependency11>(), container.RootResolver.Resolve<Dependency12>(), container.RootResolver.Resolve<Dependency13>(), container.RootResolver.Resolve<Dependency14>(), container.RootResolver.Resolve<Dependency15>(), container.RootResolver.Resolve<Dependency16>()];
 
       ComponentRecordingReceivedDependencies[] componentsByDependencyCount =
       [
-         container.Resolve<ComponentWith0Dependencies>(),
-         container.Resolve<ComponentWith1Dependencies>(),
-         container.Resolve<ComponentWith2Dependencies>(),
-         container.Resolve<ComponentWith3Dependencies>(),
-         container.Resolve<ComponentWith4Dependencies>(),
-         container.Resolve<ComponentWith5Dependencies>(),
-         container.Resolve<ComponentWith6Dependencies>(),
-         container.Resolve<ComponentWith7Dependencies>(),
-         container.Resolve<ComponentWith8Dependencies>(),
-         container.Resolve<ComponentWith9Dependencies>(),
-         container.Resolve<ComponentWith10Dependencies>(),
-         container.Resolve<ComponentWith11Dependencies>(),
-         container.Resolve<ComponentWith12Dependencies>(),
-         container.Resolve<ComponentWith13Dependencies>(),
-         container.Resolve<ComponentWith14Dependencies>(),
-         container.Resolve<ComponentWith15Dependencies>(),
-         container.Resolve<ComponentWith16Dependencies>()
+         container.RootResolver.Resolve<ComponentWith0Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith1Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith2Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith3Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith4Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith5Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith6Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith7Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith8Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith9Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith10Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith11Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith12Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith13Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith14Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith15Dependencies>(),
+         container.RootResolver.Resolve<ComponentWith16Dependencies>()
       ];
 
       for(var dependencyCount = 0; dependencyCount <= 16; dependencyCount++)

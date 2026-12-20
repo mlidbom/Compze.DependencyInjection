@@ -14,8 +14,8 @@ public class When_disposing_components_resolved_through_two_service_types
       ICounted component;
       await using(var container = builder.Build())
       {
-         component = container.Resolve<ICounted>();
-         container.Resolve<IAlsoCounted>().Must().Be(component);
+         component = container.RootResolver.Resolve<ICounted>();
+         container.RootResolver.Resolve<IAlsoCounted>().Must().Be(component);
       }
 
       component.Disposals.Must().Be(1);
@@ -30,8 +30,8 @@ public class When_disposing_components_resolved_through_two_service_types
 
       await using(var container = builder.Build())
       {
-         container.Resolve<ICounted>().Must().Be(supplied);
-         container.Resolve<IAlsoCounted>().Must().Be(supplied);
+         container.RootResolver.Resolve<ICounted>().Must().Be(supplied);
+         container.RootResolver.Resolve<IAlsoCounted>().Must().Be(supplied);
       }
 
       supplied.Disposals.Must().Be(0);
@@ -45,10 +45,10 @@ public class When_disposing_components_resolved_through_two_service_types
       using var container = builder.Build();
 
       ICounted component;
-      using(var scope = container.BeginScope())
+      using(var scope = container.ScopeFactory.BeginScope())
       {
-         component = scope.Resolve<ICounted>();
-         scope.Resolve<IAlsoCounted>().Must().Be(component);
+         component = scope.Resolver.Resolve<ICounted>();
+         scope.Resolver.Resolve<IAlsoCounted>().Must().Be(component);
       }
 
       component.Disposals.Must().Be(1);

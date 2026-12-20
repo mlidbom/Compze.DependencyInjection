@@ -14,8 +14,8 @@ public class When_a_component_requires_async_disposal
       builder.Registrar.Register(Singleton.For<AsyncOnly>().CreatedBy(() => new AsyncOnly()),
                                  Scoped.For<Dependent>().CreatedBy((AsyncOnly singleton) => new Dependent(singleton)));
       var container = builder.Build();
-      var scope = container.BeginScope();
-      var singleton = scope.Resolve<Dependent>().Singleton;
+      var scope = container.ScopeFactory.BeginScope();
+      var singleton = scope.Resolver.Resolve<Dependent>().Singleton;
       scope.Dispose();
       Invoking(container.Dispose).Must().Throw<InvalidOperationException>().Which.Message.Must().Contain(nameof(AsyncOnly));
       singleton.Disposals.Must().Be(0);
@@ -40,8 +40,8 @@ public class When_a_component_requires_async_disposal
       var builder = DependencyInjectionContainerFactory.CreateContainerBuilder();
       builder.Registrar.Register(TrackedTransient.For<Dual>().CreatedBy(() => new Dual(log)));
       var container = builder.Build();
-      var first = container.Resolve<Dual>();
-      var last = container.Resolve<Dual>();
+      var first = container.RootResolver.Resolve<Dual>();
+      var last = container.RootResolver.Resolve<Dual>();
       var caller = Environment.CurrentManagedThreadId;
       container.Dispose();
       log.Must().SequenceEqual([last.Id, first.Id]);
@@ -56,7 +56,7 @@ public class When_a_component_requires_async_disposal
       builder.Registrar.Register(Scoped.For<AsyncOnly>().CreatedBy(() => new AsyncOnly()));
       await using var container = builder.Build();
       var failure = new ApplicationException("The work failed.");
-      Invoking(() => container.ExecuteInIsolatedScope(it =>
+      Invoking(() => container.ScopeFactory.ExecuteInIsolatedScope(it =>
       {
          it.Resolve<AsyncOnly>();
          throw failure;
@@ -69,7 +69,7 @@ public class When_a_component_requires_async_disposal
       var builder = DependencyInjectionContainerFactory.CreateContainerBuilder();
       builder.Registrar.Register(Scoped.For<AsyncOnly>().CreatedBy(() => new AsyncOnly()));
       await using var container = builder.Build();
-      Invoking(() => container.ExecuteInIsolatedScope(it => it.Resolve<AsyncOnly>())).Must().Throw<InvalidOperationException>()
+      Invoking(() => container.ScopeFactory.ExecuteInIsolatedScope(it => it.Resolve<AsyncOnly>())).Must().Throw<InvalidOperationException>()
          .Which.Message.Must().Contain(nameof(AsyncOnly)).Contain("asynchronous form of the runner");
    }
 
@@ -79,7 +79,7 @@ public class When_a_component_requires_async_disposal
       var builder = DependencyInjectionContainerFactory.CreateContainerBuilder();
       builder.Registrar.Register(Scoped.For<AsyncOnly>().CreatedBy(() => new AsyncOnly()));
       await using var container = builder.Build();
-      Invoking(() => container.ExecuteInIsolatedScope(it =>
+      Invoking(() => container.ScopeFactory.ExecuteInIsolatedScope(it =>
       {
          it.Resolve<AsyncOnly>();
          it.RequireSynchronousDisposeMethodOfAllResolvedComponents();
@@ -98,7 +98,7 @@ public class When_a_component_requires_async_disposal
       }));
       using var container = builder.Build();
       Exception? refusal = null;
-      container.ExecuteInIsolatedScope(it =>
+      container.ScopeFactory.ExecuteInIsolatedScope(it =>
       {
          it.RequireSynchronousDisposeMethodOfAllResolvedComponents();
          refusal = Invoking(it.Resolve<AsyncOnly>).Must().Throw<Exception>().Which;
@@ -121,7 +121,7 @@ public class When_a_component_requires_async_disposal
       })));
       var container = builder.Build();
       Exception? refusal = null;
-      container.ExecuteInIsolatedScope(it =>
+      container.ScopeFactory.ExecuteInIsolatedScope(it =>
       {
          it.RequireSynchronousDisposeMethodOfAllResolvedComponents();
          refusal = Invoking(it.Resolve<IComponent>).Must().Throw<Exception>().Which;
@@ -157,7 +157,7 @@ public class When_a_component_requires_async_disposal
       var builder = DependencyInjectionContainerFactory.CreateContainerBuilder();
       builder.Registrar.Register(Scoped.For<IComponent>().CreatedBy(() => new OpaqueComponent(() => throw new ApplicationException("Cleanup failed"))));
       var container = builder.Build();
-      Invoking(() => container.ExecuteInIsolatedScope(it => it.Resolve<IComponent>())).Must().Throw<InvalidOperationException>();
+      Invoking(() => container.ScopeFactory.ExecuteInIsolatedScope(it => it.Resolve<IComponent>())).Must().Throw<InvalidOperationException>();
       return container;
    }
 

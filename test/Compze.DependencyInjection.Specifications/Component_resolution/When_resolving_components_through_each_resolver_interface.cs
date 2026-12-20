@@ -11,8 +11,8 @@ class VocabularyPluginA : IVocabularyPlugin;
 class VocabularyPluginB : IVocabularyPlugin;
 
 ///<summary>The resolution vocabulary is spoken by every resolver flavor alike: <see cref="IRootResolver"/>, a scope's
-/// <see cref="IScopeResolver"/>, their base <see cref="IServiceResolver"/>, and the scope itself — each resolves single
-/// components and component sets.</summary>
+/// <see cref="IScopeResolver"/>, and their base <see cref="IServiceResolver"/> — each resolves single components and
+/// component sets.</summary>
 public class When_resolving_components_through_each_resolver_interface
 {
    static IDependencyInjectionContainer CreateContainerWithAServiceAndTwoPlugins()
@@ -45,17 +45,17 @@ public class When_resolving_components_through_each_resolver_interface
    public void a_scopes_resolver_resolves_the_whole_component_set_with_ResolveSet()
    {
       using var container = CreateContainerWithAServiceAndTwoPlugins();
-      using var scope = container.BeginScope();
+      using var scope = container.ScopeFactory.BeginScope();
       scope.Resolver.ResolveSet<IVocabularyPlugin>().Must().HaveCount(2);
    }
 
    [DependencyInjectionContainerMatrix]
-   public void a_scope_resolves_a_component_by_its_runtime_Type()
+   public void a_scopes_resolver_resolves_a_component_by_its_runtime_Type()
    {
       using var container = CreateContainerWithAServiceAndTwoPlugins();
-      using var scope = container.BeginScope();
+      using var scope = container.ScopeFactory.BeginScope();
 #pragma warning disable CA2263 //The Type-taking overload IS the surface under specification: the form for component types only known at runtime.
-      scope.Resolve(typeof(IVocabularyService)).Must().BeAssignableTo<IVocabularyService>();
+      scope.Resolver.Resolve(typeof(IVocabularyService)).Must().BeAssignableTo<IVocabularyService>();
 #pragma warning restore CA2263
    }
 }

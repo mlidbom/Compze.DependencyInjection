@@ -4,6 +4,13 @@ All notable changes to Compze.DependencyInjection.Autofac will be documented in 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **Breaking change: `AutofacContainer` is neither an `IRootResolver` nor an `IScopeFactory` any more, and its
+  `BeginScope` is gone.** Resolve through `container.RootResolver` and begin scopes through `container.ScopeFactory`,
+  which now compile on the `AutofacContainer` that `AutofacContainerBuilder.Build` returns. `container.Resolve<T>()`
+  failed there with CS0121 (ambiguous call). See Compze.DependencyInjection's changelog for the whole change.
+
 ## 0.70.0-alpha
 
 - **Built on Compze.DependencyInjection 0.70.0-alpha, which it requires exactly:** see its changelog for the
