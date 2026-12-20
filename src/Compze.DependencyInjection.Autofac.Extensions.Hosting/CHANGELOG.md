@@ -4,6 +4,11 @@ All notable changes to Compze.DependencyInjection.Autofac.Extensions.Hosting wil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.71.0-alpha
+
+- **No code changes:** built against Compze.DependencyInjection 0.71.0-alpha, in which a container no longer resolves
+  components or begins scopes itself. See its changelog for what consumers change.
+
 ## 0.70.0-alpha
 
 - **No code changes:** released with DI's other packages, which share one version from this release on.
