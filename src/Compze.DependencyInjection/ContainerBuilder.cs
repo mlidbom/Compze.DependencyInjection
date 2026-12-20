@@ -16,7 +16,7 @@ public abstract class ContainerBuilder : IContainerBuilder
 
    internal bool IsClone { get; set; }
 
-   protected ContainerBuilder() => _registrar = new ComponentRegistrar(this);
+   internal ContainerBuilder() => _registrar = new ComponentRegistrar(this);
 
    IComponentRegistrar IContainerBuilder.Registrar => _registrar;
 
@@ -62,10 +62,10 @@ public abstract class ContainerBuilder : IContainerBuilder
       }
    }
 
-   protected ContainerOptions Options { get; private set; } = ContainerOptions.Default;
+   internal ContainerOptions Options { get; private set; } = ContainerOptions.Default;
    internal ComponentSetExclusivityGuard ComponentSetExclusivity => _componentSetExclusivity._assert().NotNull();
 
-   protected abstract DependencyInjectionContainer BuildInternal();
+   internal abstract DependencyInjectionContainer BuildInternal();
 
    internal void Register(params ComponentRegistration[] registrations)
    {
@@ -76,9 +76,9 @@ public abstract class ContainerBuilder : IContainerBuilder
 
    public IComponentRegistrar Registrar => _registrar;
 
-   protected abstract void RegisterInContainer(ComponentRegistration[] registrations);
+   internal abstract void RegisterInContainer(ComponentRegistration[] registrations);
 
-   public IReadOnlyList<ComponentRegistration> RegisteredComponents() => _registeredComponents;
+   internal IReadOnlyList<ComponentRegistration> RegisteredComponents() => _registeredComponents;
 
    internal bool IsRegistered(Type serviceType) => _registeredComponents.ProvideService(serviceType);
 

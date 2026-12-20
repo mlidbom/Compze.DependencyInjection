@@ -11,7 +11,7 @@ public sealed class AutofacContainerBuilder : ContainerBuilder, IAutofacBuilderI
 {
    readonly global::Autofac.ContainerBuilder _containerBuilder = new();
 
-   protected override void RegisterInContainer(ComponentRegistration[] registrations)
+   internal override void RegisterInContainer(ComponentRegistration[] registrations)
    {
       var guard = ComponentSetExclusivity;
       var allowScopedResolutionFromRoot = Options.AllowScopedResolutionFromRoot;
@@ -98,7 +98,7 @@ public sealed class AutofacContainerBuilder : ContainerBuilder, IAutofacBuilderI
    static IEnumerable<object> ResolveAll(IComponentContext componentContext, Type serviceType) =>
       (IEnumerable<object>)componentContext.Resolve(typeof(IEnumerable<>).MakeGenericType(serviceType));
 
-   protected override DependencyInjectionContainer BuildInternal()
+   internal override DependencyInjectionContainer BuildInternal()
    {
       // Auto-register intrinsic container types via closures that will be filled after build
       AutofacContainer builtContainer = null!;

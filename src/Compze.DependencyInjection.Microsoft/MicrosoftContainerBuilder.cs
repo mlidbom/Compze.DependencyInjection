@@ -11,7 +11,7 @@ public sealed class MicrosoftContainerBuilder : ContainerBuilder, IMicrosoftBuil
 {
    readonly IServiceCollection _services = new ServiceCollection();
 
-   protected override void RegisterInContainer(ComponentRegistration[] registrations)
+   internal override void RegisterInContainer(ComponentRegistration[] registrations)
    {
       var guard = ComponentSetExclusivity;
       _services.AddScoped(_ => new DisposalRequirements());
@@ -57,7 +57,7 @@ public sealed class MicrosoftContainerBuilder : ContainerBuilder, IMicrosoftBuil
          guard.CreateResolver(serviceProvider.GetRequiredService, serviceType => serviceProvider.GetServices(serviceType).Cast<object>());
    }
 
-   protected override DependencyInjectionContainer BuildInternal() =>
+   internal override DependencyInjectionContainer BuildInternal() =>
       new MicrosoftContainer(this, container =>
       {
          //Registered as instances, which the service provider never disposes: disposing the container disposes the service

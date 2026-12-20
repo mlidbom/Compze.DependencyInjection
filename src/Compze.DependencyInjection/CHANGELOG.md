@@ -8,6 +8,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 - **Breaking change: `ContainerBuilder.Build` returns `IDependencyInjectionContainer`, and is no longer virtual.** The
   container adapters no longer narrow it to their own container types.
+- **Breaking change: `DependencyInjectionContainer` is internal, and `ContainerBuilder` is no longer an extension point.**
+  Neither could be used to write a container adapter outside these packages, whose internals such an adapter needs.
+  `ContainerBuilder`'s constructor, `ContainerBuilder.RegisterInContainer`, `ContainerBuilder.BuildInternal`,
+  `ContainerBuilder.Options` and `ContainerBuilder.RegisteredComponents()` are internal. A builder offers consumers
+  `ContainerBuilder.Registrar` and `ContainerBuilder.Build`, as `IContainerBuilder` does.
 
 ## 0.71.0-alpha
 

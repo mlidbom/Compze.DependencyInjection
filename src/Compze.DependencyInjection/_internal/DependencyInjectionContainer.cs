@@ -1,27 +1,22 @@
 using Compze.Contracts;
-using Compze.DependencyInjection._internal;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection._private;
 using Compze.DependencyInjection._private.SystemBX.LinqBX;
 using Compze.SystemBX;
 using Compze.Threading.Tasks;
 
-namespace Compze.DependencyInjection;
+namespace Compze.DependencyInjection._internal;
 
-public abstract class DependencyInjectionContainer : IDependencyInjectionContainer
+///<summary>What every container adapter's <see cref="IDependencyInjectionContainer"/> has in common: its resolver and scope factory,<br/>
+/// its clones and children, and its disposal. An adapter supplies its container's own resolution, scopes and disposal.</summary>
+abstract class DependencyInjectionContainer : IDependencyInjectionContainer
 {
    readonly IReadOnlyList<ComponentRegistration> _registrations;
 
-   protected DependencyInjectionContainer(IReadOnlyList<ComponentRegistration> registrations)
-      : this(registrations, new ComponentSetExclusivityGuard(registrations)) {}
-
    internal DependencyInjectionContainer(ContainerBuilder builder)
-      : this(builder.RegisteredComponents(), builder.ComponentSetExclusivity) {}
-
-   DependencyInjectionContainer(IReadOnlyList<ComponentRegistration> registrations, ComponentSetExclusivityGuard componentSetExclusivity)
    {
-      _registrations = registrations;
-      RootResolver = new RootResolver(componentSetExclusivity.CreateResolver(ResolveCore, ResolveSetCore));
+      _registrations = builder.RegisteredComponents();
+      RootResolver = new RootResolver(builder.ComponentSetExclusivity.CreateResolver(ResolveCore, ResolveSetCore));
       ScopeFactory = new ScopeFactory(BeginScopeCore);
    }
 
