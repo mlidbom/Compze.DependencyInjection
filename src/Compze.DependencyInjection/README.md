@@ -91,12 +91,12 @@ For a scope paired with a transaction, a unit of work, see [Compze.UnitOfWork](h
 ### Disposing containers and scopes
 
 Use `await using` for containers and scopes that may own components implementing only `System.IAsyncDisposable`.
-For work in a scope of its own that might resolve such a component, use `IScopeFactoryCE.ExecuteInIsolatedScopeAsync`.
+For work in a scope of its own that might resolve such a component, use `IScopeFactoryMI.ExecuteInIsolatedScopeAsync`.
 It awaits disposal after the work ends, even if it fails.
 
 The synchronous `ExecuteInIsolatedScope` checks its scope when the work returns. If the scope needs asynchronous
 disposal, the runner throws. Work that must be refused earlier, such as before it commits a transaction, requires that
-of its scope itself with `IScopeResolverCE.RequireSynchronousDisposeMethodOfAllResolvedComponents`: from then on, a
+of its scope itself with `IScopeResolverMI.RequireSynchronousDisposeMethodOfAllResolvedComponents`: from then on, a
 request for an async-only component fails at resolution. A factory result rejected then is disposed at once. However the
 scope is ended, its disposal finishes disposing rejected components before its others and reports their failures; its
 `Dispose` throws while one is still disposing. A runner whose scope needs asynchronous disposal leaves that disposal to

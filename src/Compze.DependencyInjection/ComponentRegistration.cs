@@ -11,7 +11,7 @@ public abstract class ComponentRegistration
    public Lifestyle Lifestyle { get; }
 
    /// <summary>
-   /// Whether this registration joins a <see cref="IServiceResolverCE.ResolveSet{TComponent}(Abstractions.IServiceResolver)"/>-only
+   /// Whether this registration joins a <see cref="IServiceResolverMI.ResolveSet{TComponent}(Abstractions.IServiceResolver)"/>-only
    /// component set (created via <c>ForSet(...)</c>) rather than being singularly resolvable via <c>Resolve&lt;T&gt;()</c>.
    /// </summary>
    /// <remarks>

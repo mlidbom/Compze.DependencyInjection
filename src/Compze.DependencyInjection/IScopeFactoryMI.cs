@@ -6,7 +6,7 @@ using JetBrains.Annotations;
 namespace Compze.DependencyInjection;
 
 // ReSharper disable once InconsistentNaming extension classes are named {TypeName}CE after the type they extend; here that type is the interface IScopeFactory
-public static class IScopeFactoryCE
+public static class IScopeFactoryMI
 {
    extension(IScopeFactory @this)
    {
@@ -35,7 +35,7 @@ public static class IScopeFactoryCE
       /// <para>Use <see cref="ExecuteInIsolatedScopeAsync{TResult}"/> if the scope can own an async-only component. Otherwise<br/>
       /// the runner throws after the work returns. A failure of the work takes precedence. Work that must be refused earlier,<br/>
       /// such as before it commits a transaction of its own, requires that of its scope itself, with<br/>
-      /// <see cref="IScopeResolverCE.RequireSynchronousDisposeMethodOfAllResolvedComponents"/>.</para>
+      /// <see cref="IScopeResolverMI.RequireSynchronousDisposeMethodOfAllResolvedComponents"/>.</para>
       /// <para>When the scope needs asynchronous cleanup, <see cref="IDependencyInjectionContainer"/> normally reports<br/>
       /// any cleanup failure during disposal. If the container has already stopped accepting cleanup, the failure is<br/>
       /// rethrown on the thread pool under the host's unhandled exception policy, which normally ends the process.</para>

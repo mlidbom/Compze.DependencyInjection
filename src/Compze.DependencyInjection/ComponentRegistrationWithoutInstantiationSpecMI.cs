@@ -4,7 +4,7 @@ namespace Compze.DependencyInjection;
 /// The fluent modifiers available on every <see cref="ComponentRegistrationWithoutInstantiationSpec"/> regardless of lifestyle.
 /// Generic extensions returning the concrete spec type, so the chain keeps its full fluent surface after a modifier call.
 /// </summary>
-public static class ComponentRegistrationWithoutInstantiationSpecCE
+public static class ComponentRegistrationWithoutInstantiationSpecMI
 {
    extension<TSpec>(TSpec @this) where TSpec : ComponentRegistrationWithoutInstantiationSpec
    {

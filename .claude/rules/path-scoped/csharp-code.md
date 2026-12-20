@@ -32,8 +32,10 @@ and design rules no inspection covers.
 - Cross-cutting helpers, and logic that operates on a type it doesn't own, become extension methods —
   usually on that type or its interface — for discoverability.
 - **A bux's classes carry BX:** the extensions of another library's type, such as `TypeBX` and `EnumerableBX`. Our own
-  interface implemented over another library's type is no bux, and has no mark. Extension classes of our own types keep the
-  `{TypeName}CE` suffix until Magnus decides their mark: `IScopeFactoryCE`, `IServiceResolverCE`.
+  interface implemented over another library's type is no bux, and has no mark.
+- **An extension class of our own type, whose members are part of that type's main API, is a mixin, marked MI:**
+  `IScopeFactoryMI`, `IServiceResolverMI` (Magnus, 2026-12-20: "If it is not some random extension, but part of the main
+  API of the type, I think MI is good").
 - **Use extension blocks, not the old `this T @this` syntax**, and always name the receiver `@this` —
   making it instantly recognizable:
   ```csharp

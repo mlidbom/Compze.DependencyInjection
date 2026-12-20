@@ -10,7 +10,7 @@ namespace Compze.DependencyInjection;
 /// </summary>
 /// <remarks>
 /// This non-generic base exists so fluent modifiers that need no <c>TService</c> — such as
-/// <see cref="ComponentRegistrationWithoutInstantiationSpecCE"/>'s <c>WithAssociatedRegistrations()</c> and
+/// <see cref="ComponentRegistrationWithoutInstantiationSpecMI"/>'s <c>WithAssociatedRegistrations()</c> and
 /// <see cref="ServiceResolverExtensions"/>'s <c>WithServiceResolver()</c> — can be generic extensions constrained on it,
 /// returning the concrete spec type so the chain keeps its full fluent surface.
 /// </remarks>

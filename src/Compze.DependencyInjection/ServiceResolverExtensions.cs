@@ -10,7 +10,7 @@ namespace Compze.DependencyInjection;
 /// </summary>
 /// <remarks>
 /// Built entirely on the general associated-registrations extension point
-/// (<see cref="ComponentRegistrationWithoutInstantiationSpecCE"/>'s deferred <c>WithAssociatedRegistrations()</c> modifier); the
+/// (<see cref="ComponentRegistrationWithoutInstantiationSpecMI"/>'s deferred <c>WithAssociatedRegistrations()</c> modifier); the
 /// core registration types have no knowledge of service resolvers. It lives here as an ordinary extension precisely so it is not a
 /// special case baked into the core.
 /// </remarks>

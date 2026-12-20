@@ -4,7 +4,7 @@ using Compze.DependencyInjection.Abstractions;
 namespace Compze.DependencyInjection;
 
 // ReSharper disable once InconsistentNaming extension classes are named {TypeName}CE after the type they extend; here that type is the interface IScopeResolver
-public static class IScopeResolverCE
+public static class IScopeResolverMI
 {
    extension(IScopeResolver @this)
    {
@@ -13,7 +13,7 @@ public static class IScopeResolverCE
       /// already owns a component that implements only <see cref="IAsyncDisposable"/>, and from then on refuses to create such a<br/>
       /// component in it.</summary>
       ///<remarks>For a runner that must refuse before its work's end, such as before it commits a transaction: call it within<br/>
-      /// the work that <see cref="IScopeFactoryCE"/>'s <c>ExecuteInIsolatedScope</c> runs, which ends the scope correctly after a refusal.<br/>
+      /// the work that <see cref="IScopeFactoryMI"/>'s <c>ExecuteInIsolatedScope</c> runs, which ends the scope correctly after a refusal.<br/>
       /// <c>ExecuteInIsolatedScope</c> requires it itself too, when the work returns.</remarks>
       public void RequireSynchronousDisposeMethodOfAllResolvedComponents() =>
          @this.Resolve<DisposalRequirements>().RequireSynchronousDisposeMethodOfAllResolvedComponents();

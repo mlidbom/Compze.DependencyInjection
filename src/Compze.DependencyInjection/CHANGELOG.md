@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## Unreleased
 
+- **Breaking change: four extension classes are renamed from `CE` to `MI`, for mixin:** `IScopeFactoryCE` to
+  `IScopeFactoryMI`, `IScopeResolverCE` to `IScopeResolverMI`, `IServiceResolverCE` to `IServiceResolverMI`, and
+  `ComponentRegistrationWithoutInstantiationSpecCE` to `ComponentRegistrationWithoutInstantiationSpecMI`. Their members
+  keep their snames. Calls in extension syntax compile unchanged; code that names a class, as a static call or in
+  `using static`, takes the new sname. Code compiled against an earlier release that calls their members must be rebuilt.
 - **Requires Compze.Threading 0.32.0 (was 0.30.0), and runs only with it:** Threading 0.32.0 renamed the awaitables
   that `caf()` returns, so earlier releases of this package throw `TypeLoadException` under it, and this one throws
   under an earlier Threading. Raise Compze.Threading to 0.32.0 together with this package; its changelog lists the

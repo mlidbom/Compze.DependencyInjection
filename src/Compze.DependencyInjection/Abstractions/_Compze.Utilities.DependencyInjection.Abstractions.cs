@@ -146,7 +146,7 @@ public interface IScopeResolver : IServiceResolver;
 /// <see cref="IDependencyInjectionContainer"/>. If any needs asynchronous disposal, <see cref="IDisposable.Dispose"/> throws<br/>
 /// <see cref="InvalidOperationException"/> before disposing anything. Use <see cref="IAsyncDisposable.DisposeAsync"/> then.<br/>
 /// So does a component that the scope rejected, after<br/>
-/// <see cref="Compze.DependencyInjection.IScopeResolverCE.RequireSynchronousDisposeMethodOfAllResolvedComponents"/>, while it is still<br/>
+/// <see cref="IScopeResolverMI.RequireSynchronousDisposeMethodOfAllResolvedComponents"/>, while it is still<br/>
 /// disposing. The scope finishes disposing such components before its others, and reports their failures.</summary>
 public interface IScope : IDisposable, IAsyncDisposable
 {
