@@ -1,13 +1,16 @@
 using Compze.DependencyInjection.Abstractions;
+using Compze.DependencyInjection.Autofac._internal;
 using Compze.DependencyInjection.Extensions.Hosting;
 using Compze.Underscore;
 using Microsoft.Extensions.Hosting;
 
 namespace Compze.DependencyInjection.Autofac.Extensions.Hosting;
 
-public class AutofacChildContainerHostIntegration(AutofacContainer parentContainer) : IChildContainerHostIntegration
+public class AutofacChildContainerHostIntegration : IChildContainerHostIntegration
 {
-   readonly AutofacContainer _parentContainer = parentContainer;
+   readonly AutofacContainer _parentContainer;
+
+   AutofacChildContainerHostIntegration(AutofacContainer parentContainer) => _parentContainer = parentContainer;
 
    public static void RegisterWith(IComponentRegistrar registrar) =>
       registrar.Register(

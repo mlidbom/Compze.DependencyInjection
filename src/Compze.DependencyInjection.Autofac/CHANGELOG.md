@@ -4,6 +4,12 @@ All notable changes to Compze.DependencyInjection.Autofac will be documented in 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **Breaking change: `AutofacContainer` is internal.** `AutofacContainerBuilder.Build` returns
+  `IDependencyInjectionContainer`, which has every member a consumer used. Code that wrote `var` compiles unchanged; code
+  that named `AutofacContainer` names `IDependencyInjectionContainer` instead.
+
 ## 0.71.0-alpha
 
 - **Breaking change: `AutofacContainer` is neither an `IRootResolver` nor an `IScopeFactory` any more, and its

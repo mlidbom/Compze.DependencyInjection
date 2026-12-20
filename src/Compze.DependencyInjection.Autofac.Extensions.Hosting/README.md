@@ -1,6 +1,6 @@
 # Compze.DependencyInjection.Autofac.Extensions.Hosting
 
-Autofac hosting integration for the Compze framework. Bridges a Compze `AutofacDependencyInjectionContainer` into `IHostBuilder` via a custom `IServiceProviderFactory<ContainerBuilder>`.
+Autofac hosting integration for the Compze framework. Bridges the container an `AutofacContainerBuilder` builds into `IHostBuilder` via `CompzeAutofacServiceProviderFactory`, an `IServiceProviderFactory<ContainerBuilder>`.
 
 ## Related packages
 

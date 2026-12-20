@@ -1,13 +1,16 @@
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection.Extensions.Hosting;
+using Compze.DependencyInjection.Microsoft._internal;
 using Compze.Underscore;
 using Microsoft.Extensions.Hosting;
 
 namespace Compze.DependencyInjection.Microsoft.Extensions.Hosting;
 
-public class MicrosoftChildContainerHostIntegration(MicrosoftContainer parentContainer) : IChildContainerHostIntegration
+public class MicrosoftChildContainerHostIntegration : IChildContainerHostIntegration
 {
-   readonly MicrosoftContainer _parentContainer = parentContainer;
+   readonly MicrosoftContainer _parentContainer;
+
+   MicrosoftChildContainerHostIntegration(MicrosoftContainer parentContainer) => _parentContainer = parentContainer;
 
    public static void RegisterWith(IComponentRegistrar registrar) =>
       registrar.Register(

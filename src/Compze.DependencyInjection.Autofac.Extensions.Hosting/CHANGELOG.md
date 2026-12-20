@@ -4,6 +4,12 @@ All notable changes to Compze.DependencyInjection.Autofac.Extensions.Hosting wil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **Breaking change: `AutofacChildContainerHostIntegration` has no public constructor.** Register it with
+  `AutofacChildContainerHostIntegration.RegisterWith`, as before.
+- **Requires exactly the Compze.DependencyInjection.Autofac it was built against,** whose internals it now uses.
+
 ## 0.71.0-alpha
 
 - **No code changes:** built against Compze.DependencyInjection 0.71.0-alpha, in which a container no longer resolves

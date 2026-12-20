@@ -4,9 +4,9 @@ using Compze.DependencyInjection.Abstractions;
 using Compze.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Compze.DependencyInjection.Microsoft;
+namespace Compze.DependencyInjection.Microsoft._internal;
 
-public sealed class MicrosoftContainer : DependencyInjectionContainer, IMicrosoftContainerInternals
+sealed class MicrosoftContainer : DependencyInjectionContainer, IMicrosoftContainerInternals
 {
    readonly ServiceProvider _serviceProvider;
    bool _isDisposed;

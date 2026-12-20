@@ -3,9 +3,9 @@ using Compze.DependencyInjection._internal;
 using Compze.DependencyInjection.Abstractions;
 using Compze.Threading.Tasks;
 
-namespace Compze.DependencyInjection.Autofac;
+namespace Compze.DependencyInjection.Autofac._internal;
 
-public sealed class AutofacContainer : DependencyInjectionContainer, IAutofacContainerInternals
+sealed class AutofacContainer : DependencyInjectionContainer, IAutofacContainerInternals
 {
    readonly IContainer _container;
 

@@ -20,9 +20,7 @@ public abstract class ContainerBuilder : IContainerBuilder
 
    IComponentRegistrar IContainerBuilder.Registrar => _registrar;
 
-   IDependencyInjectionContainer IContainerBuilder.Build(ContainerOptions? options) => Build(options);
-
-   public virtual DependencyInjectionContainer Build(ContainerOptions? options = null)
+   public IDependencyInjectionContainer Build(ContainerOptions? options = null)
    {
       Contract.State.Assert(!_built, () => "Build() has already been called on this builder. A Container can only be built once.");
       _built = true;

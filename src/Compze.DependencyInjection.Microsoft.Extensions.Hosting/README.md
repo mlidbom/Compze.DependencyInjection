@@ -1,6 +1,6 @@
 # Compze.DependencyInjection.Microsoft.Extensions.Hosting
 
-Microsoft DI hosting integration for the Compze framework. Bridges a Compze `MicrosoftDependencyInjectionContainer` into `IHostBuilder` via a custom `IServiceProviderFactory<IServiceCollection>`.
+Microsoft DI hosting integration for the Compze framework. Bridges the container a `MicrosoftContainerBuilder` builds into `IHostBuilder` via `MicrosoftServiceProviderFactory`, an `IServiceProviderFactory<IServiceCollection>`.
 
 ## Related packages
 

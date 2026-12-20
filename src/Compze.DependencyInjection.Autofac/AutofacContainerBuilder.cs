@@ -2,6 +2,7 @@ using Autofac;
 using Autofac.Builder;
 using Compze.DependencyInjection._internal;
 using Compze.DependencyInjection.Abstractions;
+using Compze.DependencyInjection.Autofac._internal;
 using Compze.DependencyInjection.Autofac._private;
 
 namespace Compze.DependencyInjection.Autofac;
@@ -9,8 +10,6 @@ namespace Compze.DependencyInjection.Autofac;
 public sealed class AutofacContainerBuilder : ContainerBuilder, IAutofacBuilderInternals
 {
    readonly global::Autofac.ContainerBuilder _containerBuilder = new();
-
-   public override AutofacContainer Build(ContainerOptions? options = null) => (AutofacContainer)base.Build(options);
 
    protected override void RegisterInContainer(ComponentRegistration[] registrations)
    {

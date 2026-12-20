@@ -19,8 +19,8 @@ and `<package>/v<version>` tag.
   and over Autofac. Each uses Compze.DependencyInjection's internals and requires the exact version it was built against.
 - **Compze.DependencyInjection.Extensions.Hosting:** what the generic host's integration of a container builds on.
 - **Compze.DependencyInjection.Microsoft.Extensions.Hosting** and **.Autofac.Extensions.Hosting:** each container's
-  integration with the generic host. Each uses Compze.DependencyInjection.Extensions.Hosting's internals and requires
-  the exact version it was built against.
+  integration with the generic host. Each uses the internals of Compze.DependencyInjection.Extensions.Hosting and of its
+  container's adapter, and requires the exact versions it was built against.
 
 ## Layout
 

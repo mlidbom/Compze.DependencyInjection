@@ -1,5 +1,6 @@
 using Compze.DependencyInjection._internal;
 using Compze.DependencyInjection.Abstractions;
+using Compze.DependencyInjection.Microsoft._internal;
 using Compze.DependencyInjection.Microsoft._private.SystemBX.LinqBX;
 using Microsoft.Extensions.DependencyInjection;
 using Compze.DependencyInjection.Microsoft._private;
@@ -9,8 +10,6 @@ namespace Compze.DependencyInjection.Microsoft;
 public sealed class MicrosoftContainerBuilder : ContainerBuilder, IMicrosoftBuilderInternals
 {
    readonly IServiceCollection _services = new ServiceCollection();
-
-   public override MicrosoftContainer Build(ContainerOptions? options = null) => (MicrosoftContainer)base.Build(options);
 
    protected override void RegisterInContainer(ComponentRegistration[] registrations)
    {

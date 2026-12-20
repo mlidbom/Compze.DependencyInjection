@@ -6,7 +6,7 @@
 
 This package provides an Autofac adapter for Compze's dependency injection abstractions:
 
-- **Container adapter** — `AutofacDependencyInjectionContainer` implementing Compze's DI contracts
+- **Container adapter** — `AutofacContainerBuilder`, which builds an `IDependencyInjectionContainer` on Autofac
 - **Lifestyle mapping** — Automatic translation between Compze and Autofac service lifetimes
 - **Pluggable DI** — Use Autofac as the backing implementation for Compze applications
 
@@ -20,9 +20,9 @@ dotnet add package Compze.DependencyInjection.Autofac
 
 | Package | Description |
 |---------|-------------|
-| [Compze.Utilities](https://www.nuget.org/packages/Compze.Utilities) | Core utilities and DI abstractions |
+| [Compze.DependencyInjection](https://www.nuget.org/packages/Compze.DependencyInjection) | The container-agnostic DI abstractions |
+| [Compze.DependencyInjection.Autofac.Extensions.Hosting](https://www.nuget.org/packages/Compze.DependencyInjection.Autofac.Extensions.Hosting) | Generic host integration |
 | [Compze.DependencyInjection.Microsoft](https://www.nuget.org/packages/Compze.DependencyInjection.Microsoft) | Microsoft DI integration |
-| [Compze.DependencyInjection.SimpleInjector](https://www.nuget.org/packages/Compze.DependencyInjection.SimpleInjector) | SimpleInjector DI integration |
 
 ## License
 

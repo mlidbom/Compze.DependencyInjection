@@ -4,6 +4,12 @@ All notable changes to Compze.DependencyInjection.Microsoft will be documented i
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **Breaking change: `MicrosoftContainer` is internal.** `MicrosoftContainerBuilder.Build` returns
+  `IDependencyInjectionContainer`, which has every member a consumer used. Code that wrote `var` compiles unchanged; code
+  that named `MicrosoftContainer` names `IDependencyInjectionContainer` instead.
+
 ## 0.71.0-alpha
 
 - **Breaking change: `MicrosoftContainer` is neither an `IRootResolver` nor an `IScopeFactory` any more, and its

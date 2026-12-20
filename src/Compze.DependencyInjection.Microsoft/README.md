@@ -6,7 +6,7 @@
 
 This package provides a Microsoft DI adapter for Compze's dependency injection abstractions:
 
-- **Container adapter** — `MicrosoftDependencyInjectionContainer` implementing Compze's DI contracts
+- **Container adapter** — `MicrosoftContainerBuilder`, which builds an `IDependencyInjectionContainer` on Microsoft DI
 - **Lifestyle mapping** — Automatic translation between Compze and Microsoft DI service lifetimes
 - **Pluggable DI** — Use Microsoft's DI container as the backing implementation for Compze applications
 
@@ -20,8 +20,9 @@ dotnet add package Compze.DependencyInjection.Microsoft
 
 | Package | Description |
 |---------|-------------|
-| [Compze.Utilities](https://www.nuget.org/packages/Compze.Utilities) | Core utilities and DI abstractions |
-| [Compze.DependencyInjection.SimpleInjector](https://www.nuget.org/packages/Compze.DependencyInjection.SimpleInjector) | SimpleInjector integration |
+| [Compze.DependencyInjection](https://www.nuget.org/packages/Compze.DependencyInjection) | The container-agnostic DI abstractions |
+| [Compze.DependencyInjection.Microsoft.Extensions.Hosting](https://www.nuget.org/packages/Compze.DependencyInjection.Microsoft.Extensions.Hosting) | Generic host integration |
+| [Compze.DependencyInjection.Autofac](https://www.nuget.org/packages/Compze.DependencyInjection.Autofac) | Autofac integration |
 
 ## License
 
