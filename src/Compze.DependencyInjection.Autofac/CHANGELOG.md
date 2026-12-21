@@ -4,6 +4,11 @@ All notable changes to Compze.DependencyInjection.Autofac will be documented in 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **Requires Compze.Threading 0.32.1 (was 0.32.0),** which fixes a condition wait that could time out without checking
+  its condition a last time.
+
 ## 0.73.0-alpha
 
 - **Requires Compze.Threading 0.32.0 (was 0.30.0), and runs only with it:** Threading 0.32.0 renamed the awaitables

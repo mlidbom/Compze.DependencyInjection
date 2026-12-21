@@ -17,7 +17,7 @@
       <PackageReference Include="Compze.Unit" Version="0.8.0" />
    </ItemGroup>
    <ItemGroup>
-      <PackageReference Include="Compze.Threading" Version="0.32.0" />
+      <PackageReference Include="Compze.Threading" Version="0.32.1" />
       <PackageReference Include="Compze.SystemBX" Version="0.6.0-beta" />
    </ItemGroup>
 </Project>
