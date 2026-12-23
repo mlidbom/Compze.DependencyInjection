@@ -49,6 +49,9 @@ Agreed with each owner on 2026-12-19, when DI became its own fproj.
   - run-time behaviour changes, such as disposal order, the disposal thread or singleton lifetimes, listed apart
     from API changes;
   - for each trimmed dependency, the compile errors it causes, such as CS0234 and CS0246.
+- compze-head's notice of a Compze release names each DI package they pin and its version (2026-12-23, Compze
+  0.103.0-alpha on DI 0.74.0-alpha). So write to them yourself only when the DI release breaks something or changes
+  run-time behaviour.
 
 **The version set Cloyt takes:** from the swap on, each of compze-head's Compze release notices names the DI version
 that release was built against. loynks-head carries that version, unchanged, into each Compze and Loynks set it
