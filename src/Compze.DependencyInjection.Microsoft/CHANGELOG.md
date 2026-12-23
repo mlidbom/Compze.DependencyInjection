@@ -4,8 +4,10 @@ All notable changes to Compze.DependencyInjection.Microsoft will be documented i
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 0.74.0-alpha
 
+- **New: the container implements `IDependencyInjectionContainer.FindMissingServices`,** which Compze.DependencyInjection
+  0.74.0-alpha adds: see its changelog.
 - **Requires Compze.Threading 0.32.1 (was 0.32.0),** which fixes a condition wait that could time out without checking
   its condition a last time.
 

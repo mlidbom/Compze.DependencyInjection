@@ -4,6 +4,10 @@ All notable changes to Compze.DependencyInjection.Microsoft.Extensions.Hosting w
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.74.0-alpha
+
+- No code changes.
+
 ## 0.73.0-alpha
 
 - No code changes. Built on Compze.DependencyInjection.Microsoft 0.73.0-alpha, which requires Compze.Threading 0.32.0,

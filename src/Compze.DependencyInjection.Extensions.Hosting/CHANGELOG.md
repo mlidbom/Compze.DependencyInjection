@@ -4,6 +4,10 @@ All notable changes to Compze.DependencyInjection.Extensions.Hosting will be doc
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.74.0-alpha
+
+- No code changes.
+
 ## 0.73.0-alpha
 
 - No code changes. Built on Compze.DependencyInjection 0.73.0-alpha, which renames four extension classes and

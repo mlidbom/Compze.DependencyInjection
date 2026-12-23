@@ -4,7 +4,7 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 0.74.0-alpha
 
 - **New: `IDependencyInjectionContainer.FindMissingServices(serviceType)`** finds the services that keep a service from being
   resolved because they are not registered: itself, what its component depends on, what those components depend on, and
