@@ -21,6 +21,12 @@ sealed class MicrosoftContainer : DependencyInjectionContainer
 
    public override MicrosoftContainerBuilder CreateChildContainerBuilder() => (MicrosoftContainerBuilder)base.CreateChildContainerBuilder();
 
+   protected override bool IsRegisteredCore(Type serviceType)
+   {
+      Contract.State.NotDisposed(_isDisposed, this);
+      return _serviceProvider.GetRequiredService<IServiceProviderIsService>().IsService(serviceType);
+   }
+
    protected override object ResolveCore(Type serviceType)
    {
       Contract.State.NotDisposed(_isDisposed, this);

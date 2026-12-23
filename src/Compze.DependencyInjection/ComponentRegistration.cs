@@ -23,6 +23,10 @@ public abstract class ComponentRegistration
 
    internal IReadOnlyList<Type> DependencyTypes { get; }
 
+   ///<summary>The service types that the container resolves to create this component: its <see cref="DependencyTypes"/>, or none for an<br/>
+   /// instance, which exists already, such as a singleton that a child container takes from its parent.</summary>
+   internal IReadOnlyList<Type> TypesResolvedOnCreation => InstantiationSpec.SingletonInstance == null ? DependencyTypes : [];
+
    internal bool AllowSingletonDependent { get; }
    internal bool AllowScopedDependent { get; }
 

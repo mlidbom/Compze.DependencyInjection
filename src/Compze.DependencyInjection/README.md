@@ -80,6 +80,20 @@ same way.
 - **Duplicate detection** — Catches double-registered service types
 - **Container cloning** — Create isolated container copies for testing
 
+### Finding missing registrations at startup
+
+`Build()` accepts a component whose dependencies are not registered: only resolving it fails. For the services your
+application can't run without, find out at startup instead:
+
+```csharp
+var missing = container.FindMissingServices(typeof(IOrderService));
+if(missing.Count > 0) throw new Exception(string.Join(Environment.NewLine, missing));
+// MyApp.IDbConnectionFactory is not registered. Needed through: MyApp.IOrderService -> MyApp.IUserRepository -> MyApp.IDbConnectionFactory
+```
+
+It follows the dependencies that components take through `CreatedBy(...)`, and creates no component. What an
+`IServiceResolver<TService>` or an `IComponentSet<TService>` resolves when it is used is not followed.
+
 ### Running work in a scope of its own
 
 ```csharp

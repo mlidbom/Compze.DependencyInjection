@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## Unreleased
 
+- **New: `IDependencyInjectionContainer.FindMissingServices(serviceType)`** finds the services that keep a service from being
+  resolved because they are not registered: itself, what its component depends on, what those components depend on, and
+  so on. Each is a `MissingService`, with the path of dependencies to it. It creates no component. Use it to find out at
+  startup, for the services an application can't run without. `IContainerBuilder.Build` accepts what it accepted before.
+  Code that implements `IDependencyInjectionContainer` itself has to implement the new member.
 - **Requires Compze.Threading 0.32.1 (was 0.32.0),** which fixes a condition wait that could time out without checking
   its condition a last time.
 

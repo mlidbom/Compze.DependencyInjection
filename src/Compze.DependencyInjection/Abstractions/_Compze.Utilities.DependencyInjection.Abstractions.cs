@@ -61,6 +61,29 @@ public interface IDependencyInjectionContainer : IDisposable, IAsyncDisposable
    /// Additional registrations can be added to the returned builder before calling <see cref="IContainerBuilder.Build"/>.
    /// </summary>
    IContainerBuilder CreateChildContainerBuilder();
+
+   ///<summary>
+   /// Finds the services that keep <paramref name="serviceType"/> from being resolved because they are not registered: itself, what<br/>
+   /// the component supplying it depends on, what those components depend on in turn, and so on. Empty when nothing is missing.<br/>
+   /// Creates no component.
+   ///</summary>
+   ///<remarks>
+   /// <para><see cref="IContainerBuilder.Build"/> accepts a component whose dependencies are not registered: only resolving it<br/>
+   /// fails. Use this to find out at startup instead, for the services an application can't run without.</para>
+   /// <para>Each missing service is reported once, with a shortest <see cref="MissingService.DependencyPath"/> to it. It answers for<br/>
+   /// resolving within an <see cref="IScope"/>, so a <see cref="Lifestyle.Scoped"/> service is not missing. Nor is what the<br/>
+   /// container supplies by itself, such as <see cref="IScopeResolver"/>, or what a generic host registered in it.</para>
+   /// <para>That nothing is missing does not promise that resolving succeeds. This finds only services that are not registered,<br/>
+   /// and only those that resolving <paramref name="serviceType"/> itself needs. It does not see:</para>
+   /// <list type="bullet">
+   /// <item>what an <see cref="IServiceResolver{TService}"/> resolves, or the members of an <see cref="IComponentSet{TService}"/>, since<br/>
+   /// both are resolved only when they are used</item>
+   /// <item>what a component resolves by itself, such as through an <see cref="IScopeResolver"/></item>
+   /// <item>what a service that a generic host registered depends on</item>
+   /// <item>components that depend on each other in a circle</item>
+   /// </list>
+   ///</remarks>
+   IReadOnlyCollection<MissingService> FindMissingServices(Type serviceType);
 }
 
 ///<summary>

@@ -11,7 +11,7 @@ namespace Compze.DependencyInjection._internal;
 /// its clones and children, and its disposal. An adapter supplies its container's own resolution, scopes and disposal.</summary>
 abstract class DependencyInjectionContainer : IDependencyInjectionContainer
 {
-   readonly IReadOnlyList<ComponentRegistration> _registrations;
+   readonly RegisteredComponents _registrations;
 
    internal DependencyInjectionContainer(ContainerBuilder builder)
    {
@@ -25,6 +25,14 @@ abstract class DependencyInjectionContainer : IDependencyInjectionContainer
 
    /// <inheritdoc/>
    public IScopeFactory ScopeFactory { get; }
+
+   /// <inheritdoc/>
+   public IReadOnlyCollection<MissingService> FindMissingServices(Type serviceType) =>
+      new MissingServiceSearch(_registrations, IsRegisteredCore).Run(serviceType);
+
+   /// <summary>Whether the concrete container itself has a registration of <paramref name="serviceType"/>, wherever it comes from:<br/>
+   /// Compze's registrations, what the container supplies by itself, or what a generic host added to it. Creates no component.</summary>
+   protected abstract bool IsRegisteredCore(Type serviceType);
 
    /// <summary>The concrete container's own singular resolution, which <see cref="RootResolver"/> calls once it has checked that<br/>
    /// <paramref name="serviceType"/> is not the service type of a component set.</summary>

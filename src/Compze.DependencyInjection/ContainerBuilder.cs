@@ -78,7 +78,7 @@ public abstract class ContainerBuilder : IContainerBuilder
 
    internal abstract void RegisterInContainer(ComponentRegistration[] registrations);
 
-   internal IReadOnlyList<ComponentRegistration> RegisteredComponents() => _registeredComponents;
+   internal RegisteredComponents RegisteredComponents() => _registeredComponents;
 
    internal bool IsRegistered(Type serviceType) => _registeredComponents.ProvideService(serviceType);
 

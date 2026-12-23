@@ -20,6 +20,8 @@ sealed class AutofacContainer : DependencyInjectionContainer
 
    public override AutofacContainerBuilder CreateChildContainerBuilder() => (AutofacContainerBuilder)base.CreateChildContainerBuilder();
 
+   protected override bool IsRegisteredCore(Type serviceType) => _container.IsRegistered(serviceType);
+
    protected override object ResolveCore(Type serviceType) => _container.Resolve(serviceType);
 
    protected override IEnumerable<object> ResolveSetCore(Type serviceType) =>
