@@ -17,11 +17,6 @@ took DI over from compze-owner-rep on 2026-12-19, when it moved out of Compze at
   deskmancer-head and jastudio-head. A breaking release waits until those it breaks have prepared their moves.
 - **When the shared feed serves a release,** tell only the owners whose fproj uses a released package.
 
-## With haigents
-
-- **One thing per haigent,** begun with `--root-of Compze.DependencyInjection` and a full brief. Ask machine-manager for
-  a place before each start.
-
 ## Your records and your context
 
 - **`raigent_state/working-state.md`,** beside this role and ignored by git: what is in flight, newest first, kept
