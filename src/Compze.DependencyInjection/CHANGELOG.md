@@ -4,7 +4,7 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 0.75.0-alpha
 
 - **Breaking change: the assertion exceptions this package throws change type.** `StateAssertionFailedException` and
   `ArgumentAssertionFailedException` are those of `Compze.Internals.Contracts.Exceptions` now, and were those of

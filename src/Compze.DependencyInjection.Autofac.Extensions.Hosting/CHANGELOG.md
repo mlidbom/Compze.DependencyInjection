@@ -4,7 +4,7 @@ All notable changes to Compze.DependencyInjection.Autofac.Extensions.Hosting wil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 0.75.0-alpha
 
 - **Requires Compze.Internals.Contracts 0.9.0, which replaces Compze.Contracts.** The assertion exceptions that
   Compze.DependencyInjection throws change type with it: see its changelog.

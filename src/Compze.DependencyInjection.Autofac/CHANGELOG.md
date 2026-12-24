@@ -4,7 +4,7 @@ All notable changes to Compze.DependencyInjection.Autofac will be documented in 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 0.75.0-alpha
 
 - **No longer requires Compze.Contracts,** which it didn't use. The assertion exceptions that Compze.DependencyInjection
   throws change type: see its changelog.

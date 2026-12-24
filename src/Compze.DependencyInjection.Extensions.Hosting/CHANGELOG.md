@@ -4,6 +4,11 @@ All notable changes to Compze.DependencyInjection.Extensions.Hosting will be doc
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.75.0-alpha
+
+- No code changes. Built on Compze.DependencyInjection 0.75.0-alpha, whose assertion exceptions change type: see its
+  changelog.
+
 ## 0.74.0-alpha
 
 - No code changes.
