@@ -21,7 +21,9 @@ took DI over from compze-owner-rep on 2026-12-19, when it moved out of Compze at
 
 - **`raigent_state/working-state.md`,** beside this role and ignored by git: what is in flight, newest first, kept
   current as it changes. Read its newest entries after a clear or a compaction.
-- **`raigent_state/backlog.md`:** the one list of decided work, each item with its topic and Magnus's go.
+- **Work that waits is only ever an open topic in Cloyt,** which says that it isn't started and what it waits for. Keep no
+  list of it anywhere else (Magnus, 2026-12-24, on [What is this backlog?](cloyt:topic?id=636e2b11a791416cb1b9c543feb65ab6)).
+  A finding in the code that isn't worth a topic is a tagged comment at that code.
 - **Your memory** is `memory/` beside this role, tracked in git: commit each memory with its index line on main, and
   push.
 - **Keep your context small:** every message to you is paid for at its size. Hand reading and investigation to
