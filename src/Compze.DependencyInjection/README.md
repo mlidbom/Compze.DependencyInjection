@@ -100,6 +100,9 @@ It follows the dependencies that components take through `CreatedBy(...)`, and c
 container.ScopeFactory.ExecuteInIsolatedScope(scope => scope.Resolve<IUserReader>().Find(userId)); // Scope disposed
 ```
 
+Passing async work to `IScopeFactoryMI.ExecuteInIsolatedScope` is a compile error, since the work would still be running
+when the scope ends. Use `IScopeFactoryMI.ExecuteInIsolatedScopeAsync` for it.
+
 For a scope paired with a transaction, a unit of work, see [Compze.UnitOfWork](https://www.nuget.org/packages/Compze.UnitOfWork).
 
 ### Disposing containers and scopes

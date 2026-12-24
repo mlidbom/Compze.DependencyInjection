@@ -3,7 +3,7 @@ using Compze.DependencyInjection.Abstractions;
 
 namespace Compze.DependencyInjection;
 
-// ReSharper disable once InconsistentNaming extension classes are named {TypeName}CE after the type they extend; here that type is the interface IScopeResolver
+// ReSharper disable once InconsistentNaming a mixin is named {TypeName}MI after the type it extends; here that type is the interface IScopeResolver
 public static class IScopeResolverMI
 {
    extension(IScopeResolver @this)

@@ -4,6 +4,21 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **Breaking for code that passes async work to `IScopeFactoryMI.ExecuteInIsolatedScope`:** passing it a function that returns a
+  `Task`, `Task<TResult>`, `ValueTask` or `ValueTask<TResult>` is now a compile error, CS0619, whose message names the form to
+  use. Such a call could end the scope, and dispose its components, while the work was still using them.
+  - Use `IScopeFactoryMI.ExecuteInIsolatedScopeAsync`, and await it.
+  - It takes a function that returns a `Task`. For a `ValueTask`, pass an async lambda that awaits it.
+  - Code that returned a task from `ExecuteInIsolatedScope` on purpose, for work that doesn't use the scope, can assign it to a
+    variable in the function instead.
+  - The compiler can't refuse async work passed through a generic method of your own, such as
+    `TResult Run<TResult>(Func<IScopeResolver, TResult> work) => scopeFactory.ExecuteInIsolatedScope(work)`.
+- A documentation comment that refers to `ExecuteInIsolatedScope{TResult}` without its parameters is now ambiguous, and gives the
+  warning CS0419 where the compiler checks documentation comments. Name the parameters:
+  `ExecuteInIsolatedScope{TResult}(IScopeFactory, Func{IScopeResolver, TResult})`.
+
 ## 0.75.0-alpha
 
 - **Breaking change: the assertion exceptions this package throws change type.** `StateAssertionFailedException` and
