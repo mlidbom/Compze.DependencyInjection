@@ -21,7 +21,7 @@
       <PackageReference Include="Compze.xUnitMatrix" Version="0.18.0-beta" />
    </ItemGroup>
    <ItemGroup>
-      <PackageReference Include="Compze.Must" Version="0.22.0" />
+      <PackageReference Include="Compze.Must" Version="0.23.0" />
    </ItemGroup>
    <ItemGroup>
       <ProjectReference Include="..\..\src\Compze.DependencyInjection.Autofac.Extensions.Hosting\Compze.DependencyInjection.Autofac.Extensions.Hosting.csproj" />
