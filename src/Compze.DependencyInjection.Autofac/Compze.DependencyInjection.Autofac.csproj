@@ -12,7 +12,7 @@
       <PackageReference Include="Compze.Underscore" Version="0.8.0" />
    </ItemGroup>
    <ItemGroup>
-      <PackageReference Include="Compze.Threading" Version="0.32.1" />
+      <PackageReference Include="Compze.Threading" Version="0.33.0" />
    </ItemGroup>
    <ItemGroup>
       <ProjectReference Include="..\Compze.DependencyInjection\Compze.DependencyInjection.csproj" />

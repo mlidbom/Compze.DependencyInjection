@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 - **Requires Compze.Internals.Contracts 0.9.0, which replaces Compze.Contracts.** The assertion exceptions that
   Compze.DependencyInjection throws change type with it: see its changelog.
+- **Requires Compze.Threading 0.33.0 (was 0.32.1),** which moves to Compze.Internals.Contracts too, so the assertion
+  exceptions it throws change type as well.
 
 ## 0.74.0-alpha
 

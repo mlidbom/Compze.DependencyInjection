@@ -6,6 +6,9 @@
       <Description>Microsoft DI hosting integration for the Compze framework.</Description>
    </PropertyGroup>
    <ItemGroup>
+      <PackageReference Include="Compze.Internals.Contracts" Version="0.9.0" />
+   </ItemGroup>
+   <ItemGroup>
       <ProjectReference Include="..\Compze.DependencyInjection.Extensions.Hosting\Compze.DependencyInjection.Extensions.Hosting.csproj" />
       <ProjectReference Include="..\Compze.DependencyInjection.Microsoft\Compze.DependencyInjection.Microsoft.csproj" />
    </ItemGroup>
