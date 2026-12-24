@@ -1,7 +1,7 @@
-using Compze.Contracts;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection._private;
 using Compze.DependencyInjection._private.SystemBX.LinqBX;
+using Compze.Internals.Contracts;
 using Compze.SystemBX;
 using Compze.Threading.Tasks;
 

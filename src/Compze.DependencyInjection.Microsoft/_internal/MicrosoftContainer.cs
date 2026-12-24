@@ -1,6 +1,6 @@
-using Compze.Contracts;
 using Compze.DependencyInjection._internal;
 using Compze.DependencyInjection.Abstractions;
+using Compze.Internals.Contracts;
 using Compze.Threading.Tasks;
 using Microsoft.Extensions.DependencyInjection;
 

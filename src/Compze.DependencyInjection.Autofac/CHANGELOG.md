@@ -4,6 +4,11 @@ All notable changes to Compze.DependencyInjection.Autofac will be documented in 
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **No longer requires Compze.Contracts,** which it didn't use. The assertion exceptions that Compze.DependencyInjection
+  throws change type: see its changelog.
+
 ## 0.74.0-alpha
 
 - **New: the container implements `IDependencyInjectionContainer.FindMissingServices`,** which Compze.DependencyInjection

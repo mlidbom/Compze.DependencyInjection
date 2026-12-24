@@ -34,8 +34,8 @@ and `<package>/v<version>` tag.
 - `test/Compze.DependencyInjection.Tests.CodePolicies`: the code policies, which judge the compiled assemblies.
 - `test/Compze.DependencyInjection.Benchmarks`: BenchmarkDotNet benchmarks, run by hand.
 - Projects reference each other as projects, and the other Compze fprojs' packages as packages at a version:
-  Compze.Contracts, Compze.Underscore, Compze.Unit and Compze.SystemBX of Compze.Utilities, and Compze.Threading, in the
-  libraries; Compze.Must, Compze.xUnitBDD and Compze.xUnitMatrix in the specifications.
+  Compze.Internals.Contracts, Compze.Underscore, Compze.Unit and Compze.SystemBX of Compze.Utilities, and
+  Compze.Threading, in the libraries; Compze.Must, Compze.xUnitBDD and Compze.xUnitMatrix in the specifications.
 
 ## Who owns it
 

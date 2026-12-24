@@ -4,6 +4,11 @@ All notable changes to Compze.DependencyInjection.Microsoft will be documented i
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **Requires Compze.Internals.Contracts 0.9.0, which replaces Compze.Contracts.** The assertion exceptions that
+  Compze.DependencyInjection throws change type with it: see its changelog.
+
 ## 0.74.0-alpha
 
 - **New: the container implements `IDependencyInjectionContainer.FindMissingServices`,** which Compze.DependencyInjection

@@ -1,5 +1,5 @@
-using Compze.Contracts;
 using Compze.DependencyInjection.Abstractions;
+using Compze.Internals.Contracts;
 
 namespace Compze.DependencyInjection;
 

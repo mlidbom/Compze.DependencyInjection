@@ -4,6 +4,20 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **Breaking change: the assertion exceptions this package throws change type.** `StateAssertionFailedException` and
+  `ArgumentAssertionFailedException` are those of `Compze.Internals.Contracts.Exceptions` now, and were those of
+  `Compze.Contracts.Exceptions`. They report a bug in the calling code, such as registering a component after the container
+  was built. A specification that names the old type fails, and a `catch` that names it catches nothing, and both still
+  compile while another package, such as Compze.Threading 0.32.1, brings Compze.Contracts in. Name the .NET exception
+  they derive from, as before: `InvalidOperationException` for the first, and `ArgumentException` for the second.
+- **Requires Compze.Internals.Contracts 0.9.0, which replaces Compze.Contracts, and Compze.SystemBX 0.8.0-beta (was
+  0.6.0-beta).** If your code uses Compze.Contracts and got it only through this package, reference Compze.Contracts 0.8.0
+  yourself, or move your code to Compze.Internals.Contracts, whose
+  [changelog](https://github.com/mlidbom/Compze.Utilities/blob/main/src/Compze.Internals.Contracts/CHANGELOG.md) says how.
+  The two work side by side.
+
 ## 0.74.0-alpha
 
 - **New: `IDependencyInjectionContainer.FindMissingServices(serviceType)`** finds the services that keep a service from being

@@ -1,4 +1,4 @@
-using Compze.Contracts;
+using Compze.Internals.Contracts;
 
 namespace Compze.DependencyInjection.Autofac.Extensions.Hosting._private.SystemBX;
 

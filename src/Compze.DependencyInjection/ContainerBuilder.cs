@@ -1,9 +1,9 @@
 using System.Reflection;
-using Compze.Contracts;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection._private.SystemBX.LinqBX;
 using Compze.DependencyInjection._internal;
 using Compze.DependencyInjection._private;
+using Compze.Internals.Contracts;
 
 namespace Compze.DependencyInjection;
 

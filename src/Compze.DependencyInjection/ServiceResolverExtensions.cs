@@ -1,7 +1,7 @@
 using System.Reflection;
-using Compze.Contracts;
 using Compze.DependencyInjection.Abstractions;
 using Compze.DependencyInjection._private;
+using Compze.Internals.Contracts;
 
 namespace Compze.DependencyInjection;
 
