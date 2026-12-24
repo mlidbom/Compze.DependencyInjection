@@ -4,6 +4,12 @@ All notable changes to Compze.DependencyInjection.Autofac.Extensions.Hosting wil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 0.76.0-alpha
+
+- No code changes. Built on Compze.DependencyInjection 0.76.0-alpha, where passing async work to
+  `IScopeFactoryMI.ExecuteInIsolatedScope` is a compile error: see its
+  [changelog](https://github.com/mlidbom/Compze.DependencyInjection/blob/main/src/Compze.DependencyInjection/CHANGELOG.md).
+
 ## 0.75.0-alpha
 
 - **Requires Compze.Internals.Contracts 0.9.0, which replaces Compze.Contracts.** The assertion exceptions that

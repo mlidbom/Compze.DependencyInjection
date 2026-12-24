@@ -4,7 +4,7 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 0.76.0-alpha
 
 - **Breaking for code that passes async work to `IScopeFactoryMI.ExecuteInIsolatedScope`:** passing it a function that returns a
   `Task`, `Task<TResult>`, `ValueTask` or `ValueTask<TResult>` is now a compile error, CS0619, whose message names the form to
