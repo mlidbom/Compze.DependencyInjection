@@ -1,2 +1,3 @@
 - [What DI's consumers need before a release](what-di-s-consumers-need-before-a-release.md) — who uses which DI package; notices name the Compze release that accepts it
 - [Release order with Utilities and Threading](release-order-with-utilities-and-threading.md) — their breaking tag waits for DI's move; DI releases right after, then Compze
+- [Magnus's standing decisions on DI's design](magnus-s-standing-decisions-on-di-s-design.md) — shutdown, synchronous Dispose, unit of work; name the decision when a request goes against it
