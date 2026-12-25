@@ -128,8 +128,6 @@ abstract class DependencyInjectionContainer : IDependencyInjectionContainer
 
       FailureGatherer.RunEach(BothTheScopesAndTheComponentsFailedToDispose,
                               PendingScopeDisposals.ThrowWhatTheyFailedOn,
-                              //review-naming: DisposeComponents and DisposeComponentsAsync, new protected abstract members that a container
-                              //   adapter implements instead of overriding Dispose and DisposeAsync (2026-12-08).
                               DisposeComponents);
    }
 
@@ -145,7 +143,6 @@ abstract class DependencyInjectionContainer : IDependencyInjectionContainer
 
       await FailureGatherer.RunEachAsync(BothTheScopesAndTheComponentsFailedToDispose,
                                          PendingScopeDisposals.FinishAsync,
-                                         //review-naming: DisposeComponentsAsync, as DisposeComponents in Dispose.
                                          () => DisposeComponentsAsync().AsTask()).caf();
    }
 
