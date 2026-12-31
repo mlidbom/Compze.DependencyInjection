@@ -1,7 +1,10 @@
 <Project>
-  <!-- Every project under test/ is a test project. Set before the root file is imported, since it depends on it. -->
+  <!-- Every project under test/ is a test project. Set before the root file is imported, since it depends on it. The
+       benchmarks, which hold no tests, set IsTestProject to false. CompzeIsTestCode stays true for them: it tells
+       Compze.CodePolicies.Analyzers that nothing shipped uses their code. -->
   <PropertyGroup>
     <IsTestProject>true</IsTestProject>
+    <CompzeIsTestCode>true</CompzeIsTestCode>
   </PropertyGroup>
   <Import Project="$(MSBuildThisFileDirectory)../Directory.Build.props" />
 </Project>

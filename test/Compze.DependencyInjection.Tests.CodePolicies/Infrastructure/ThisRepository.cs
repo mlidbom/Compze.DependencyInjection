@@ -4,13 +4,13 @@ using static Compze.Internals.Contracts.Contract;
 
 namespace Compze.DependencyInjection.Tests.CodePolicies.Infrastructure;
 
-///<summary>The repository the running tests were built from: which projects it contains, and whether each is a library or a test
-/// project — the facts the code policies judge the compiled assemblies against.</summary>
+///<summary>The repository the running tests were built from: which projects it contains, and which of them are libraries —
+/// the facts the code policies judge the compiled assemblies against.</summary>
 ///<remarks>Every one of those facts is read from <c>Compze.DependencyInjection.slnx</c>, never from the directories around the test
 /// assembly. The distinction matters because the tests do not always run where the repository is. NCrunch builds and runs each
 /// project in a workspace holding compiled output and a short list of copied files, and it may ship that workspace to a grid node
 /// on another machine entirely, where no path into the developer's working tree exists at all. A policy that answered "is this a
-/// test project?" by probing for its <c>.csproj</c> would answer no to every project there — and then pass, having examined
+/// library?" by probing for its <c>.csproj</c> would answer no to every project there — and then pass, having examined
 /// nothing. The solution file is one file, it already names every project and whether it sits under <c>src</c> or <c>test</c>, and
 /// the project's <c>.ncrunchproject</c> already copies it into the workspace, so it travels wherever the tests do.</remarks>
 static class ThisRepository
@@ -31,21 +31,8 @@ static class ThisRepository
    public static bool HasProject(string projectName) => ProjectPathsByName.ContainsKey(projectName);
 
    ///<summary>True when <paramref name="projectName"/> is a library: the solution places it under <c>src/</c>.</summary>
-   public static bool IsLibraryProject(string projectName) => IsUnder("src", projectName);
-
-   ///<summary>True when <paramref name="projectName"/> is a test project: the solution places it under <c>test/</c>.</summary>
-   public static bool IsTestProject(string projectName) => IsUnder("test", projectName);
-
-   ///<summary>True when <paramref name="projectName"/> is a test project that declares itself white-box — the <c>*.InternalSpecifications</c>
-   /// and <c>*.Internals</c> families, the only test projects allowed to reach past a library's public API.</summary>
-   ///<remarks>Matched on the name's ending, not on containing <c>Internals</c> anywhere: a package such as Compze's
-   /// <c>Compze.Internals.*</c> puts that word in the middle of the names of its perfectly ordinary black-box specification projects.</remarks>
-   public static bool IsWhiteBoxTestProject(string projectName) =>
-      IsTestProject(projectName)
-   && (projectName.EndsWith("InternalSpecifications", StringComparison.Ordinal) || projectName.EndsWith(".Internals", StringComparison.Ordinal));
-
-   static bool IsUnder(string folder, string projectName) =>
-      ProjectPathsByName.TryGetValue(projectName, out var projectPath) && projectPath.StartsWith($"{folder}/", StringComparison.OrdinalIgnoreCase);
+   public static bool IsLibraryProject(string projectName) =>
+      ProjectPathsByName.TryGetValue(projectName, out var projectPath) && projectPath.StartsWith("src/", StringComparison.OrdinalIgnoreCase);
 
    static IReadOnlyDictionary<string, string> ReadProjectPathsFromSolution()
    {
