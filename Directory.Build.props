@@ -22,7 +22,7 @@
        internals granted to an ordinary test csproj. Their warnings are errors here: see .editorconfig. Private assets, so that no
        package depends on them. -->
   <ItemGroup>
-    <PackageReference Include="Compze.CodePolicies.Analyzers" Version="0.1.0-beta" PrivateAssets="all" />
+    <PackageReference Include="Compze.CodePolicies.Analyzers" Version="0.1.1-beta" PrivateAssets="all" />
   </ItemGroup>
   <!-- Local builds don't write the source-root maps that Microsoft.CodeCoverage puts beside each test assembly,
        .msCoverageSourceRootsMapping_<assembly>, which only a coverage report reads. Set here, before the package's targets are
