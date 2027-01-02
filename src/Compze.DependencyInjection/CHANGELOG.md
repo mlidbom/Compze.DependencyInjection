@@ -4,6 +4,11 @@ All notable changes to Compze.DependencyInjection will be documented in this fil
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- **Requires Compze.SystemBX 0.9.0-beta (was 0.8.0-beta),** which adds `DictionaryBX.DictionaryEquals`, a comparison of two
+  dictionaries, and changes nothing else.
+
 ## 0.76.0-alpha
 
 - **Breaking for code that passes async work to `IScopeFactoryMI.ExecuteInIsolatedScope`:** passing it a function that returns a
